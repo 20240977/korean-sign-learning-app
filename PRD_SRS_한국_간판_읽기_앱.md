@@ -1,8 +1,8 @@
 # 한국 간판 읽기 앱 PRD·SRS 통합 문서
 
-문서 버전: 1.0  
+문서 버전: 1.1
 작성일: 2026-10-07  
-문서 상태: MVP 기획 기준안  
+문서 상태: MVP 기획·화면설계 기준안
 가칭: **간판한입 (SignBite Korea)**
 
 ---
@@ -135,6 +135,8 @@
 - 관광 기관·대학과의 검수 및 콘텐츠 제휴
 
 ## 7. 정보 구조와 화면
+
+이 장은 전체 정보 구조를 요약한다. 화면 제작에 필요한 상세 레이아웃, 컴포넌트, 상태, 문구, 전환 규칙은 **25. 화면 설계 상세 명세**를 기준으로 한다.
 
 하단 내비게이션은 다음 3개 영역으로 구성한다.
 
@@ -621,6 +623,728 @@ MVP는 Beginner와 Everyday를 우선 제공하며, 최소 150개의 검수 완�
 | 여행 중 안정적 사용 | FR-050~053, NFR-010~013 |
 | 안전하고 책임 있는 콘텐츠 | FR-062~064, NFR-020~026 |
 | 누구나 조작 가능한 경험 | FR-022, NFR-030~034 |
+
+## 25. 화면 설계 상세 명세
+
+### 25.1 설계 목적과 적용 범위
+
+이 장은 Android MVP의 와이어프레임, Figma 화면설계서, Jetpack Compose UI 및 UI 테스트를 같은 기준으로 제작하기 위한 상세 명세다. 별도 언급이 없으면 모든 사용자 화면의 기본 표시 언어는 영어이며, 한국어 학습 대상 문자열은 원문 그대로 표시한다.
+
+운영자 CMS는 모바일 앱과 별도 제품으로 취급한다. 이 장에서는 학습자용 Android 앱을 우선 정의하고, CMS는 25.18에서 최소 화면만 정의한다.
+
+### 25.2 설계 기준 기기와 단위
+
+| 항목 | 기준 |
+|---|---|
+| 기준 화면 | 390 × 844dp 세로 화면 |
+| 최소 검증 화면 | 360 × 640dp |
+| 큰 화면 검증 | 412 × 915dp |
+| 레이아웃 단위 | Android `dp`, 글자 크기 `sp` |
+| 기본 그리드 | 8dp, 세부 정렬은 4dp 허용 |
+| 좌우 화면 여백 | 20dp, 최소 16dp |
+| 터치 영역 | 최소 48 × 48dp |
+| 카드 모서리 | 24dp |
+| 버튼 모서리 | 16dp, 원형 아이콘 버튼은 50~56dp |
+| 화면 방향 | MVP는 세로 고정 |
+| 시스템 영역 | 상태 표시줄과 내비게이션 바의 Safe Area를 침범하지 않는다. |
+
+화면 높이가 부족하면 학습 카드 이미지를 먼저 축소하고, 주요 판단 버튼과 다음 진행 버튼은 항상 화면 안에 유지한다. 결과 화면의 설명이 길면 본문만 세로 스크롤하고 상단 카드 정보와 하단 주요 버튼은 고정할 수 있다.
+
+### 25.3 디자인 토큰
+
+색상은 브랜드 확정 전 사용할 MVP 기준값이다. 의미 전달을 색상에만 의존하지 않는다.
+
+| 토큰 | 값 | 용도 |
+|---|---|---|
+| `Primary` | `#5B5CE2` | 주요 CTA, 선택 상태, 링크 |
+| `PrimaryContainer` | `#E8E8FF` | 선택 칩, 강조 배경 |
+| `Known` | `#148A5B` | `I know` 상태 |
+| `KnownContainer` | `#DDF7EA` | 오른쪽 스와이프 오버레이 |
+| `NotYet` | `#C74747` | `Not yet` 상태 |
+| `NotYetContainer` | `#FFE5E5` | 왼쪽 스와이프 오버레이 |
+| `Surface` | `#FFFFFF` | 기본 화면 배경 |
+| `SurfaceVariant` | `#F4F5F8` | 카드 외 보조 영역 |
+| `TextPrimary` | `#1B1B1F` | 제목과 본문 |
+| `TextSecondary` | `#5F6068` | 보조 설명 |
+| `Outline` | `#D9DAE2` | 구분선과 비활성 테두리 |
+| `Warning` | `#A05A00` | 오프라인·주의 알림 |
+
+다크 모드는 MVP 출시 필수 범위에서 제외할 수 있으나, 색상은 코드에 직접 넣지 않고 테마 토큰으로 관리한다.
+
+| 텍스트 스타일 | 크기/행간 | 굵기 | 사용처 |
+|---|---:|---:|---|
+| Display | 32/40sp | Bold | 세션 완료 핵심 숫자 |
+| H1 | 28/36sp | Bold | 온보딩 제목 |
+| H2 | 24/32sp | Bold | 화면 제목 |
+| H3 | 20/28sp | Semibold | 카드·섹션 제목 |
+| Body L | 18/28sp | Regular | 한국어 뜻, 주요 설명 |
+| Body M | 16/24sp | Regular | 일반 본문 |
+| Body S | 14/20sp | Regular | 보조 정보 |
+| Label | 14/20sp | Semibold | 버튼, 칩, 탭 |
+| Caption | 12/16sp | Medium | 진행 수, 메타데이터 |
+
+한국어 학습 원문은 최소 24sp를 사용한다. 시스템 글자 크기가 커졌을 때 텍스트를 자르지 않고 최대 2줄까지 확장하며, 버튼 레이블은 2줄이 되기 전에 버튼 폭 또는 화면 레이아웃을 조정한다.
+
+### 25.4 공통 컴포넌트
+
+#### CMP-01 상단 앱 바
+
+- 높이: 56dp + 상태 표시줄 영역
+- 좌측: 뒤로가기 또는 화면 제목
+- 중앙 제목 정렬은 사용하지 않고 제목은 좌측 정렬을 기본으로 한다.
+- 우측: 화면당 최대 2개 아이콘 동작
+- 뒤로가기는 최소 48dp 터치 영역과 `Back` 접근성 레이블을 가진다.
+- 학습 중에는 뒤로가기와 진행 수만 표시해 집중을 방해하지 않는다.
+
+#### CMP-02 하단 내비게이션
+
+- 높이: 80dp + 시스템 내비게이션 영역
+- 탭: `Learn`, `Review`, `Progress`
+- 아이콘과 텍스트를 항상 함께 표시한다.
+- 선택 탭은 Primary 색상과 굵은 레이블로 표현한다.
+- 학습 세션과 온보딩 중에는 표시하지 않는다.
+- 탭을 다시 누르면 해당 탭의 최상위 화면으로 이동한다.
+
+#### CMP-03 주요 버튼
+
+- 높이 56dp, 가로는 부모 폭 전체, 모서리 16dp
+- 기본 레이블은 동사로 시작한다: `Start learning`, `Continue`, `Review again`
+- 로딩 중에는 레이블을 유지하거나 `Loading…`을 표시하고 진행 인디케이터를 함께 보여준다.
+- 네트워크가 없어도 가능한 동작을 불필요하게 비활성화하지 않는다.
+
+#### CMP-04 보조 버튼
+
+- 높이 48dp, 테두리형 또는 텍스트형
+- 주요 CTA와 시각적 우선순위가 경쟁하지 않게 한다.
+- 파괴적 동작은 `NotYet` 계열 색상과 확인 대화상자를 사용한다.
+
+#### CMP-05 선택 칩
+
+- 높이 최소 40dp, 좌우 패딩 16dp
+- 아이콘, 영문 카테고리명, 선택 체크 표시를 포함할 수 있다.
+- 선택/미선택 상태를 배경색과 체크 아이콘으로 동시에 표현한다.
+
+#### CMP-06 학습 카드
+
+- 화면 좌우 20dp 여백, 최대 폭 520dp
+- 흰색 배경, 24dp 모서리, 1dp 테두리 또는 낮은 그림자
+- 이미지 영역 비율은 기본 4:3이며 `ContentScale.Crop`을 사용한다.
+- 학습 대상이 잘리지 않도록 카드별 초점 좌표를 적용할 수 있어야 한다.
+- 이미지 로드 실패 시 회색 자리표시자, `Image unavailable`, `Skip card`를 제공한다.
+
+#### CMP-07 토스트·스낵바
+
+- 즐겨찾기 변경처럼 되돌릴 수 있는 짧은 결과에 사용한다.
+- 표시 시간 3~5초, 하단 내비게이션 또는 CTA를 가리지 않는다.
+- 예: `Added to favorites` + `Undo`
+- 학습 응답 결과처럼 반드시 확인해야 하는 정보에는 사용하지 않는다.
+
+#### CMP-08 빈 상태
+
+- 단순 아이콘 또는 일러스트, 제목, 1~2줄 설명, 가능한 다음 행동 1개로 구성한다.
+- 빈 상태를 오류처럼 표현하지 않는다.
+- 예: `Nothing to review yet` / `Cards you mark “Not yet” will appear here.`
+
+#### CMP-09 오류 상태
+
+- 오류 제목, 사용자가 이해할 수 있는 설명, 재시도 또는 대체 행동을 제공한다.
+- 내부 오류 코드와 서버 메시지는 사용자에게 그대로 노출하지 않는다.
+- 전체 화면 오류는 초기 콘텐츠도 읽을 수 없을 때만 사용한다.
+
+### 25.5 전체 내비게이션 구조
+
+```text
+Launch
+├─ First run
+│  └─ OB-01 Welcome
+│     └─ OB-02 Choose interests
+│        └─ OB-03 Swipe tutorial
+│           └─ OB-04 Practice result
+│              └─ LN-01 Learn home
+└─ Returning user
+   └─ LN-01 Learn home
+
+Bottom navigation
+├─ Learn
+│  ├─ LN-01 Learn home
+│  ├─ LN-02 Category/level picker
+│  ├─ ST-01 Learning card
+│  ├─ ST-02 Answer reveal
+│  └─ ST-03 Session summary
+├─ Review
+│  ├─ RV-01 Review home/list
+│  ├─ RV-02 Card detail
+│  └─ ST-01~03 Review session
+└─ Progress
+   ├─ PG-01 Progress dashboard
+   └─ SE-01 Settings
+      ├─ SE-02 Learning preferences
+      ├─ SE-03 Privacy and data
+      └─ SE-04 About and support
+```
+
+Android 시스템 뒤로가기 규칙:
+
+- 일반 상세 화면: 직전 화면으로 이동한다.
+- 최상위 탭: 앱을 백그라운드로 보낸다.
+- 학습 카드 또는 정답 화면: `Leave this session?` 확인 대화상자를 표시한다.
+- 대화상자·바텀시트: 해당 오버레이만 닫는다.
+- 완료한 응답은 세션을 나가더라도 유지한다.
+
+### 25.6 상태 모델과 화면 공통 규칙
+
+각 데이터 기반 화면은 최소 다음 상태를 설계한다.
+
+| 상태 | 표시 규칙 |
+|---|---|
+| Initial loading | 300ms 이상 걸릴 때 스켈레톤 또는 진행 인디케이터 표시 |
+| Content | 정상 데이터와 기본 동작 표시 |
+| Empty | 이유와 다음 행동 표시 |
+| Recoverable error | 기존 데이터 유지 + 스낵바 또는 인라인 재시도 |
+| Blocking error | 전체 화면 오류 + `Try again` 또는 오프라인 진입 |
+| Offline | 화면 상단의 작은 상태 배너, 가능한 로컬 기능은 유지 |
+
+화면 전환 중 같은 CTA를 두 번 눌러도 목적 화면은 한 번만 생성한다. 버튼 로딩 상태와 내비게이션 잠금을 함께 사용한다.
+
+### 25.7 OB-01 Welcome
+
+**목적**: 제품 가치를 10초 안에 이해시키고 온보딩을 시작한다.
+
+**진입 조건**: `onboardingCompleted = false`인 첫 실행.
+
+**레이아웃(위에서 아래 순서)**
+
+1. Safe Area 아래 24dp 여백
+2. 우측 상단 텍스트 버튼 `Skip`
+3. 간판 카드가 겹쳐진 영웅 일러스트: 화면 높이의 약 36%, 최대 300dp
+4. H1 제목: `Read Korean signs with confidence`
+5. Body M 설명: `Practice real signs with quick swipes before and during your trip.`
+6. 페이지 표시 `1 of 3`
+7. 화면 하단 고정 주요 버튼 `Get started`
+8. 버튼 아래 시스템 내비게이션 안전 여백
+
+**동작**
+
+- `Get started` → OB-02
+- `Skip` → OB-03으로 이동해 스와이프 조작은 반드시 학습
+- 시스템 뒤로가기 → 앱 종료/백그라운드
+
+**분석**: `onboarding_viewed(step=welcome)`, `onboarding_next(step=welcome)`, `onboarding_skipped(step=welcome)`
+
+**수용 기준**: 360×640dp와 글자 크기 200% 환경에서도 CTA가 가려지지 않는다.
+
+### 25.8 OB-02 Choose interests
+
+**목적**: 첫 추천 덱을 개인화한다.
+
+**화면 문구**
+
+- 제목: `What do you want to recognize first?`
+- 설명: `Choose at least one. You can change this later.`
+- 카테고리: `Transport`, `Food`, `Shopping & daily life`, `Stay & sightseeing`, `Safety & rules`
+- CTA: `Continue`
+
+**레이아웃**
+
+- 상단 앱 바: 뒤로가기 + `2 of 3`
+- 카테고리는 2열 카드형 선택 항목으로 배치한다. 마지막 홀수 항목은 전체 폭 또는 좌측 정렬한다.
+- 각 항목은 104dp 이상 높이, 아이콘·영문명·선택 체크를 포함한다.
+- CTA는 화면 하단 고정, 목록이 길면 목록만 스크롤한다.
+
+**상태와 검증**
+
+- 최초에는 모두 미선택이다.
+- 1개 이상 선택하기 전 `Continue`는 비활성이다.
+- 최대 선택 수는 제한하지 않는다.
+- 선택 즉시 로컬 임시 상태에 저장하고, 온보딩 완료 시 확정한다.
+
+**분석**: `interest_selected(category_id, selected)`, `onboarding_next(step=interests, selection_count)`
+
+### 25.9 OB-03 Swipe tutorial
+
+**목적**: 좌우 방향과 의미를 실제 제스처로 학습시킨다.
+
+**화면 문구**
+
+- 제목: `Swipe what you know`
+- 설명: `Right for “I know” · Left for “Not yet”`
+- 우측 배지: `I know`
+- 좌측 배지: `Not yet`
+- 접근성용 버튼: `Not yet`, `I know`
+
+**카드**
+
+- 연습용 간판은 `약국`처럼 뜻을 몰라도 조작 결과를 이해하기 쉬운 샘플을 사용한다.
+- 카드 하단 80dp 영역에 손가락 이동을 나타내는 짧은 반복 애니메이션을 최초 1회 표시한다.
+- 사용자가 카드를 움직이기 시작하면 안내 애니메이션을 중지한다.
+
+**동작**
+
+- 어느 방향으로든 유효한 스와이프 또는 버튼 탭 → OB-04
+- 유효하지 않은 짧은 드래그 → 카드 복귀 + 방향 안내 유지
+- 화면 읽기 사용 시 `Swipe left or choose Not yet`, `Swipe right or choose I know` 설명 제공
+
+### 25.10 OB-04 Practice result
+
+**목적**: 선택 결과와 실제 학습 카드의 정답 공개 방식을 보여준다.
+
+**레이아웃**
+
+- 상단 40%: 동일 간판 이미지 축소본
+- 한국어 H2: `약국`
+- 발음: `yak-guk`
+- 뜻 H3: `Pharmacy`
+- 설명: `Look for this sign when you need medicine or health supplies.`
+- 오디오 버튼: `Hear pronunciation`
+- CTA: `Start my first set`
+
+**동작**
+
+- 오디오 버튼 → 샘플 음성 재생/일시정지
+- CTA → 관심 카테고리를 저장하고 10장 첫 세트를 생성한 뒤 ST-01
+- 이 화면 도달을 온보딩 완료로 보지 않고, CTA 선택 시 완료 처리한다.
+
+### 25.11 LN-01 Learn home
+
+**목적**: 재방문 사용자가 한 번의 탭으로 학습을 시작하게 한다.
+
+**레이아웃**
+
+1. 상단 앱 바: `Learn`, 우측 설정 아이콘
+2. 인사/상태: `Ready for a quick practice?`
+3. 오늘의 학습 카드
+   - 제목 `Today’s set`
+   - 설명 `10 signs · About 3 min`
+   - 복습 카드가 있으면 `4 review + 6 new`
+   - 진행 중 세션이 있으면 `Resume 4/10`
+   - CTA `Start learning` 또는 `Resume`
+4. `Choose a category` 섹션
+   - 가로 스크롤 카드: 아이콘, 카테고리명, 학습 진행 `12/30`
+5. `Review due` 요약
+   - 복습 대상 수가 1개 이상일 때만 표시
+   - CTA `Review now`
+6. 하단 내비게이션
+
+**상태별 문구**
+
+- 첫날: `Your first set is ready.`
+- 오늘 세트 완료: `Great work today!` + `Practice another category`
+- 복습 없음: Review due 영역을 숨긴다.
+- 오프라인: 배너 `Offline — downloaded lessons are available.`
+- 동기화 오류: 홈 콘텐츠는 유지하고 스낵바 `Couldn’t check for new signs.` + `Retry`
+
+**동작**
+
+- 오늘의 CTA → ST-01
+- 카테고리 카드 → LN-02
+- Review now → 해당 카드로 ST-01
+- 설정 → SE-01
+
+**분석**: `learn_home_viewed(has_resume, review_due_count)`, `daily_set_started(source)`
+
+### 25.12 LN-02 Category and level picker
+
+**표현 방식**: LN-01 위에 올라오는 전체 높이의 70~90% 바텀시트. 접근성 설정 또는 작은 화면에서는 전체 화면으로 표시 가능하다.
+
+**구성**
+
+- 제목: 선택한 카테고리명
+- 설명: 학습 가능한 카드 수와 예상 시간
+- 난이도 라디오: `Beginner`, `Everyday`
+- 세트 크기 선택: `5`, `10`, `20` 중 `10` 기본값
+- 다운로드 상태: `Available offline`, `Download 18 MB`, `Update available`
+- CTA: `Start 10-card set`
+
+**규칙**
+
+- 선택 조건에 카드가 부족하면 가능한 카드 수로 CTA를 변경한다. 예: `Start 7-card set`.
+- 카드가 0개면 CTA 대신 `No cards available yet`와 다른 카테고리 선택 버튼을 보여준다.
+- 다운로드가 필요한 오프라인 상태면 `Connect to download this pack`을 표시한다.
+
+### 25.13 ST-01 Learning card
+
+**목적**: 뜻을 보기 전에 사용자가 간판을 인지하는지 빠르게 자기평가한다.
+
+**화면 구조**
+
+1. 상단 앱 바
+   - 좌측 닫기 아이콘
+   - 중앙 또는 좌측 `3 of 10`
+   - 우측 음소거 상태 아이콘(자동 음성 설정 표시만, 카드 앞면에서 재생하지 않음)
+2. 선형 진행 표시: `(현재 카드 순번 - 1) / 전체 카드 수`
+3. 지시 문구: `Do you know what this sign means?`
+4. CMP-06 학습 카드
+   - 간판 이미지가 전체 카드의 75% 이상
+   - 이미지 내 정답을 가리는 편집은 금지한다. 간판 자체가 문제다.
+   - 필요하면 `Vertical text` 같은 비정답 힌트 태그 1개 허용
+5. 조작 힌트: `Swipe or use the buttons`
+6. 좌측 원형 버튼: X 아이콘 + 접근성 레이블 `Not yet`
+7. 우측 원형 버튼: 체크 아이콘 + 접근성 레이블 `I know`
+
+**스와이프 시각 피드백**
+
+- 드래그 거리에 비례해 카드가 최대 ±10° 회전한다.
+- 우측 이동 시 좌상단에 체크 아이콘과 `I KNOW`, Known 색상 테두리를 표시한다.
+- 좌측 이동 시 우상단에 X 아이콘과 `NOT YET`, NotYet 색상 테두리를 표시한다.
+- 진행률 0~100%는 임계 거리까지 계산하며 임계값 도달 시 배지가 완전 불투명해진다.
+- 손을 놓기 전에는 학습 응답을 저장하지 않는다.
+- 확정 후 카드를 180~240ms 동안 화면 밖으로 이동시키고 ST-02로 전환한다.
+- 모션 감소가 켜져 있으면 회전 없이 100ms 페이드 전환한다.
+
+**입력 및 중복 방지**
+
+- 드래그 중 판단 버튼을 비활성화한다.
+- 버튼을 누른 뒤 전환 완료까지 추가 입력을 막는다.
+- 다중 터치는 첫 번째 포인터만 사용한다.
+- 접근성 서비스의 커스텀 동작 `Mark as I know`, `Mark as Not yet`를 제공한다.
+
+**종료 확인 대화상자**
+
+- 제목: `Leave this session?`
+- 설명: `Your completed cards are saved. You can resume the remaining cards later.`
+- 보조: `Keep learning`
+- 파괴적: `Leave session`
+
+**분석**: `card_presented`, `card_answered(card_id, response, input_method, response_ms)`
+
+### 25.14 ST-02 Answer reveal
+
+**목적**: 정답과 여행 맥락을 학습하고 다음 카드로 진행한다.
+
+**화면 구조**
+
+1. 상단 앱 바: `3 of 10`, 세션 닫기
+2. 카드 상단 이미지: 160~220dp 높이
+3. 사용자의 선택 결과 칩
+   - Known: 체크 + `You marked: I know`
+   - NotYet: X + `You marked: Not yet`
+4. 한국어 원문 H2
+5. 발음 행
+   - 학습 친화 발음 `yak-guk`
+   - 오디오 재생/일시정지 48dp 버튼
+6. 영어 의미 H3: `Pharmacy`
+7. 맥락 설명 Body M
+8. 선택 정보: 직역, 비슷한 표현, 주의사항 중 존재하는 항목만 표시
+9. 보조 동작
+   - 별 아이콘 `Add to favorites`
+   - 텍스트 버튼 `Change answer`
+10. 하단 고정 CTA `Next sign`
+
+**규칙**
+
+- 자동 음성이 켜져 있으면 화면 진입 300ms 후 재생한다.
+- 다른 오디오가 재생 중이면 먼저 중지한다.
+- `Change answer` 선택 시 확인 대화상자 없이 반대 값으로 변경하고 결과 칩을 즉시 갱신한다.
+- 변경 동작은 한 카드에서 여러 번 허용하되 최종 값 하나만 통계에 반영한다.
+- 즐겨찾기 변경 시 아이콘 상태를 즉시 반영하고 스낵바 + `Undo`를 제공한다.
+- 마지막 카드의 CTA는 `See results`로 변경한다.
+- 본문이 길면 콘텐츠가 스크롤되지만 CTA는 고정한다.
+
+**오디오 상태**: idle, loading, playing, paused, error를 아이콘과 레이블로 구분한다. 오류 시 `Audio isn’t available. Try again.`을 인라인으로 표시한다.
+
+**분석**: `answer_revealed`, `pronunciation_played(source=manual|auto)`, `answer_changed`, `card_favorited`
+
+### 25.15 ST-03 Session summary
+
+**목적**: 성취감을 주고 다음 복습 행동을 제안한다.
+
+**화면 구조**
+
+1. 완료 아이콘 또는 짧은 축하 모션
+2. H2 `Set complete!`
+3. 보조 문구 `You practiced 10 Korean signs.`
+4. 결과 요약
+   - `I know 6`
+   - `Not yet 4`
+   - `Favorites 2`
+   - 학습 시간 `3 min`
+5. 숙련도 변화가 있을 때만: `Food +8%`
+6. 주요 CTA
+   - Not yet 1개 이상: `Review 4 signs`
+   - 0개: `Practice another set`
+7. 보조 버튼 `Back to Learn`
+
+**규칙**
+
+- 축하 애니메이션은 1.2초 이내이며 자동 반복하지 않는다.
+- 시스템 뒤로가기는 LN-01로 이동한다.
+- `Review 4 signs`는 즉시 복습 세션을 생성한다.
+- 완료 화면을 다시 열어도 완료 분석 이벤트를 중복 전송하지 않는다.
+
+### 25.16 RV-01 Review home and list
+
+**목적**: 모르는 카드, 즐겨찾기, 최근 카드를 찾고 복습을 시작한다.
+
+**화면 구조**
+
+- 앱 바: `Review`
+- 상단 세그먼트: `Not yet`, `Favorites`, `Recent`
+- 필터 아이콘: 카테고리, 난이도
+- 현재 결과 수: `12 signs`
+- 목록 항목
+  - 72×72dp 썸네일
+  - 한국어 원문
+  - 영어 의미
+  - 카테고리·마지막 학습일
+  - 즐겨찾기 아이콘
+- 선택 모드가 아닐 때 하단 고정 CTA `Review all 12`
+
+**탭별 규칙**
+
+- `Not yet`: 복습 대기열에 있는 카드만 표시하고 기본 정렬은 `nextReviewAt` 오름차순이다.
+- `Favorites`: 즐겨찾기 추가 시각 역순이다.
+- `Recent`: 최근 본 카드 순서이며 최대 100개를 로컬에 표시한다.
+
+**빈 상태 문구**
+
+- Not yet: `Nothing to review yet` / `Cards you mark “Not yet” will appear here.` / `Start learning`
+- Favorites: `No favorites yet` / `Tap the star when you want to save a sign.`
+- Recent: `No recent signs` / `Your learning history will appear here.`
+
+**동작**
+
+- 목록 항목 → RV-02
+- `Review all` → ST-01
+- 필터 → 바텀시트, `Apply`와 `Clear all` 제공
+- 목록은 스크롤 위치와 선택 탭을 세션 동안 유지한다.
+
+### 25.17 RV-02 Card detail
+
+**목적**: 학습한 카드의 모든 정보를 세션 밖에서 다시 본다.
+
+ST-02의 콘텐츠 구조를 재사용하되 다음 차이가 있다.
+
+- 사용자 응답 칩 대신 `Last answer`와 `Seen 3 times`를 표시한다.
+- `Change answer`는 제공하지 않는다.
+- 하단 CTA 대신 `Practice this sign` 보조 버튼을 제공한다.
+- 이미지 탭 시 확대 보기로 이동하며 확대 화면에는 정답 텍스트를 중복 표시하지 않는다.
+- 즐겨찾기와 오디오 동작은 동일하다.
+
+### 25.18 PG-01 Progress dashboard
+
+**목적**: 짧고 이해하기 쉬운 방식으로 학습 지속 동기를 제공한다.
+
+**화면 구조**
+
+1. 앱 바: `Progress`, 우측 설정
+2. 이번 주 요약 카드
+   - `24 signs this week`
+   - `3 day streak`
+   - 7일 막대 그래프, 날짜와 값의 접근성 설명 제공
+3. 숙련 카드
+   - `18 signs mastered`
+   - `Mastered = “I know” twice in different sessions`
+4. `By category`
+   - 카테고리 아이콘, 이름, 숙련 퍼센트, `mastered / seen`
+5. `Learning history`
+   - 총 학습 카드 수, 총 세션 수, 마지막 학습일
+
+**표시 규칙**
+
+- 퍼센트는 한 번 이상 학습한 카드가 없으면 `Not started`로 표시한다.
+- 연속 학습일 0일은 실패 표현 대신 `Start your first streak today`를 사용한다.
+- 그래프는 색상뿐 아니라 막대 높이와 숫자/대체 텍스트로 값을 표현한다.
+
+### 25.19 SE-01 Settings
+
+**목적**: 학습·앱·데이터 설정 진입점을 제공한다.
+
+**목록 구조**
+
+- `Learning preferences`
+  - Pronunciation auto-play: 현재 On/Off 요약
+  - Haptic feedback: 현재 On/Off 요약
+  - Interests: 선택 수 요약
+- `Downloads`
+  - Downloaded packs, Wi-Fi only
+- `Privacy and data`
+  - Analytics consent, Reset learning data
+- `Help`
+  - Report a content issue, Privacy policy, About
+- 하단 앱 버전: `Version 1.0.0`
+
+각 행은 높이 56dp 이상이며 제목, 선택적 설명, 현재 값, 이동 화살표로 구성한다. 스위치는 해당 행에서 바로 변경할 수 있고, 추가 설명이 필요한 항목은 상세 화면으로 이동한다.
+
+### 25.20 SE-02 Learning preferences
+
+| 항목 | UI | 기본값 | 설명 |
+|---|---|---|---|
+| Auto-play pronunciation | Switch | Off | 정답 화면 진입 후 음성 자동 재생 |
+| Haptic feedback | Switch | On | 스와이프 확정 시 짧은 진동 |
+| Daily set size | Radio/selection | 10 | 5, 10, 20 중 선택 |
+| Interests | Multi-select | 온보딩 값 | 1개 이상 필수 |
+| Reduce motion | System value + optional override | Follow system | 시스템 설정 우선 |
+
+설정 변경은 저장 버튼 없이 즉시 로컬에 반영한다. 실패 가능성이 있는 서버 저장을 하지 않으므로 별도 로딩 상태는 없다.
+
+### 25.21 SE-03 Privacy and data
+
+**구성**
+
+- `Help improve the app` 분석 동의 스위치
+- 설명: `Share anonymous usage and crash data. We do not collect your name, email, or precise location.`
+- 링크 `Privacy policy`
+- 버튼 `Reset learning data`
+
+**초기화 확인 대화상자**
+
+- 제목: `Reset all learning data?`
+- 설명: `This removes your progress, favorites, settings, and downloaded updates from this device. This can’t be undone.`
+- 확인 문구: `Reset data`
+- 취소 문구: `Cancel`
+
+**초기화 완료**
+
+- 앱은 초기 상태로 이동하고 OB-01을 표시한다.
+- 삭제 중 앱이 종료돼도 다음 실행에서 삭제 작업을 완료한다.
+- 삭제 성공 전에는 완료 메시지나 온보딩 화면을 표시하지 않는다.
+
+### 25.22 SE-04 About and support
+
+**구성**
+
+- 앱 로고와 제품명
+- 한 문장 소개
+- 앱 버전과 콘텐츠 버전
+- `Report a content issue`
+- `Privacy policy`, `Terms of use`, `Open source licenses`
+- 지원 이메일 또는 웹 지원 페이지
+
+콘텐츠 오류 신고에는 카드 ID와 앱·콘텐츠 버전을 포함할 수 있지만, 사용자 학습 기록은 명시적 동의 없이 첨부하지 않는다.
+
+### 25.23 전체 화면 대화상자와 시스템 메시지
+
+| ID | 발생 조건 | 제목 | 본문 | 주요 동작 |
+|---|---|---|---|---|
+| DLG-01 | 학습 중 종료 | `Leave this session?` | 완료한 카드는 저장되며 나중에 재개 가능 | `Leave session`, `Keep learning` |
+| DLG-02 | 전체 데이터 초기화 | `Reset all learning data?` | 로컬 진도와 즐겨찾기 삭제, 복구 불가 | `Reset data`, `Cancel` |
+| DLG-03 | 셀룰러 대용량 다운로드 | `Download using mobile data?` | 팩 이름과 정확한 용량 표시 | `Download`, `Wait for Wi-Fi` |
+| DLG-04 | 콘텐츠 버전 비호환 | `Update required` | 학습을 계속하려면 앱 업데이트 필요 | `Update app` |
+
+Android 알림 권한은 MVP에서 요구하지 않는다. 카메라·위치·연락처 권한도 요청하지 않는다. 파일 저장은 앱 전용 저장소를 사용해 일반 저장소 권한을 요청하지 않는다.
+
+### 25.24 로딩·오프라인·오류 상세
+
+| 위치 | 상태 | UI 처리 |
+|---|---|---|
+| 앱 시작 | 로컬 DB 준비 중 | 로고 + 2초 이내의 진행 표시, 5초 초과 시 복구 안내 |
+| 홈 | 서버 동기화 중 | 기존 로컬 콘텐츠 표시, 상단의 작은 동기화 아이콘 |
+| 홈 | 오프라인 | 비차단 배너, 다운로드된 세트 CTA 유지 |
+| 카드 | 이미지 손상 | 자리표시자 + `Skip card`; 오류 카드 응답은 통계에서 제외 |
+| 정답 | 오디오 없음 | 재생 버튼 비활성 + `Audio unavailable`; 텍스트 발음 유지 |
+| 목록 | 로컬 쿼리 실패 | 인라인 `Couldn’t load your cards` + `Try again` |
+| 콘텐츠 팩 | 저장 공간 부족 | 필요한 용량과 확보 방법 안내, 기존 콘텐츠 유지 |
+| 동기화 | 새 버전 검증 실패 | 임시 버전 삭제, 기존 버전 유지, 다음 연결 시 재시도 |
+
+오류 문구는 문제, 영향, 가능한 다음 행동 순으로 작성한다. 기술 용어와 예외 스택은 사용자 화면에 노출하지 않는다.
+
+### 25.25 화면 전환과 애니메이션
+
+| 전환 | 모션 |
+|---|---|
+| 최상위 탭 변경 | 콘텐츠 100~150ms 페이드, 과도한 좌우 슬라이드 금지 |
+| 목록 → 상세 | 200ms 수평 전환 또는 Material 기본 전환 |
+| 카드 판단 | 방향성 있는 이탈 180~240ms |
+| 정답 공개 | 아래에서 12dp 이동 + 180ms 페이드 인 |
+| 바텀시트 | Material 기본 스프링, 드래그 닫기 지원 |
+| 대화상자 | 배경 딤 + 짧은 스케일/페이드 |
+
+애니메이션은 입력을 지연시키지 않으며 300ms를 넘는 장식 모션을 반복하지 않는다. 시스템 모션 감소 시 위치 이동을 제거하고 페이드 중심으로 전환한다.
+
+### 25.26 접근성 화면설계 체크리스트
+
+- 모든 아이콘 버튼에 기능 중심 레이블을 제공한다. 예: `Play pronunciation`, `Remove from favorites`.
+- 정답 공개 전 카드 이미지의 대체 텍스트는 `Korean sign practice image`로 제한하고 한국어 원문·번역을 읽지 않는다.
+- 정답 공개 후 이미지는 `Sign showing 약국`처럼 학습 원문까지 읽을 수 있다.
+- 스와이프만으로 가능한 기능은 없어야 한다.
+- TalkBack 포커스 순서는 시각적 상→하 순서와 같아야 한다.
+- 화면 전환 시 새 화면의 제목 또는 핵심 결과로 포커스를 이동한다.
+- 결과 화면 자동 음성과 TalkBack 발화가 겹치면 TalkBack을 우선하고 자동 음성을 재생하지 않는다.
+- 200% 글자 크기에서 잘림, 겹침, 화면 밖 CTA가 없어야 한다.
+- `Known`과 `Not yet`는 색상뿐 아니라 아이콘·텍스트·방향으로 구분한다.
+- 그래프는 항목별 수치를 탐색 가능한 대체 텍스트로 제공한다.
+
+### 25.27 화면별 데이터 의존성
+
+| 화면 | 필수 로컬 데이터 | 선택 서버 데이터 |
+|---|---|---|
+| OB-01~04 | 온보딩 상태, 샘플 카드 | 없음 |
+| LN-01 | 관심 카테고리, 카드 진도, 로컬 manifest | 최신 manifest |
+| LN-02 | 카테고리, 난이도, 카드 수, 다운로드 상태 | 팩 크기와 최신 버전 |
+| ST-01 | 세션, 카드 이미지, 순번 | 없음 |
+| ST-02 | 카드 원문·뜻·설명·발음·오디오 | 미다운로드 오디오 대체 조회 |
+| ST-03 | 세션 집계, 진도 변화 | 없음 |
+| RV-01~02 | CardProgress, Card, 최근 이력 | 없음 |
+| PG-01 | LearningEvent 집계 | 없음 |
+| SE-01~04 | 로컬 설정, 앱·콘텐츠 버전 | 정책 문서 URL |
+
+필수 로컬 데이터가 있으면 서버 응답을 기다리지 않고 화면을 표시한다.
+
+### 25.28 화면별 분석 추적표
+
+| 화면 | 노출 이벤트 | 핵심 행동 이벤트 | 이탈 판단 |
+|---|---|---|---|
+| OB-01 | `onboarding_viewed` | next, skip | 다음 단계 미도달 |
+| OB-02 | `onboarding_viewed` | interest_selected, next | 선택 전 앱 종료 |
+| OB-03 | `tutorial_viewed` | tutorial_swiped | 유효 조작 미완료 |
+| LN-01 | `learn_home_viewed` | daily_set_started, category_opened | CTA 미선택 |
+| ST-01 | `card_presented` | card_answered | 카드별 무응답 종료 |
+| ST-02 | `answer_revealed` | audio, favorite, next | next 전 종료 |
+| ST-03 | `session_completed` | review_started, home_selected | 화면별 추가 이탈 없음 |
+| RV-01 | `review_home_viewed` | review_started, card_opened | 없음 |
+| PG-01 | `progress_viewed` | category_progress_opened | 없음 |
+| SE-03 | `privacy_viewed` | analytics_consent_changed, reset_requested | 없음 |
+
+분석 이벤트에는 화면에 표시된 자유 문구, 사용자 기기 파일 경로, 정밀 위치, 광고 식별자를 포함하지 않는다.
+
+### 25.29 화면설계서 산출물 기준
+
+Figma 또는 동등한 화면설계 산출물에는 최소 다음 프레임과 주석이 있어야 한다.
+
+1. OB-01~04의 기본 상태
+2. LN-01의 첫 사용자, 일반 사용자, 완료, 오프라인 상태
+3. LN-02의 정상, 카드 부족, 미다운로드 상태
+4. ST-01의 기본, 좌 드래그, 우 드래그, 이미지 오류 상태
+5. ST-02의 Known, Not yet, 오디오 재생, 긴 텍스트 상태
+6. ST-03의 복습 있음/없음 상태
+7. RV-01 각 탭의 데이터 있음/빈 상태와 필터 시트
+8. RV-02 기본 상태
+9. PG-01의 데이터 있음/첫 사용자 상태
+10. SE-01~04와 DLG-01~04
+11. 360×640dp 작은 화면과 200% 글자 크기 핵심 화면
+12. TalkBack 포커스 순서와 각 아이콘의 접근성 레이블
+
+각 프레임에는 화면 ID, 진입 경로, 표시 조건, 연결되는 다음 화면, 사용 FR/NFR ID를 주석으로 표시한다.
+
+### 25.30 화면-요구사항 추적표
+
+| 화면 | 관련 요구사항 |
+|---|---|
+| OB-01 | FR-001, NFR-030~034 |
+| OB-02 | FR-003, NFR-043 |
+| OB-03~04 | FR-002, FR-020~023, FR-030 |
+| LN-01~02 | FR-010~014, FR-050~053 |
+| ST-01 | FR-020~022, FR-025~026, NFR-002, NFR-031~034 |
+| ST-02 | FR-023~025, FR-030~033 |
+| ST-03 | FR-041~043 |
+| RV-01~02 | FR-031, FR-040, FR-044 |
+| PG-01 | FR-042~043 |
+| SE-01~02 | FR-003~005, FR-032, FR-045, FR-053 |
+| SE-03~04 | FR-005, FR-045, NFR-022~026 |
+
+### 25.31 화면설계 완료 정의
+
+다음 조건을 모두 충족하면 화면설계 단계가 완료된 것으로 본다.
+
+- 25.29의 필수 프레임이 모두 존재한다.
+- 모든 사용자 행동에 성공, 취소, 로딩, 빈 상태, 오류 상태 중 필요한 상태가 연결되어 있다.
+- 스와이프와 버튼 입력이 동일한 도메인 동작으로 연결된다.
+- 학습 중 종료, 데이터 초기화, 오프라인, 미디어 실패 흐름이 끊기지 않는다.
+- 모든 화면의 주요 문구가 영어 원문으로 확정되어 있다.
+- 컴포넌트 이름과 상태가 구현 명칭에 대응한다.
+- 360×640dp, 390×844dp, 412×915dp에서 핵심 흐름을 검토했다.
+- 글자 크기 200%, TalkBack, 모션 감소 상태를 검토했다.
+- 제품 담당자, UI 디자이너, Android 개발자, QA가 화면-요구사항 추적표를 확인했다.
 
 ---
 
