@@ -11,6 +11,8 @@ Kotlin/Jetpack Compose implementation of the Feeling Korean sign-learning app.
 
 Dependencies point inward. `:core:domain` must not import Android, Compose, Room, Hilt, or Media3 APIs.
 
+Phase 2 keeps learning rules, commands, use-case boundaries, and adapter ports in `:core:domain`. See `docs/adr/ADR-003-domain-contracts.md`.
+
 ## Local verification
 
 Use JDK 17 or newer and Android SDK 36.
