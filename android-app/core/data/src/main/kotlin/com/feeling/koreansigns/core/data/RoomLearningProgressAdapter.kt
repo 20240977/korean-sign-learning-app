@@ -12,6 +12,7 @@ import com.feeling.koreansigns.core.domain.CardId
 import com.feeling.koreansigns.core.domain.CardProgress
 import com.feeling.koreansigns.core.domain.ClockPort
 import com.feeling.koreansigns.core.domain.LearningProgressPort
+import com.feeling.koreansigns.core.domain.MasteryPolicy
 import com.feeling.koreansigns.core.domain.PersistAnswerCommand
 import com.feeling.koreansigns.core.domain.PersistAnswerResult
 import com.feeling.koreansigns.core.domain.RecallAnswer
@@ -94,6 +95,32 @@ class RoomLearningProgressAdapter
                 )
                 progressDao.trimRecent(RECENT_LIMIT)
                 PersistAnswerResult(updatedSession, progress.toDomain(), inserted = true)
+            }
+
+        override suspend fun correctAnswer(command: PersistAnswerCommand): PersistAnswerResult =
+            database.withTransaction {
+                val session =
+                    sessionDao.get(command.sessionId.value)?.toDomain()
+                        ?: throw StudyConflict("Session not found")
+                val answer = command.answer
+                val corrected = session.changeAnswer(answer.cardId, answer.answer, answer.answeredAtMillis)
+                val previous =
+                    progressDao.get(answer.cardId.value)
+                        ?: throw StudyConflict("Answer progress is missing")
+                sessionDao.upsertAnswer(
+                    corrected.answers.getValue(answer.cardId).toEntity(session.id, session.startedAtMillis),
+                )
+                val progress =
+                    previous.copy(
+                        lastAnswer = answer.answer.name,
+                        mastered =
+                            MasteryPolicy.isMastered(
+                                answer.answer,
+                                progressDao.completedKnownSessionCount(answer.cardId.value),
+                            ),
+                    )
+                progressDao.upsert(progress)
+                PersistAnswerResult(corrected, progress.toDomain(), inserted = false)
             }
 
         override suspend fun setFavorite(

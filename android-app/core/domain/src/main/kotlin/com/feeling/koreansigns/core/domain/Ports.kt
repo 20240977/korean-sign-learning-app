@@ -14,6 +14,8 @@ interface LearningProgressPort {
 
     suspend fun recordAnswer(command: PersistAnswerCommand): PersistAnswerResult
 
+    suspend fun correctAnswer(command: PersistAnswerCommand): PersistAnswerResult
+
     suspend fun setFavorite(
         cardId: CardId,
         favorite: Boolean,
