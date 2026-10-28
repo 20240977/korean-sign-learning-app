@@ -1,0 +1,845 @@
+{
+  "status": "UNVERIFIED",
+  "assets": [
+    {
+      "path": "images/pharmacy.jpg",
+      "source": "prototype:pharmacy",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/pharmacy.wav",
+      "source": "prototype:pharmacy",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/subway.jpg",
+      "source": "prototype:subway",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/subway.mp3",
+      "source": "prototype:subway",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/station.jpg",
+      "source": "prototype:station",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/station.mp3",
+      "source": "prototype:station",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/platform.jpg",
+      "source": "prototype:platform",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/platform.mp3",
+      "source": "prototype:platform",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/exit.jpg",
+      "source": "prototype:exit",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/exit.mp3",
+      "source": "prototype:exit",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/transfer.jpg",
+      "source": "prototype:transfer",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/transfer.mp3",
+      "source": "prototype:transfer",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/train-station.jpg",
+      "source": "prototype:train-station",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/train-station.mp3",
+      "source": "prototype:train-station",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/bus-stop.jpg",
+      "source": "prototype:bus-stop",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/bus-stop.mp3",
+      "source": "prototype:bus-stop",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/express-bus.jpg",
+      "source": "prototype:express-bus",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/express-bus.mp3",
+      "source": "prototype:express-bus",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/terminal.jpg",
+      "source": "prototype:terminal",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/terminal.mp3",
+      "source": "prototype:terminal",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/airport-bus.jpg",
+      "source": "prototype:airport-bus",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/airport-bus.mp3",
+      "source": "prototype:airport-bus",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/taxi-stand.jpg",
+      "source": "prototype:taxi-stand",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/taxi-stand.mp3",
+      "source": "prototype:taxi-stand",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/vacant-taxi.jpg",
+      "source": "prototype:vacant-taxi",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/vacant-taxi.mp3",
+      "source": "prototype:vacant-taxi",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/reserved-taxi.jpg",
+      "source": "prototype:reserved-taxi",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/reserved-taxi.mp3",
+      "source": "prototype:reserved-taxi",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/bike-rental.jpg",
+      "source": "prototype:bike-rental",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/bike-rental.mp3",
+      "source": "prototype:bike-rental",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/transit-card.jpg",
+      "source": "prototype:transit-card",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/transit-card.mp3",
+      "source": "prototype:transit-card",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/card-topup.jpg",
+      "source": "prototype:card-topup",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/card-topup.mp3",
+      "source": "prototype:card-topup",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/ticket-machine.jpg",
+      "source": "prototype:ticket-machine",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/ticket-machine.mp3",
+      "source": "prototype:ticket-machine",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/tourist-info.jpg",
+      "source": "prototype:tourist-info",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/tourist-info.mp3",
+      "source": "prototype:tourist-info",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/ticket-office.jpg",
+      "source": "prototype:ticket-office",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/ticket-office.mp3",
+      "source": "prototype:ticket-office",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/restroom.jpg",
+      "source": "prototype:restroom",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/restroom.mp3",
+      "source": "prototype:restroom",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/dakgalbi.jpg",
+      "source": "prototype:dakgalbi",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/dakgalbi.mp3",
+      "source": "prototype:dakgalbi",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/donkatsu.jpg",
+      "source": "prototype:donkatsu",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/donkatsu.mp3",
+      "source": "prototype:donkatsu",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/budae-jjigae.jpg",
+      "source": "prototype:budae-jjigae",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/budae-jjigae.mp3",
+      "source": "prototype:budae-jjigae",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/gamjatang.jpg",
+      "source": "prototype:gamjatang",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/gamjatang.mp3",
+      "source": "prototype:gamjatang",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/samgyeopsal.jpg",
+      "source": "prototype:samgyeopsal",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/samgyeopsal.mp3",
+      "source": "prototype:samgyeopsal",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/jokbal.jpg",
+      "source": "prototype:jokbal",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/jokbal.mp3",
+      "source": "prototype:jokbal",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/bunsikjip.jpg",
+      "source": "prototype:bunsikjip",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/bunsikjip.mp3",
+      "source": "prototype:bunsikjip",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/gopchang.jpg",
+      "source": "prototype:gopchang",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/gopchang.mp3",
+      "source": "prototype:gopchang",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/gukbap.jpg",
+      "source": "prototype:gukbap",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/gukbap.mp3",
+      "source": "prototype:gukbap",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/bibimbap.jpg",
+      "source": "prototype:bibimbap",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/bibimbap.mp3",
+      "source": "prototype:bibimbap",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/gimbap.jpg",
+      "source": "prototype:gimbap",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/gimbap.mp3",
+      "source": "prototype:gimbap",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/samgyetang.jpg",
+      "source": "prototype:samgyetang",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/samgyetang.mp3",
+      "source": "prototype:samgyetang",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/bulgogi.jpg",
+      "source": "prototype:bulgogi",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/bulgogi.mp3",
+      "source": "prototype:bulgogi",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/hanwoo.jpg",
+      "source": "prototype:hanwoo",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/hanwoo.mp3",
+      "source": "prototype:hanwoo",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/pojangmacha.jpg",
+      "source": "prototype:pojangmacha",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/pojangmacha.mp3",
+      "source": "prototype:pojangmacha",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/naengmyeon.jpg",
+      "source": "prototype:naengmyeon",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/naengmyeon.mp3",
+      "source": "prototype:naengmyeon",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/hoetjip.jpg",
+      "source": "prototype:hoetjip",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/hoetjip.mp3",
+      "source": "prototype:hoetjip",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/kalguksu.jpg",
+      "source": "prototype:kalguksu",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/kalguksu.mp3",
+      "source": "prototype:kalguksu",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/gisa-sikdang.jpg",
+      "source": "prototype:gisa-sikdang",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/gisa-sikdang.mp3",
+      "source": "prototype:gisa-sikdang",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/sundae-gukbap.jpg",
+      "source": "prototype:sundae-gukbap",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/sundae-gukbap.mp3",
+      "source": "prototype:sundae-gukbap",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/open.jpg",
+      "source": "prototype:open",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/open.wav",
+      "source": "prototype:open",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/store.jpg",
+      "source": "prototype:store",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/store.wav",
+      "source": "prototype:store",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/emergency.jpg",
+      "source": "prototype:emergency",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/emergency.wav",
+      "source": "prototype:emergency",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/myeongdong.jpg",
+      "source": "assets/generated/travel/myeongdong.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/typecast/myeongdong.mp3",
+      "source": "assets/audio/typecast/myeongdong.mp3",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/gemini/myeongdong.wav",
+      "source": "assets/audio/gemini/myeongdong.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/hongdae.jpg",
+      "source": "assets/generated/travel/hongdae.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/typecast/hongdae.mp3",
+      "source": "assets/audio/typecast/hongdae.mp3",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/gemini/hongdae.wav",
+      "source": "assets/audio/gemini/hongdae.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/seongsu.jpg",
+      "source": "assets/generated/travel/seongsu.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/typecast/seongsu.mp3",
+      "source": "assets/audio/typecast/seongsu.mp3",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/gemini/seongsu.wav",
+      "source": "assets/audio/gemini/seongsu.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/ikseondong.jpg",
+      "source": "assets/generated/travel/ikseondong.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/typecast/ikseondong.mp3",
+      "source": "assets/audio/typecast/ikseondong.mp3",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/gemini/ikseondong.wav",
+      "source": "assets/audio/gemini/ikseondong.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/bukchon.jpg",
+      "source": "assets/generated/travel/bukchon.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/typecast/bukchon.mp3",
+      "source": "assets/audio/typecast/bukchon.mp3",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/gemini/bukchon.wav",
+      "source": "assets/audio/gemini/bukchon.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/gyeongbokgung.jpg",
+      "source": "assets/generated/travel/gyeongbokgung.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/typecast/gyeongbokgung.mp3",
+      "source": "assets/audio/typecast/gyeongbokgung.mp3",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/gemini/gyeongbokgung.wav",
+      "source": "assets/audio/gemini/gyeongbokgung.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/gwangjang-market.jpg",
+      "source": "assets/generated/travel/gwangjang-market.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/typecast/gwangjang-market.mp3",
+      "source": "assets/audio/typecast/gwangjang-market.mp3",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/gemini/gwangjang-market.wav",
+      "source": "assets/audio/gemini/gwangjang-market.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/namsan-tower.jpg",
+      "source": "assets/generated/travel/namsan-tower.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/typecast/namsan-tower.mp3",
+      "source": "assets/audio/typecast/namsan-tower.mp3",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/gemini/namsan-tower.wav",
+      "source": "assets/audio/gemini/namsan-tower.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/hangang-park.jpg",
+      "source": "assets/generated/travel/hangang-park.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/typecast/hangang-park.mp3",
+      "source": "assets/audio/typecast/hangang-park.mp3",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/gemini/hangang-park.wav",
+      "source": "assets/audio/gemini/hangang-park.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/dongdaemun.jpg",
+      "source": "assets/generated/travel/dongdaemun.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/typecast/dongdaemun.mp3",
+      "source": "assets/audio/typecast/dongdaemun.mp3",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/gemini/dongdaemun.wav",
+      "source": "assets/audio/gemini/dongdaemun.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/insadong.jpg",
+      "source": "assets/generated/travel/insadong.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/typecast/insadong.mp3",
+      "source": "assets/audio/typecast/insadong.mp3",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/gemini/insadong.wav",
+      "source": "assets/audio/gemini/insadong.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/haeundae.jpg",
+      "source": "assets/generated/travel/haeundae.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/typecast/haeundae.mp3",
+      "source": "assets/audio/typecast/haeundae.mp3",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/gemini/haeundae.wav",
+      "source": "assets/audio/gemini/haeundae.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/gamcheon.jpg",
+      "source": "assets/generated/travel/gamcheon.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/typecast/gamcheon.mp3",
+      "source": "assets/audio/typecast/gamcheon.mp3",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/jeonju-hanok.jpg",
+      "source": "assets/generated/travel/jeonju-hanok.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/typecast/jeonju-hanok.mp3",
+      "source": "assets/audio/typecast/jeonju-hanok.mp3",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/jeju-olle.jpg",
+      "source": "assets/generated/travel/jeju-olle.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/typecast/jeju-olle.mp3",
+      "source": "assets/audio/typecast/jeju-olle.mp3",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/cafe.jpg",
+      "source": "assets/generated/travel/cafe.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/typecast/cafe.mp3",
+      "source": "assets/audio/typecast/cafe.mp3",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/photo-zone.jpg",
+      "source": "assets/generated/travel/photo-zone.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/typecast/photo-zone.mp3",
+      "source": "assets/audio/typecast/photo-zone.mp3",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/jontong-market.jpg",
+      "source": "assets/generated/travel/jontong-market.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/typecast/jontong-market.mp3",
+      "source": "assets/audio/typecast/jontong-market.mp3",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/tourist-info-new.jpg",
+      "source": "assets/generated/travel/tourist-info.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/typecast/tourist-info-new.mp3",
+      "source": "assets/audio/typecast/tourist-info-new.mp3",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/luggage-storage.jpg",
+      "source": "assets/generated/travel/luggage-storage.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/typecast/luggage-storage.mp3",
+      "source": "assets/audio/typecast/luggage-storage.mp3",
+      "status": "UNVERIFIED",
+      "evidence": null
+    }
+  ]
+}

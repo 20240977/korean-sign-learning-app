@@ -1,0 +1,326 @@
+{
+  "locale": "en",
+  "reviewStatus": "DRAFT",
+  "cards": {
+    "pharmacy": {
+      "meaning": "Pharmacy",
+      "explanation": "Look for this sign when you need medicine or everyday health supplies.",
+      "reviewStatus": "DRAFT"
+    },
+    "subway": {
+      "meaning": "Subway",
+      "explanation": "Marks a subway entrance or nearby direction sign, one of the most useful transport words in Korea.",
+      "reviewStatus": "DRAFT"
+    },
+    "station": {
+      "meaning": "Seoul Station",
+      "explanation": "A major station name that helps you recognize 역, meaning station, at the end of place names.",
+      "reviewStatus": "DRAFT"
+    },
+    "platform": {
+      "meaning": "Platform",
+      "explanation": "Follow this sign to the area where passengers board trains or subway cars.",
+      "reviewStatus": "DRAFT"
+    },
+    "exit": {
+      "meaning": "Exit",
+      "explanation": "Usually appears on bright yellow station signs that guide you outside.",
+      "reviewStatus": "DRAFT"
+    },
+    "transfer": {
+      "meaning": "Transfer",
+      "explanation": "Follow this sign when changing to another subway line or transport service.",
+      "reviewStatus": "DRAFT"
+    },
+    "train-station": {
+      "meaning": "Train station",
+      "explanation": "Marks a railway station for intercity trains, including high-speed rail services such as KTX or SRT.",
+      "reviewStatus": "DRAFT"
+    },
+    "bus-stop": {
+      "meaning": "Bus stop",
+      "explanation": "Marks the roadside place where city and local buses pick up passengers.",
+      "reviewStatus": "DRAFT"
+    },
+    "express-bus": {
+      "meaning": "Express bus",
+      "explanation": "Look for this at terminals when traveling by bus to another city.",
+      "reviewStatus": "DRAFT"
+    },
+    "terminal": {
+      "meaning": "Terminal",
+      "explanation": "The Korean spelling of terminal, commonly used for major bus and transport buildings.",
+      "reviewStatus": "DRAFT"
+    },
+    "airport-bus": {
+      "meaning": "Airport bus",
+      "explanation": "Marks a bus or stop that travels to an airport, useful for arrival and departure days.",
+      "reviewStatus": "DRAFT"
+    },
+    "taxi-stand": {
+      "meaning": "Taxi stand",
+      "explanation": "A designated queue where travelers can safely board taxis at airports, stations, and busy areas.",
+      "reviewStatus": "DRAFT"
+    },
+    "vacant-taxi": {
+      "meaning": "Vacant taxi",
+      "explanation": "A red 빈차 light means the taxi is empty and available for hire, not unavailable.",
+      "reviewStatus": "DRAFT"
+    },
+    "reserved-taxi": {
+      "meaning": "Reserved",
+      "explanation": "This taxi display means the taxi is already booked; 휴무 means it is off duty.",
+      "reviewStatus": "DRAFT"
+    },
+    "bike-rental": {
+      "meaning": "Bicycle rental",
+      "explanation": "Marks a public or private bicycle station where bikes can be rented and returned.",
+      "reviewStatus": "DRAFT"
+    },
+    "transit-card": {
+      "meaning": "Transit card",
+      "explanation": "Look for this where rechargeable cards for buses and subways are sold or accepted.",
+      "reviewStatus": "DRAFT"
+    },
+    "card-topup": {
+      "meaning": "Card top-up",
+      "explanation": "Marks a machine or counter where money can be added to a transit card.",
+      "reviewStatus": "DRAFT"
+    },
+    "ticket-machine": {
+      "meaning": "Ticket machine",
+      "explanation": "A self-service machine for buying or printing transport and admission tickets.",
+      "reviewStatus": "DRAFT"
+    },
+    "tourist-info": {
+      "meaning": "Tourist information",
+      "explanation": "Find this information counter when you need directions, maps, or travel help.",
+      "reviewStatus": "DRAFT"
+    },
+    "ticket-office": {
+      "meaning": "Ticket office",
+      "explanation": "A staffed place that sells tickets at stations, terminals, and tourist attractions.",
+      "reviewStatus": "DRAFT"
+    },
+    "restroom": {
+      "meaning": "Restroom",
+      "explanation": "One of the most useful signs when using stations, terminals, and other public transport facilities.",
+      "reviewStatus": "DRAFT"
+    },
+    "dakgalbi": {
+      "meaning": "Spicy stir-fried chicken",
+      "explanation": "Usually serves spicy chicken stir-fried with cabbage and rice cakes, often finished with fried rice.",
+      "reviewStatus": "DRAFT"
+    },
+    "donkatsu": {
+      "meaning": "Pork cutlet",
+      "explanation": "Usually serves breaded fried pork cutlets with sauce, rice, cabbage, and soup.",
+      "reviewStatus": "DRAFT"
+    },
+    "budae-jjigae": {
+      "meaning": "Army-base stew",
+      "explanation": "Usually serves a spicy stew with sausage, ham, beans, tofu, and instant noodles.",
+      "reviewStatus": "DRAFT"
+    },
+    "gamjatang": {
+      "meaning": "Pork backbone stew",
+      "explanation": "Usually serves pork backbone stew with potatoes, greens, and perilla seeds.",
+      "reviewStatus": "DRAFT"
+    },
+    "samgyeopsal": {
+      "meaning": "Grilled pork belly",
+      "explanation": "Usually serves thick pork belly slices grilled at the table with wraps and side dishes.",
+      "reviewStatus": "DRAFT"
+    },
+    "jokbal": {
+      "meaning": "Braised pig's trotters",
+      "explanation": "Usually serves soy-braised pig's trotters sliced for sharing with wraps and sauces.",
+      "reviewStatus": "DRAFT"
+    },
+    "bunsikjip": {
+      "meaning": "Korean snack shop",
+      "explanation": "Usually sells inexpensive favorites such as tteokbokki, gimbap, fish cake, and fried snacks.",
+      "reviewStatus": "DRAFT"
+    },
+    "gopchang": {
+      "meaning": "Grilled intestines",
+      "explanation": "Usually serves beef or pork intestines grilled with vegetables, often followed by fried rice.",
+      "reviewStatus": "DRAFT"
+    },
+    "gukbap": {
+      "meaning": "Soup with rice",
+      "explanation": "Usually serves a hot meat or vegetable soup with rice in the bowl or on the side.",
+      "reviewStatus": "DRAFT"
+    },
+    "bibimbap": {
+      "meaning": "Mixed rice",
+      "explanation": "Usually serves rice mixed with seasoned vegetables, egg, meat, and gochujang.",
+      "reviewStatus": "DRAFT"
+    },
+    "gimbap": {
+      "meaning": "Seaweed rice rolls",
+      "explanation": "Usually sells rice and fillings rolled in seaweed, often with noodles or tteokbokki.",
+      "reviewStatus": "DRAFT"
+    },
+    "samgyetang": {
+      "meaning": "Ginseng chicken soup",
+      "explanation": "Usually serves a whole young chicken stuffed with rice, ginseng, garlic, and jujube in broth.",
+      "reviewStatus": "DRAFT"
+    },
+    "bulgogi": {
+      "meaning": "Marinated beef",
+      "explanation": "Usually serves thin beef slices marinated in a sweet-savory sauce and grilled or pan-cooked.",
+      "reviewStatus": "DRAFT"
+    },
+    "hanwoo": {
+      "meaning": "Korean beef",
+      "explanation": "Specializes in premium Korean-raised beef, commonly served as barbecue or selected cuts.",
+      "reviewStatus": "DRAFT"
+    },
+    "pojangmacha": {
+      "meaning": "Street tent bar",
+      "explanation": "Usually sells casual drinking snacks such as fish cake, pancakes, grilled dishes, and soju.",
+      "reviewStatus": "DRAFT"
+    },
+    "naengmyeon": {
+      "meaning": "Cold noodles",
+      "explanation": "Usually serves chewy buckwheat noodles in cold broth or mixed with a spicy sauce.",
+      "reviewStatus": "DRAFT"
+    },
+    "hoetjip": {
+      "meaning": "Raw fish restaurant",
+      "explanation": "Usually serves sliced raw fish, shellfish, and other fresh seafood with side dishes.",
+      "reviewStatus": "DRAFT"
+    },
+    "kalguksu": {
+      "meaning": "Knife-cut noodles",
+      "explanation": "Usually serves handmade wheat noodles cut with a knife in a hot anchovy, clam, or chicken broth.",
+      "reviewStatus": "DRAFT"
+    },
+    "gisa-sikdang": {
+      "meaning": "Drivers' restaurant",
+      "explanation": "Usually sells generous, affordable home-style set meals originally aimed at taxi and truck drivers.",
+      "reviewStatus": "DRAFT"
+    },
+    "sundae-gukbap": {
+      "meaning": "Blood sausage soup with rice",
+      "explanation": "Usually serves a hot soup with Korean blood sausage and pork, accompanied by rice.",
+      "reviewStatus": "DRAFT"
+    },
+    "open": {
+      "meaning": "Open for business",
+      "explanation": "You will see this when a shop or restaurant is currently open.",
+      "reviewStatus": "DRAFT"
+    },
+    "store": {
+      "meaning": "Convenience store",
+      "explanation": "A useful stop for drinks, snacks, transit cards, and small essentials.",
+      "reviewStatus": "DRAFT"
+    },
+    "emergency": {
+      "meaning": "Emergency exit",
+      "explanation": "Follow this sign only when you need the emergency way out.",
+      "reviewStatus": "DRAFT"
+    },
+    "myeongdong": {
+      "meaning": "Myeongdong",
+      "explanation": "A shopping district in central Seoul; this name appears on station and street signs.",
+      "reviewStatus": "DRAFT"
+    },
+    "hongdae": {
+      "meaning": "Hongdae Entrance",
+      "explanation": "The station name for the Hongik University area, known for shops, cafes and live music.",
+      "reviewStatus": "DRAFT"
+    },
+    "seongsu": {
+      "meaning": "Seongsu-dong",
+      "explanation": "A Seoul neighborhood with cafes and shops in converted industrial buildings.",
+      "reviewStatus": "DRAFT"
+    },
+    "ikseondong": {
+      "meaning": "Ikseon-dong",
+      "explanation": "A neighborhood of narrow lanes and traditional houses used as cafes and restaurants.",
+      "reviewStatus": "DRAFT"
+    },
+    "bukchon": {
+      "meaning": "Bukchon Hanok Village",
+      "explanation": "A traditional residential neighborhood. Keep voices low and respect residents and visiting hours.",
+      "reviewStatus": "DRAFT"
+    },
+    "gyeongbokgung": {
+      "meaning": "Gyeongbokgung Palace",
+      "explanation": "A royal palace in Seoul. Follow ticket and entrance signs when visiting.",
+      "reviewStatus": "DRAFT"
+    },
+    "gwangjang-market": {
+      "meaning": "Gwangjang Market",
+      "explanation": "A traditional Seoul market with food stalls and textile shops.",
+      "reviewStatus": "DRAFT"
+    },
+    "namsan-tower": {
+      "meaning": "Namsan Seoul Tower",
+      "explanation": "A tower on Namsan hill; signs guide visitors toward the viewpoint and transport connections.",
+      "reviewStatus": "DRAFT"
+    },
+    "hangang-park": {
+      "meaning": "Hangang Park",
+      "explanation": "Parks along the Han River. Check the specific park name before choosing a route.",
+      "reviewStatus": "DRAFT"
+    },
+    "dongdaemun": {
+      "meaning": "Dongdaemun",
+      "explanation": "A landmark and district name used on signs for the east gate and nearby shopping areas.",
+      "reviewStatus": "DRAFT"
+    },
+    "insadong": {
+      "meaning": "Insadong",
+      "explanation": "A Seoul neighborhood with craft shops, galleries and traditional tea houses.",
+      "reviewStatus": "DRAFT"
+    },
+    "haeundae": {
+      "meaning": "Haeundae",
+      "explanation": "A district and beach area in Busan; check whether the sign points to the beach or station.",
+      "reviewStatus": "DRAFT"
+    },
+    "gamcheon": {
+      "meaning": "Gamcheon Culture Village",
+      "explanation": "A hillside residential neighborhood in Busan with art routes. Respect homes and residents.",
+      "reviewStatus": "DRAFT"
+    },
+    "jeonju-hanok": {
+      "meaning": "Jeonju Hanok Village",
+      "explanation": "A traditional-house district in Jeonju with cultural sites, shops and accommodation.",
+      "reviewStatus": "DRAFT"
+    },
+    "jeju-olle": {
+      "meaning": "Jeju Olle Trail",
+      "explanation": "Walking routes around Jeju. Check the route number, distance and weather before starting.",
+      "reviewStatus": "DRAFT"
+    },
+    "cafe": {
+      "meaning": "Cafe",
+      "explanation": "A place for coffee, other drinks and often desserts.",
+      "reviewStatus": "DRAFT"
+    },
+    "photo-zone": {
+      "meaning": "Photo zone",
+      "explanation": "A designated place to take pictures. Check any access or photography restrictions.",
+      "reviewStatus": "DRAFT"
+    },
+    "jontong-market": {
+      "meaning": "Traditional market",
+      "explanation": "A local market selling food and everyday goods. The source card ID spelling is preserved.",
+      "reviewStatus": "DRAFT"
+    },
+    "tourist-info-new": {
+      "meaning": "Tourist information",
+      "explanation": "A visitor information point for maps, directions and local travel help.",
+      "reviewStatus": "DRAFT"
+    },
+    "luggage-storage": {
+      "meaning": "Luggage storage",
+      "explanation": "A place to leave bags temporarily. Check the fee, opening hours and collection procedure.",
+      "reviewStatus": "DRAFT"
+    }
+  }
+}

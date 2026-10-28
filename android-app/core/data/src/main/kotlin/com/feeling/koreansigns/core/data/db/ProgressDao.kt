@@ -8,7 +8,10 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface ProgressDao {
-    @Query("SELECT * FROM card_progress ORDER BY last_seen_at DESC, card_id")
+    @Query(
+        "SELECT p.* FROM card_progress p LEFT JOIN recent_card r ON p.card_id = r.card_id " +
+            "ORDER BY COALESCE(r.sequence, 0) DESC, p.card_id",
+    )
     fun observeAll(): Flow<List<CardProgressEntity>>
 
     @Query("SELECT * FROM card_progress WHERE card_id = :cardId LIMIT 1")

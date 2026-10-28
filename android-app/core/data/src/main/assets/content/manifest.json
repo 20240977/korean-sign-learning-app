@@ -1,0 +1,1505 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "developmentOnly": true,
+  "sourceHash": "cb18320c5d2b5fc95f3275b9d572733f7443be00a99ec662369c19863ac4d61a",
+  "locales": [
+    "en",
+    "ja",
+    "zh-Hans"
+  ],
+  "cards": [
+    {
+      "id": "pharmacy",
+      "korean": "약국",
+      "romanization": "yak-guk",
+      "categoryId": "DAILY",
+      "sortOrder": 0,
+      "image": {
+        "path": "images/pharmacy.jpg",
+        "sha256": "33d42f2de6dd7d630f04d20046e36d02f1ba80f3f162604ac4eed02b81091f84",
+        "bytes": 102287,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/pharmacy.wav",
+          "sha256": "d0888f78fe441e69ee260cc287948c272d0a7bcb273299b4d2f26e134b6637e9",
+          "bytes": 24364,
+          "mimeType": "audio/wav"
+        }
+      ]
+    },
+    {
+      "id": "subway",
+      "korean": "지하철",
+      "romanization": "ji-ha-cheol",
+      "categoryId": "TRANSPORT",
+      "sortOrder": 1,
+      "image": {
+        "path": "images/subway.jpg",
+        "sha256": "b08a8f1cea00c93d340fea19c5c779f44b9d543abcaa24af5b204f3416321ba4",
+        "bytes": 118224,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/subway.mp3",
+          "sha256": "5eb100d890216036cb61cbfa420989b928d0039383af9f7d6668c85443fac1c0",
+          "bytes": 9024,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "station",
+      "korean": "서울역",
+      "romanization": "seo-ul-yeok",
+      "categoryId": "TRANSPORT",
+      "sortOrder": 2,
+      "image": {
+        "path": "images/station.jpg",
+        "sha256": "5be8b1557d9278e2d7c1b5c9ae9ca4794245cba8b23998ebf530bb2ad76a0dc8",
+        "bytes": 78907,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/station.mp3",
+          "sha256": "4c736879def171babbb64e5f949c0c5ec88d84b106a5b92237b361f42b222ffe",
+          "bytes": 8256,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "platform",
+      "korean": "승강장",
+      "romanization": "seung-gang-jang",
+      "categoryId": "TRANSPORT",
+      "sortOrder": 3,
+      "image": {
+        "path": "images/platform.jpg",
+        "sha256": "7b7833451543452e1e85b74cde74512e430ca4627ca4e871a9e5367f6b735c23",
+        "bytes": 91139,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/platform.mp3",
+          "sha256": "6e4e347d8097ad06a4a163024f311b8488d8c45ced3d1df1db3182187185185d",
+          "bytes": 9600,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "exit",
+      "korean": "출구",
+      "romanization": "chul-gu",
+      "categoryId": "TRANSPORT",
+      "sortOrder": 4,
+      "image": {
+        "path": "images/exit.jpg",
+        "sha256": "5e95a3fdc2f0f017f9748c69f8b04314789a14f75d73d39ca3f629ce22e8cc3a",
+        "bytes": 88545,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/exit.mp3",
+          "sha256": "81449db0851954b7c7d0c3646d9b74d9fdcd07210c6a8ea23dd418062a1b2a6e",
+          "bytes": 8448,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "korean": "환승",
+      "romanization": "hwan-seung",
+      "categoryId": "TRANSPORT",
+      "sortOrder": 5,
+      "image": {
+        "path": "images/transfer.jpg",
+        "sha256": "ce8f6cd2bb243fd2be641fec9ff1585a89272211c8371d074b3568086582ce54",
+        "bytes": 90625,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/transfer.mp3",
+          "sha256": "2d24478821a0c03f09d884ee234a47d9cc7e7cbbdd44b2d11e92a6603ac93e8f",
+          "bytes": 8256,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "train-station",
+      "korean": "기차역",
+      "romanization": "gi-cha-yeok",
+      "categoryId": "TRANSPORT",
+      "sortOrder": 6,
+      "image": {
+        "path": "images/train-station.jpg",
+        "sha256": "ed5fa1a0b5141b7e811406a14c3c226a5fe868420d68bd7e55a65551a3ffd7df",
+        "bytes": 131251,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/train-station.mp3",
+          "sha256": "7eefcb9c8ade7307b6b50e99b90975bf2bd0e2c7a01fbfce50e425d07ac24659",
+          "bytes": 8064,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "bus-stop",
+      "korean": "버스 정류장",
+      "romanization": "beo-seu jeong-ryu-jang",
+      "categoryId": "TRANSPORT",
+      "sortOrder": 7,
+      "image": {
+        "path": "images/bus-stop.jpg",
+        "sha256": "e2898bc506e7d7f6d20f9e1b5f43cbc21c7227391b0354532e21fb920ac657a1",
+        "bytes": 106243,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/bus-stop.mp3",
+          "sha256": "01f212db6887c6b751635dd8087f32a2147e91492ab68b0cc2b0afa886f148ff",
+          "bytes": 12096,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "express-bus",
+      "korean": "고속버스",
+      "romanization": "go-sok-beo-seu",
+      "categoryId": "TRANSPORT",
+      "sortOrder": 8,
+      "image": {
+        "path": "images/express-bus.jpg",
+        "sha256": "d31899da31a3fe916bd7c1590416546c66da5c94a7e7a6c96b010a1f11a7860a",
+        "bytes": 102727,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/express-bus.mp3",
+          "sha256": "34acabc400dc1b0e7c292a439991db7cffd073a625e1465bdb2e39b061406f09",
+          "bytes": 10752,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "terminal",
+      "korean": "터미널",
+      "romanization": "teo-mi-neol",
+      "categoryId": "TRANSPORT",
+      "sortOrder": 9,
+      "image": {
+        "path": "images/terminal.jpg",
+        "sha256": "80fde49bbaf78f00f6755a2fa2e24df3b828bc0a69641b038741b1549ca796de",
+        "bytes": 115862,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/terminal.mp3",
+          "sha256": "0c0e64486a23984e71d60d1e5e26ce6e1d891e1b030a296defaa4d43951a7cd4",
+          "bytes": 7872,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "airport-bus",
+      "korean": "공항버스",
+      "romanization": "gong-hang-beo-seu",
+      "categoryId": "TRANSPORT",
+      "sortOrder": 10,
+      "image": {
+        "path": "images/airport-bus.jpg",
+        "sha256": "f7cc9596c73de3ac1fb70ee9a6d9bd15f2993d1b2fc3dd018762883df3350336",
+        "bytes": 101864,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/airport-bus.mp3",
+          "sha256": "2db8d2f33461012be45169188d50b2e707fc0f227ae7b48b188f0ce1c3e82f33",
+          "bytes": 10560,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "taxi-stand",
+      "korean": "택시 승강장",
+      "romanization": "taek-si seung-gang-jang",
+      "categoryId": "TRANSPORT",
+      "sortOrder": 11,
+      "image": {
+        "path": "images/taxi-stand.jpg",
+        "sha256": "efd30cee1a99e062a371cac6de8dd6fa8f7c52242b990f231be544822f2546b7",
+        "bytes": 100731,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/taxi-stand.mp3",
+          "sha256": "36f909f2eeb4cd29f6c97349c9e6cc7793ed3849259a9197617459b8b9794741",
+          "bytes": 13248,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "vacant-taxi",
+      "korean": "빈차",
+      "romanization": "bin-cha",
+      "categoryId": "TRANSPORT",
+      "sortOrder": 12,
+      "image": {
+        "path": "images/vacant-taxi.jpg",
+        "sha256": "c3ca7573fa1f7e06db42df67063a46cb7f690f251a0048c2b7830a085f092042",
+        "bytes": 57250,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/vacant-taxi.mp3",
+          "sha256": "816118fba2265d622fb30eb622ef21596fb85ad86eea545ce6c7ff33b1283bbc",
+          "bytes": 8448,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "reserved-taxi",
+      "korean": "예약",
+      "romanization": "ye-yak",
+      "categoryId": "TRANSPORT",
+      "sortOrder": 13,
+      "image": {
+        "path": "images/reserved-taxi.jpg",
+        "sha256": "ae5b3ac1e6a743bf5043b3ce6f8d0142b69557e3bd3cb79e5c8dabf2dd5e0c79",
+        "bytes": 84238,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/reserved-taxi.mp3",
+          "sha256": "6a5ca9578d1caff3dd06f4cc1da95610ffa44bb86c8742f878aeb965be1bf26c",
+          "bytes": 6528,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "bike-rental",
+      "korean": "자전거 대여소",
+      "romanization": "ja-jeon-geo dae-yeo-so",
+      "categoryId": "TRANSPORT",
+      "sortOrder": 14,
+      "image": {
+        "path": "images/bike-rental.jpg",
+        "sha256": "957d5de61d1e0f845200188c8977849412a4d8dbfd76ee6419f92121f4616919",
+        "bytes": 158506,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/bike-rental.mp3",
+          "sha256": "acd460a5a1b0ea5b4d33085cef73112b487eb79f95a48173e14e6e9d7f1139a4",
+          "bytes": 13248,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "transit-card",
+      "korean": "교통카드",
+      "romanization": "gyo-tong-ka-deu",
+      "categoryId": "TRANSPORT",
+      "sortOrder": 15,
+      "image": {
+        "path": "images/transit-card.jpg",
+        "sha256": "fff4429984013dcb887d6415bb2f093dbd8ce9104bd959972f6862a401b75868",
+        "bytes": 81690,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/transit-card.mp3",
+          "sha256": "f189664a0ea5ecf2d37c00220a5c4724720d017af3894c4609ad604bd493592b",
+          "bytes": 10176,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "card-topup",
+      "korean": "카드 충전",
+      "romanization": "ka-deu chung-jeon",
+      "categoryId": "TRANSPORT",
+      "sortOrder": 16,
+      "image": {
+        "path": "images/card-topup.jpg",
+        "sha256": "5567937d209230227f4847d4d4f4b890abedb1374102fd711088cd81cdb470de",
+        "bytes": 77785,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/card-topup.mp3",
+          "sha256": "eb9194cc737fd005809756984954c21c6db13fcfefd0aa765f8b85c1c7155265",
+          "bytes": 12480,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "ticket-machine",
+      "korean": "무인 발권기",
+      "romanization": "mu-in bal-gwon-gi",
+      "categoryId": "TRANSPORT",
+      "sortOrder": 17,
+      "image": {
+        "path": "images/ticket-machine.jpg",
+        "sha256": "c9f802548f9624f8486ef9952321332ed9c39c4578c56f8560860506326e1b7e",
+        "bytes": 95037,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/ticket-machine.mp3",
+          "sha256": "42ece42d030c781c05e24953993a7a0e0b998b3f5ed172b09a9d654ff7529908",
+          "bytes": 12864,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "tourist-info",
+      "korean": "관광안내소",
+      "romanization": "gwan-gwang-an-nae-so",
+      "categoryId": "TRANSPORT",
+      "sortOrder": 18,
+      "image": {
+        "path": "images/tourist-info.jpg",
+        "sha256": "61bd8cd981ec3f1395058f5aebb35a3d3a8de911c044dd7654ab1f73438fcf9a",
+        "bytes": 99879,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/tourist-info.mp3",
+          "sha256": "f95fee5b33ec2d1bff0a96688b8f690f8a330845cc8162b2a69100c09446656a",
+          "bytes": 12096,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "ticket-office",
+      "korean": "매표소",
+      "romanization": "mae-pyo-so",
+      "categoryId": "TRANSPORT",
+      "sortOrder": 19,
+      "image": {
+        "path": "images/ticket-office.jpg",
+        "sha256": "07f5deef1ec939af6313f80e52d4c01c99baea8eacccff4aaa1f609efbf0a0e6",
+        "bytes": 110664,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/ticket-office.mp3",
+          "sha256": "37b4419ded96ac47226feecc56a143eca22bf4deb8511480b11a8f1e289fa43b",
+          "bytes": 9216,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "restroom",
+      "korean": "화장실",
+      "romanization": "hwa-jang-sil",
+      "categoryId": "TRANSPORT",
+      "sortOrder": 20,
+      "image": {
+        "path": "images/restroom.jpg",
+        "sha256": "3f39432215c2815a53b4da23871d9cea5f69a626023e38be1c1830d239e2f7dd",
+        "bytes": 97975,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/restroom.mp3",
+          "sha256": "fa2b79e973f4f764170c79b13ea556daca0951be0fa591ce40fec7d230d43b42",
+          "bytes": 9792,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "dakgalbi",
+      "korean": "닭갈비",
+      "romanization": "dak-gal-bi",
+      "categoryId": "FOOD",
+      "sortOrder": 21,
+      "image": {
+        "path": "images/dakgalbi.jpg",
+        "sha256": "f6210364f9f7c4c0b6964b13f016405234292e1a13890a14a5ea034af8ed6054",
+        "bytes": 174689,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/dakgalbi.mp3",
+          "sha256": "127477e3781d641a0d23fd64a82d660bff69ca2169b9e8ca7e470e2b231bcbb3",
+          "bytes": 9216,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "donkatsu",
+      "korean": "돈까스",
+      "romanization": "don-kka-seu",
+      "categoryId": "FOOD",
+      "sortOrder": 22,
+      "image": {
+        "path": "images/donkatsu.jpg",
+        "sha256": "cc1e94ef231a3ef66bfa2eb7d70f29f339fe1cbb45ae8e015fc7fc35e73ac727",
+        "bytes": 140138,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/donkatsu.mp3",
+          "sha256": "15695fa13471c77161a6b2f280521578ae8b056a1b89059414b0eedc08c2afb6",
+          "bytes": 9600,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "budae-jjigae",
+      "korean": "부대찌개",
+      "romanization": "bu-dae-jji-gae",
+      "categoryId": "FOOD",
+      "sortOrder": 23,
+      "image": {
+        "path": "images/budae-jjigae.jpg",
+        "sha256": "f1ac29826f604969a44b0a75af4f929249655f58dd772722d74d27fe74e9126d",
+        "bytes": 137231,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/budae-jjigae.mp3",
+          "sha256": "e3b1d803b3898389c809195034aaf1cef0cc85e44f1e1956744fb22934342203",
+          "bytes": 9984,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "gamjatang",
+      "korean": "감자탕",
+      "romanization": "gam-ja-tang",
+      "categoryId": "FOOD",
+      "sortOrder": 24,
+      "image": {
+        "path": "images/gamjatang.jpg",
+        "sha256": "b11a38a2cd5db1abbff06c8799787ea0d8c00427e8b52e8c55f96a864a99300f",
+        "bytes": 134949,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/gamjatang.mp3",
+          "sha256": "9b1554e8b749efcb3b74fdcf0dfb18ef949dfba68b1e7baba3b9e4c1c29fae83",
+          "bytes": 9600,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "samgyeopsal",
+      "korean": "삼겹살",
+      "romanization": "sam-gyeop-sal",
+      "categoryId": "FOOD",
+      "sortOrder": 25,
+      "image": {
+        "path": "images/samgyeopsal.jpg",
+        "sha256": "de3dbe828faa4bae8edaaa637f0a966bfb565d48804538239282fed4705e46c7",
+        "bytes": 143863,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/samgyeopsal.mp3",
+          "sha256": "710aaf631768714ada480d311f11e828ef82913a32e8a41e688873eaa021de9c",
+          "bytes": 10176,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "jokbal",
+      "korean": "족발",
+      "romanization": "jok-bal",
+      "categoryId": "FOOD",
+      "sortOrder": 26,
+      "image": {
+        "path": "images/jokbal.jpg",
+        "sha256": "aacc6e87c5bab413c3c0639d1d706e5f4bf7ae4eccc7c768dd642e388ea1c136",
+        "bytes": 125952,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/jokbal.mp3",
+          "sha256": "ea24dff09495de74dc556c6efde36e847cb29b471e9933cb0b124414580ac07b",
+          "bytes": 8064,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "bunsikjip",
+      "korean": "분식집",
+      "romanization": "bun-sik-jip",
+      "categoryId": "FOOD",
+      "sortOrder": 27,
+      "image": {
+        "path": "images/bunsikjip.jpg",
+        "sha256": "6a360c36bb55f4c0c14e259ad8aa0d2dbcb330e30efe0e2b954666261f235bbd",
+        "bytes": 148426,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/bunsikjip.mp3",
+          "sha256": "de8061a3e14096451b69e9e47f0dd5ca040749f4c069336abb15c48781907592",
+          "bytes": 9216,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "gopchang",
+      "korean": "곱창",
+      "romanization": "gop-chang",
+      "categoryId": "FOOD",
+      "sortOrder": 28,
+      "image": {
+        "path": "images/gopchang.jpg",
+        "sha256": "54480eb88f6b5a525938962d0a9534b896e342b08717d393b628ba6731e71bef",
+        "bytes": 129462,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/gopchang.mp3",
+          "sha256": "081ea8cb4b8f37e7c32fea8ef59d40ef59592d7444f406f69ff38d929115689e",
+          "bytes": 8064,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "gukbap",
+      "korean": "국밥",
+      "romanization": "guk-bap",
+      "categoryId": "FOOD",
+      "sortOrder": 29,
+      "image": {
+        "path": "images/gukbap.jpg",
+        "sha256": "643b13f6f9dee3caf7015fdac55776bd2a6eace83335a0fe4da67183ee275a1f",
+        "bytes": 145997,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/gukbap.mp3",
+          "sha256": "af7519e14ccac75cec3335d22636315fcbb103720f98bd5475cb099b9900b332",
+          "bytes": 7296,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "bibimbap",
+      "korean": "비빔밥",
+      "romanization": "bi-bim-bap",
+      "categoryId": "FOOD",
+      "sortOrder": 30,
+      "image": {
+        "path": "images/bibimbap.jpg",
+        "sha256": "6cd93790a5abcf335f215433ffe4db8579badc173be25bf4e9b248d43d4d98ba",
+        "bytes": 158919,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/bibimbap.mp3",
+          "sha256": "dd8026b598783e4634e6d7478814267a82bc16713df0dadcb6b070a73304d2ca",
+          "bytes": 8832,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "gimbap",
+      "korean": "김밥",
+      "romanization": "gim-bap",
+      "categoryId": "FOOD",
+      "sortOrder": 31,
+      "image": {
+        "path": "images/gimbap.jpg",
+        "sha256": "755087e6240c19f397f366786f4417952227bb35f1ca9ab7dd2e0dbf31362750",
+        "bytes": 129779,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/gimbap.mp3",
+          "sha256": "b682aac85fafa08f915c7fcb10e765120014a8a75cf8538892b0379a4ba8a8d1",
+          "bytes": 7680,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "samgyetang",
+      "korean": "삼계탕",
+      "romanization": "sam-gye-tang",
+      "categoryId": "FOOD",
+      "sortOrder": 32,
+      "image": {
+        "path": "images/samgyetang.jpg",
+        "sha256": "e5a82cb3cf5044331a71226722c1a0b866b16a3f74c8c5c4ffbb3dc401da9c77",
+        "bytes": 159397,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/samgyetang.mp3",
+          "sha256": "facf5102ee5034a3b53a6519da8c706827e2e8899d2a979a9602acdc8678aef4",
+          "bytes": 9600,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "bulgogi",
+      "korean": "불고기",
+      "romanization": "bul-go-gi",
+      "categoryId": "FOOD",
+      "sortOrder": 33,
+      "image": {
+        "path": "images/bulgogi.jpg",
+        "sha256": "38268a1e1569660b3a05372ecdf27e60efb84f1df7ee4493bf8e42b9826abc52",
+        "bytes": 145452,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/bulgogi.mp3",
+          "sha256": "550e3b0ff2e1e704fd62f01cd17f1780392716d65a37eb99e986ff5765b92c46",
+          "bytes": 8832,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "hanwoo",
+      "korean": "한우",
+      "romanization": "han-u",
+      "categoryId": "FOOD",
+      "sortOrder": 34,
+      "image": {
+        "path": "images/hanwoo.jpg",
+        "sha256": "955f24ced6f21dab6c4eda0656c46366d7feda4b661edb818a216e0c2f642665",
+        "bytes": 138623,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/hanwoo.mp3",
+          "sha256": "06b0d5b27235d4536d1c4b651676ed5ea2849cbf3fdf4756e34c685c1b17aeae",
+          "bytes": 7296,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "pojangmacha",
+      "korean": "포장마차",
+      "romanization": "po-jang-ma-cha",
+      "categoryId": "FOOD",
+      "sortOrder": 35,
+      "image": {
+        "path": "images/pojangmacha.jpg",
+        "sha256": "62c505893aec655395112d8e8c6068bec8a4cd985fca63b7a793a0118c2f264e",
+        "bytes": 131786,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/pojangmacha.mp3",
+          "sha256": "867073e3c2ab5a6a51d582f971f6c8980c38eda92e1d541d1b6503ab1a0f8af5",
+          "bytes": 10560,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "naengmyeon",
+      "korean": "냉면",
+      "romanization": "naeng-myeon",
+      "categoryId": "FOOD",
+      "sortOrder": 36,
+      "image": {
+        "path": "images/naengmyeon.jpg",
+        "sha256": "eaa92b2379c0ccb2d4e7472418b1e1e85fb81c4accd9f6c9946477748037f638",
+        "bytes": 129796,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/naengmyeon.mp3",
+          "sha256": "93b3e7641dee2dd57824a74baeda70cd08352e533239b9acf861703dce24d284",
+          "bytes": 7872,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "hoetjip",
+      "korean": "횟집",
+      "romanization": "hoe-jip",
+      "categoryId": "FOOD",
+      "sortOrder": 37,
+      "image": {
+        "path": "images/hoetjip.jpg",
+        "sha256": "3575c9a1b19887ff17dea8b3126f9249ddcb6c009d52fee470131bc7cf2294fa",
+        "bytes": 144174,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/hoetjip.mp3",
+          "sha256": "c9acc304d0cf476ce07f9851e7133986f0cc8bbe7962758acee7602413dbace5",
+          "bytes": 7296,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "kalguksu",
+      "korean": "칼국수",
+      "romanization": "kal-guk-su",
+      "categoryId": "FOOD",
+      "sortOrder": 38,
+      "image": {
+        "path": "images/kalguksu.jpg",
+        "sha256": "b761f345be2f024e8c368acc4ccb5618f35552078cde1773707d94e3c11ed741",
+        "bytes": 150111,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/kalguksu.mp3",
+          "sha256": "65afd74b773739e78094d01403194262b799ca975d9f1240a683d707c7ba5753",
+          "bytes": 10176,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "gisa-sikdang",
+      "korean": "기사식당",
+      "romanization": "gi-sa-sik-dang",
+      "categoryId": "FOOD",
+      "sortOrder": 39,
+      "image": {
+        "path": "images/gisa-sikdang.jpg",
+        "sha256": "1ef4947560a4f9273df995113d9bcc03c2da3cafa9cb06a5117711bca43dee94",
+        "bytes": 143314,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/gisa-sikdang.mp3",
+          "sha256": "4fdaceec46c4fe03850bfd333fdb251a10fcae7fb649a68cceeed0b3669e5fac",
+          "bytes": 10368,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "sundae-gukbap",
+      "korean": "순대국밥",
+      "romanization": "sun-dae-guk-bap",
+      "categoryId": "FOOD",
+      "sortOrder": 40,
+      "image": {
+        "path": "images/sundae-gukbap.jpg",
+        "sha256": "584c6499320349f879e6c45f023ce38090a182c05374b0605c297920b341cf6d",
+        "bytes": 139708,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/sundae-gukbap.mp3",
+          "sha256": "52193b55885570e1ed747d509bcd5654364d00358e1fbcfc3f30e80a34615906",
+          "bytes": 10944,
+          "mimeType": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "korean": "영업중",
+      "romanization": "yeong-eop-jung",
+      "categoryId": "DAILY",
+      "sortOrder": 41,
+      "image": {
+        "path": "images/open.jpg",
+        "sha256": "34eab2aa010d7ceb95a39fee9c5fc0da0f846ef174066d9ea3e726f9ed89cbe4",
+        "bytes": 105146,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/open.wav",
+          "sha256": "39abd9aedd324a82be759243ac1c5fd9cb040bed8bbfe48785630f2580d32d9f",
+          "bytes": 35244,
+          "mimeType": "audio/wav"
+        }
+      ]
+    },
+    {
+      "id": "store",
+      "korean": "편의점",
+      "romanization": "pyeon-ui-jeom",
+      "categoryId": "DAILY",
+      "sortOrder": 42,
+      "image": {
+        "path": "images/store.jpg",
+        "sha256": "eed633e561df19db7aafe3bfc66bab05129b937663debd76711f72851d2873ec",
+        "bytes": 118653,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/store.wav",
+          "sha256": "ef40790f71c22b64fb392ed1c40f7fec3143906548a3ec0f6056782c8a771050",
+          "bytes": 27564,
+          "mimeType": "audio/wav"
+        }
+      ]
+    },
+    {
+      "id": "emergency",
+      "korean": "비상구",
+      "romanization": "bi-sang-gu",
+      "categoryId": "SAFETY",
+      "sortOrder": 43,
+      "image": {
+        "path": "images/emergency.jpg",
+        "sha256": "175ce920817ee53d14ad2652f84f7df8d4cb2e54cafd2f1023950edfb5a92462",
+        "bytes": 61156,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "path": "audio/legacy/emergency.wav",
+          "sha256": "ea95a7258ba0b8490a290f72797bb0f03a3c53810476d3de27914dbddd433205",
+          "bytes": 28634,
+          "mimeType": "audio/wav"
+        }
+      ]
+    },
+    {
+      "id": "myeongdong",
+      "korean": "명동",
+      "romanization": "myeong-dong",
+      "categoryId": "STAY",
+      "sortOrder": 44,
+      "image": {
+        "path": "images/myeongdong.jpg",
+        "sha256": "c7782ddf6320e902276c3f3b2944832c2b5ccde172acf096ef3fbfa684b5f89a",
+        "bytes": 221355,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "TYPECAST",
+          "mimeType": "audio/mpeg",
+          "path": "audio/typecast/myeongdong.mp3",
+          "sha256": "6d57666209849e8a2f17e16840946da5477cc577240250b90c9c5e424d834a2e",
+          "bytes": 50198
+        },
+        {
+          "provider": "GEMINI",
+          "mimeType": "audio/wav",
+          "path": "audio/gemini/myeongdong.wav",
+          "sha256": "2b6427c4090151a37e430fef8d9d5281664cba105c7bbb997f37983a3ccb7d70",
+          "bytes": 79078
+        }
+      ]
+    },
+    {
+      "id": "hongdae",
+      "korean": "홍대입구",
+      "romanization": "hong-dae-ip-gu",
+      "categoryId": "STAY",
+      "sortOrder": 45,
+      "image": {
+        "path": "images/hongdae.jpg",
+        "sha256": "d79c3ceaddbc35f402ce4bb0e4e6e021241a75ae023d436e123501ea0f9ac1c8",
+        "bytes": 243986,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "TYPECAST",
+          "mimeType": "audio/mpeg",
+          "path": "audio/typecast/hongdae.mp3",
+          "sha256": "35f2590c7126a15cd19aabc4dac2f3be2d93b38fd9276b1fa45faa577788fd98",
+          "bytes": 57512
+        },
+        {
+          "provider": "GEMINI",
+          "mimeType": "audio/wav",
+          "path": "audio/gemini/hongdae.wav",
+          "sha256": "c40cc6050ade8acb7c4e487d19bc967cc2139d1a47a1682ab9d94bc766fec2d7",
+          "bytes": 90598
+        }
+      ]
+    },
+    {
+      "id": "seongsu",
+      "korean": "성수동",
+      "romanization": "seong-su-dong",
+      "categoryId": "STAY",
+      "sortOrder": 46,
+      "image": {
+        "path": "images/seongsu.jpg",
+        "sha256": "6d1a8e5fea14a8c5013b0dfe94fa0e9c0d9e63ec89cf23ba952985714e64e1c2",
+        "bytes": 235329,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "TYPECAST",
+          "mimeType": "audio/mpeg",
+          "path": "audio/typecast/seongsu.mp3",
+          "sha256": "5d9b94d11caf60e40fd10248b08a85275101f9c69fc7af524018ffea0250ad43",
+          "bytes": 59602
+        },
+        {
+          "provider": "GEMINI",
+          "mimeType": "audio/wav",
+          "path": "audio/gemini/seongsu.wav",
+          "sha256": "1333b7a4b818b2dae5e9b3ce83e569288a38c34cf225484eae9e053b4cc3adc9",
+          "bytes": 80998
+        }
+      ]
+    },
+    {
+      "id": "ikseondong",
+      "korean": "익선동",
+      "romanization": "ik-seon-dong",
+      "categoryId": "STAY",
+      "sortOrder": 47,
+      "image": {
+        "path": "images/ikseondong.jpg",
+        "sha256": "10c55db69cf6f9d06f17e35d00975faedcae82f350a784716be0a37fcf1e1833",
+        "bytes": 251032,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "TYPECAST",
+          "mimeType": "audio/mpeg",
+          "path": "audio/typecast/ikseondong.mp3",
+          "sha256": "29e477b3d2dac0ede02f60eeb9d3fa08ecafdb7a505a4f90e10677959b9d1dcb",
+          "bytes": 54377
+        },
+        {
+          "provider": "GEMINI",
+          "mimeType": "audio/wav",
+          "path": "audio/gemini/ikseondong.wav",
+          "sha256": "d67ad175d80662e31a48e2d021a32ecd9930435d64e7b98d028f163ff2e72258",
+          "bytes": 75238
+        }
+      ]
+    },
+    {
+      "id": "bukchon",
+      "korean": "북촌한옥마을",
+      "romanization": "buk-chon han-ok ma-eul",
+      "categoryId": "STAY",
+      "sortOrder": 48,
+      "image": {
+        "path": "images/bukchon.jpg",
+        "sha256": "8b3d57b363217f56bc962b2b92e45668bb06053675e8ba265fd485a76144d3e4",
+        "bytes": 242449,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "TYPECAST",
+          "mimeType": "audio/mpeg",
+          "path": "audio/typecast/bukchon.mp3",
+          "sha256": "3fc03332d3e566588fa8bba46011675feb787aff6f535ff35173d637bb395b8e",
+          "bytes": 74230
+        },
+        {
+          "provider": "GEMINI",
+          "mimeType": "audio/wav",
+          "path": "audio/gemini/bukchon.wav",
+          "sha256": "7806fd537c463812cd39273246e8633b7533aa6534dfe01de4a100ba9118bda8",
+          "bytes": 163558
+        }
+      ]
+    },
+    {
+      "id": "gyeongbokgung",
+      "korean": "경복궁",
+      "romanization": "gyeong-bok-gung",
+      "categoryId": "STAY",
+      "sortOrder": 49,
+      "image": {
+        "path": "images/gyeongbokgung.jpg",
+        "sha256": "095d9cb9ceeb94919c299f5b2a9c5d048d78d30a83833e75a7551ae80e11f4cb",
+        "bytes": 195065,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "TYPECAST",
+          "mimeType": "audio/mpeg",
+          "path": "audio/typecast/gyeongbokgung.mp3",
+          "sha256": "10ff920939bd5ed1642983230c3f7d32a127a92ae1195ec7988f500e0b752aba",
+          "bytes": 57512
+        },
+        {
+          "provider": "GEMINI",
+          "mimeType": "audio/wav",
+          "path": "audio/gemini/gyeongbokgung.wav",
+          "sha256": "31ee9816ea0bc8b44bf8ee5d7ead9b210590fae5ce1508606093bf9f464876ce",
+          "bytes": 88678
+        }
+      ]
+    },
+    {
+      "id": "gwangjang-market",
+      "korean": "광장시장",
+      "romanization": "gwang-jang si-jang",
+      "categoryId": "STAY",
+      "sortOrder": 50,
+      "image": {
+        "path": "images/gwangjang-market.jpg",
+        "sha256": "ea163df3d3934cff15ff707316b407dc8ddef1cd21e7f48cda2c43146e1dfa9e",
+        "bytes": 240843,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "TYPECAST",
+          "mimeType": "audio/mpeg",
+          "path": "audio/typecast/gwangjang-market.mp3",
+          "sha256": "91c28633a0ec66e54769d15041c0c10f8083feb39a8e3b5483725018467a5dd7",
+          "bytes": 70051
+        },
+        {
+          "provider": "GEMINI",
+          "mimeType": "audio/wav",
+          "path": "audio/gemini/gwangjang-market.wav",
+          "sha256": "057e7147bde2cb1d7ab366619be9c1801f128ec17cd2476ca7a5efbf3c5e87cf",
+          "bytes": 107878
+        }
+      ]
+    },
+    {
+      "id": "namsan-tower",
+      "korean": "남산서울타워",
+      "romanization": "nam-san seo-ul ta-wo",
+      "categoryId": "STAY",
+      "sortOrder": 51,
+      "image": {
+        "path": "images/namsan-tower.jpg",
+        "sha256": "bd70ce8b6ae9e884c38ff30f5f806f67b65c665ae9a1aa7646288e3ba01c0b93",
+        "bytes": 219043,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "TYPECAST",
+          "mimeType": "audio/mpeg",
+          "path": "audio/typecast/namsan-tower.mp3",
+          "sha256": "445f2ffe7aafe04e9e4a9efaa9aac81751a0e22c09b7d57616f9a85a311a5716",
+          "bytes": 80500
+        },
+        {
+          "provider": "GEMINI",
+          "mimeType": "audio/wav",
+          "path": "audio/gemini/namsan-tower.wav",
+          "sha256": "64db20af57f220f21b65d366381950b55b70004450659ab26e5bdb4bf12217d6",
+          "bytes": 132838
+        }
+      ]
+    },
+    {
+      "id": "hangang-park",
+      "korean": "한강공원",
+      "romanization": "han-gang gong-won",
+      "categoryId": "STAY",
+      "sortOrder": 52,
+      "image": {
+        "path": "images/hangang-park.jpg",
+        "sha256": "a6aa30005cde23a8cdbde40e74e76af4b0945c65fe713558263c1feb83d469c5",
+        "bytes": 249503,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "TYPECAST",
+          "mimeType": "audio/mpeg",
+          "path": "audio/typecast/hangang-park.mp3",
+          "sha256": "15c0b3f37d799f0028116d92aaf05aac82579b6df9fdc086a320a8a6ae510469",
+          "bytes": 65871
+        },
+        {
+          "provider": "GEMINI",
+          "mimeType": "audio/wav",
+          "path": "audio/gemini/hangang-park.wav",
+          "sha256": "fb4a91bfdc8c032bbff88279da6662ec992831b50342f26c534e780e4ae54a9c",
+          "bytes": 92518
+        }
+      ]
+    },
+    {
+      "id": "dongdaemun",
+      "korean": "동대문",
+      "romanization": "dong-dae-mun",
+      "categoryId": "STAY",
+      "sortOrder": 53,
+      "image": {
+        "path": "images/dongdaemun.jpg",
+        "sha256": "830637dbcc365b90dd93b2e88222a9bb80b5d402b2accad713402f44999462e4",
+        "bytes": 202999,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "TYPECAST",
+          "mimeType": "audio/mpeg",
+          "path": "audio/typecast/dongdaemun.mp3",
+          "sha256": "36f767a9ac8544829be286a1284211d252f38fe260f395016278fce3d88542d0",
+          "bytes": 50198
+        },
+        {
+          "provider": "GEMINI",
+          "mimeType": "audio/wav",
+          "path": "audio/gemini/dongdaemun.wav",
+          "sha256": "ee478951ddce70de877390f18ae134215c7afa03c53268968d060fa884d1c1cd",
+          "bytes": 82918
+        }
+      ]
+    },
+    {
+      "id": "insadong",
+      "korean": "인사동",
+      "romanization": "in-sa-dong",
+      "categoryId": "STAY",
+      "sortOrder": 54,
+      "image": {
+        "path": "images/insadong.jpg",
+        "sha256": "4273d08f771552d8048f14d0c1e402d7aaec452272a2e90118a1950fa0d77f58",
+        "bytes": 258350,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "TYPECAST",
+          "mimeType": "audio/mpeg",
+          "path": "audio/typecast/insadong.mp3",
+          "sha256": "63de656d0eb86fe17db3671f8a11d797605ea5e3c9fe3e08445d1eef9b31d826",
+          "bytes": 59602
+        },
+        {
+          "provider": "GEMINI",
+          "mimeType": "audio/wav",
+          "path": "audio/gemini/insadong.wav",
+          "sha256": "e5477fd22669162923daf6a685f63b97198180b31c4f2cb26e56ac00f86b73ae",
+          "bytes": 90598
+        }
+      ]
+    },
+    {
+      "id": "haeundae",
+      "korean": "해운대",
+      "romanization": "hae-un-dae",
+      "categoryId": "STAY",
+      "sortOrder": 55,
+      "image": {
+        "path": "images/haeundae.jpg",
+        "sha256": "cb8f9c9169680ba81bfc49bab0a181fc496ca947d98904533dea41d141a21baa",
+        "bytes": 236372,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "TYPECAST",
+          "mimeType": "audio/mpeg",
+          "path": "audio/typecast/haeundae.mp3",
+          "sha256": "59be12ce61201086bf87538f2e0524f5fdbf07f658ee696518f92408a6a471c6",
+          "bytes": 50198
+        },
+        {
+          "provider": "GEMINI",
+          "mimeType": "audio/wav",
+          "path": "audio/gemini/haeundae.wav",
+          "sha256": "b49f98437c66cb55511600fb2091b3b18d5c8b7dbcfb1e74291a0162c6fb0788",
+          "bytes": 65638
+        }
+      ]
+    },
+    {
+      "id": "gamcheon",
+      "korean": "감천문화마을",
+      "romanization": "gam-cheon mun-hwa ma-eul",
+      "categoryId": "STAY",
+      "sortOrder": 56,
+      "image": {
+        "path": "images/gamcheon.jpg",
+        "sha256": "5a70878be686c690ce11b8e778377d9b8a5cc2b590c11b600c21a05714f13935",
+        "bytes": 234353,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "TYPECAST",
+          "mimeType": "audio/mpeg",
+          "path": "audio/typecast/gamcheon.mp3",
+          "sha256": "92bcdd6ee7dc36a5dace79bf7411811e7eddba7d84c550ebbb58ef6bd6cc8553",
+          "bytes": 76320
+        }
+      ]
+    },
+    {
+      "id": "jeonju-hanok",
+      "korean": "전주한옥마을",
+      "romanization": "jeon-ju han-ok ma-eul",
+      "categoryId": "STAY",
+      "sortOrder": 57,
+      "image": {
+        "path": "images/jeonju-hanok.jpg",
+        "sha256": "f5c75ad323c18142831c4145fc1fafe5b33ea4a5259ebcec99b08837ab0514b6",
+        "bytes": 241480,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "TYPECAST",
+          "mimeType": "audio/mpeg",
+          "path": "audio/typecast/jeonju-hanok.mp3",
+          "sha256": "8d25a1b5e5a164697150a2194effe2f5c7e4d1f435d4c39d3ea0a2a03fb03bfc",
+          "bytes": 76320
+        }
+      ]
+    },
+    {
+      "id": "jeju-olle",
+      "korean": "제주올레길",
+      "romanization": "je-ju ol-le gil",
+      "categoryId": "STAY",
+      "sortOrder": 58,
+      "image": {
+        "path": "images/jeju-olle.jpg",
+        "sha256": "4dda5de0c7c603b2fcd8457c3e49c762915c4da1816c83b216faf129a04f37c1",
+        "bytes": 276076,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "TYPECAST",
+          "mimeType": "audio/mpeg",
+          "path": "audio/typecast/jeju-olle.mp3",
+          "sha256": "8072cb5882acf982dcf0a1369a3844d4cde5a0c216dd859258f9468b2faa9ed7",
+          "bytes": 63781
+        }
+      ]
+    },
+    {
+      "id": "cafe",
+      "korean": "카페",
+      "romanization": "ka-pe",
+      "categoryId": "DAILY",
+      "sortOrder": 59,
+      "image": {
+        "path": "images/cafe.jpg",
+        "sha256": "39c07ef5d86b224751b2c811979153c09228877ff55abb1b2e607bc9392b20c1",
+        "bytes": 251033,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "TYPECAST",
+          "mimeType": "audio/mpeg",
+          "path": "audio/typecast/cafe.mp3",
+          "sha256": "b1c3931388211a9c0f5f7b47df85687d40d1e6fc9e22c6abc24c12d956fcf4c4",
+          "bytes": 41839
+        }
+      ]
+    },
+    {
+      "id": "photo-zone",
+      "korean": "포토존",
+      "romanization": "po-to jon",
+      "categoryId": "STAY",
+      "sortOrder": 60,
+      "image": {
+        "path": "images/photo-zone.jpg",
+        "sha256": "af860daa47167558f1e558d039e7e66efee692efcb3a4b95b9f8c806f6e44c01",
+        "bytes": 239648,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "TYPECAST",
+          "mimeType": "audio/mpeg",
+          "path": "audio/typecast/photo-zone.mp3",
+          "sha256": "50c6d7782894a1ca438b4b0a10556fc5e0b01f37ec97f302c4cd94c8f48033ac",
+          "bytes": 52288
+        }
+      ]
+    },
+    {
+      "id": "jontong-market",
+      "korean": "전통시장",
+      "romanization": "jeon-tong si-jang",
+      "categoryId": "DAILY",
+      "sortOrder": 61,
+      "image": {
+        "path": "images/jontong-market.jpg",
+        "sha256": "ae1e355a7bf326300166884deb7661bf7668b10b0b37df197f6b712a77c648db",
+        "bytes": 258400,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "TYPECAST",
+          "mimeType": "audio/mpeg",
+          "path": "audio/typecast/jontong-market.mp3",
+          "sha256": "99daaffbc24135d244e5c1206b473df322eca633a2c267436a4260b548a06285",
+          "bytes": 63781
+        }
+      ]
+    },
+    {
+      "id": "tourist-info-new",
+      "korean": "관광안내소",
+      "romanization": "gwan-gwang an-nae-so",
+      "categoryId": "STAY",
+      "sortOrder": 62,
+      "image": {
+        "path": "images/tourist-info-new.jpg",
+        "sha256": "3d9880d1eb2ab6c4818e5968665c34a1dfab1b95cf993df964e8cd900caed024",
+        "bytes": 224417,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "TYPECAST",
+          "mimeType": "audio/mpeg",
+          "path": "audio/typecast/tourist-info-new.mp3",
+          "sha256": "842b4610068ad326a5d9385b458e3143014e8ecf0e32373e8bda3d9e5a87aed8",
+          "bytes": 72141
+        }
+      ]
+    },
+    {
+      "id": "luggage-storage",
+      "korean": "짐보관",
+      "romanization": "jim bo-gwan",
+      "categoryId": "DAILY",
+      "sortOrder": 63,
+      "image": {
+        "path": "images/luggage-storage.jpg",
+        "sha256": "d96cb53b0d4d8280ce8332cfd9e832d8774f4cff2a85d6d2cc647dc8497aa9b7",
+        "bytes": 147250,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "TYPECAST",
+          "mimeType": "audio/mpeg",
+          "path": "audio/typecast/luggage-storage.mp3",
+          "sha256": "5c3ae796474dfbd5b15c8c1a2aec6f9e74902f19ebe550480ec4dcf741b8205a",
+          "bytes": 54377
+        }
+      ]
+    }
+  ]
+}

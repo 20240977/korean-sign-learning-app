@@ -25,6 +25,11 @@ class RoomSessionAdapter
         private val sessionDao: SessionDao,
         private val progressDao: ProgressDao,
     ) : SessionPort {
+        override fun observeHistory(): Flow<List<StudySession>> =
+            sessionDao.observeHistory().map { records -> records.map { it.toDomain() } }
+
+        override suspend fun get(id: SessionId): StudySession? = sessionDao.get(id.value)?.toDomain()
+
         override fun observeActive(): Flow<StudySession?> =
             sessionDao.observeActive().map {
                 it?.toDomain()

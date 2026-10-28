@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { createHash } from 'node:crypto';
+import { validatePack } from './verify-content.mjs';
+const root = new URL('../core/data/src/main/assets/content/',import.meta.url);
+const read = file=>fs.readFileSync(new URL(file,root));
+const original = JSON.parse(read('manifest.json'));
+const locales = Object.fromEntries(['en','ja','zh-Hans'].map(l=>[l,JSON.parse(read(`locales/${l}.json`))]));
+const rights = JSON.parse(read('rights/manifest.json'));
+test('complete development pack passes',()=>assert.deepEqual(validatePack(original,locales,rights,read),[]));
+
+test('missing UI language fails',()=>assert.ok(validatePack(original,locales,rights,p=>{
+  if (p==='ui/ja.json') throw Error('missing');
+  return read(p);
+}).some(e=>e.includes('unreadable UI copy'))));
+
+test('UI placeholder corruption fails',()=>assert.ok(validatePack(original,locales,rights,p=>{
+  if (p!=='ui/ja.json') return read(p);
+  const ui=JSON.parse(read(p));
+  const key=Object.keys(ui).find(k=>k.includes('{'));
+  ui[key]='missing placeholder';
+  return Buffer.from(JSON.stringify(ui));
+}).some(e=>e.includes('UI placeholder mismatch'))));
+test('duplicate ID fails',()=>{const m=structuredClone(original);m.cards[1].id=m.cards[0].id;assert.ok(validatePack(m,locales,rights,read).some(e=>e.includes('duplicate')));});
+test('missing file fails',()=>assert.ok(validatePack(original,locales,rights,()=>{throw Error('missing');}).some(e=>e.includes('unreadable'))));
+test('zero byte and bad hash fail',()=>assert.ok(validatePack(original,locales,rights,()=>Buffer.alloc(0)).some(e=>e.includes('hash mismatch'))));
+test('wrong category totals fail',()=>{const m=structuredClone(original);m.cards[0].categoryId='STAY';assert.ok(validatePack(m,locales,rights,read).some(e=>e.includes('category count')));});
+test('missing translation fails',()=>{const l=structuredClone(locales);delete l.ja.cards[original.cards[0].id];assert.ok(validatePack(original,l,rights,read).some(e=>e.includes('missing translation')));});
+test('traversal path fails',()=>{const m=structuredClone(original);m.cards[0].image.path='../secret';assert.ok(validatePack(m,locales,rights,read).some(e=>e.includes('unsafe')));});
+test('unapproved drafts block release',()=>assert.ok(validatePack(original,locales,rights,read,true).some(e=>e.includes('unapproved'))));
+test('corrupt JPEG fails even with matching hash',()=>{
+  const m=structuredClone(original), asset=m.cards[0].image, bytes=Buffer.from(read(asset.path));
+  bytes[0]=0;asset.sha256=createHash('sha256').update(bytes).digest('hex');
+  assert.ok(validatePack(m,locales,rights,p=>p===asset.path?bytes:read(p)).some(e=>e.includes('invalid JPEG')));
+});
+test('truncated WAV fails even with matching hash',()=>{
+  const m=structuredClone(original), asset=m.cards.flatMap(c=>c.audio).find(a=>a.mimeType==='audio/wav');
+  const bytes=read(asset.path).subarray(0,60);asset.bytes=bytes.length;asset.sha256=createHash('sha256').update(bytes).digest('hex');
+  assert.ok(validatePack(m,locales,rights,p=>p===asset.path?bytes:read(p)).some(e=>e.includes('truncated WAV')));
+});

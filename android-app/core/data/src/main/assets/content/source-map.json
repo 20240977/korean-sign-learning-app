@@ -1,0 +1,322 @@
+[
+  {
+    "id": "pharmacy",
+    "source": "HTML",
+    "categoryId": "DAILY"
+  },
+  {
+    "id": "subway",
+    "source": "HTML",
+    "categoryId": "TRANSPORT"
+  },
+  {
+    "id": "station",
+    "source": "HTML",
+    "categoryId": "TRANSPORT"
+  },
+  {
+    "id": "platform",
+    "source": "HTML",
+    "categoryId": "TRANSPORT"
+  },
+  {
+    "id": "exit",
+    "source": "HTML",
+    "categoryId": "TRANSPORT"
+  },
+  {
+    "id": "transfer",
+    "source": "HTML",
+    "categoryId": "TRANSPORT"
+  },
+  {
+    "id": "train-station",
+    "source": "HTML",
+    "categoryId": "TRANSPORT"
+  },
+  {
+    "id": "bus-stop",
+    "source": "HTML",
+    "categoryId": "TRANSPORT"
+  },
+  {
+    "id": "express-bus",
+    "source": "HTML",
+    "categoryId": "TRANSPORT"
+  },
+  {
+    "id": "terminal",
+    "source": "HTML",
+    "categoryId": "TRANSPORT"
+  },
+  {
+    "id": "airport-bus",
+    "source": "HTML",
+    "categoryId": "TRANSPORT"
+  },
+  {
+    "id": "taxi-stand",
+    "source": "HTML",
+    "categoryId": "TRANSPORT"
+  },
+  {
+    "id": "vacant-taxi",
+    "source": "HTML",
+    "categoryId": "TRANSPORT"
+  },
+  {
+    "id": "reserved-taxi",
+    "source": "HTML",
+    "categoryId": "TRANSPORT"
+  },
+  {
+    "id": "bike-rental",
+    "source": "HTML",
+    "categoryId": "TRANSPORT"
+  },
+  {
+    "id": "transit-card",
+    "source": "HTML",
+    "categoryId": "TRANSPORT"
+  },
+  {
+    "id": "card-topup",
+    "source": "HTML",
+    "categoryId": "TRANSPORT"
+  },
+  {
+    "id": "ticket-machine",
+    "source": "HTML",
+    "categoryId": "TRANSPORT"
+  },
+  {
+    "id": "tourist-info",
+    "source": "HTML",
+    "categoryId": "TRANSPORT"
+  },
+  {
+    "id": "ticket-office",
+    "source": "HTML",
+    "categoryId": "TRANSPORT"
+  },
+  {
+    "id": "restroom",
+    "source": "HTML",
+    "categoryId": "TRANSPORT"
+  },
+  {
+    "id": "dakgalbi",
+    "source": "HTML",
+    "categoryId": "FOOD"
+  },
+  {
+    "id": "donkatsu",
+    "source": "HTML",
+    "categoryId": "FOOD"
+  },
+  {
+    "id": "budae-jjigae",
+    "source": "HTML",
+    "categoryId": "FOOD"
+  },
+  {
+    "id": "gamjatang",
+    "source": "HTML",
+    "categoryId": "FOOD"
+  },
+  {
+    "id": "samgyeopsal",
+    "source": "HTML",
+    "categoryId": "FOOD"
+  },
+  {
+    "id": "jokbal",
+    "source": "HTML",
+    "categoryId": "FOOD"
+  },
+  {
+    "id": "bunsikjip",
+    "source": "HTML",
+    "categoryId": "FOOD"
+  },
+  {
+    "id": "gopchang",
+    "source": "HTML",
+    "categoryId": "FOOD"
+  },
+  {
+    "id": "gukbap",
+    "source": "HTML",
+    "categoryId": "FOOD"
+  },
+  {
+    "id": "bibimbap",
+    "source": "HTML",
+    "categoryId": "FOOD"
+  },
+  {
+    "id": "gimbap",
+    "source": "HTML",
+    "categoryId": "FOOD"
+  },
+  {
+    "id": "samgyetang",
+    "source": "HTML",
+    "categoryId": "FOOD"
+  },
+  {
+    "id": "bulgogi",
+    "source": "HTML",
+    "categoryId": "FOOD"
+  },
+  {
+    "id": "hanwoo",
+    "source": "HTML",
+    "categoryId": "FOOD"
+  },
+  {
+    "id": "pojangmacha",
+    "source": "HTML",
+    "categoryId": "FOOD"
+  },
+  {
+    "id": "naengmyeon",
+    "source": "HTML",
+    "categoryId": "FOOD"
+  },
+  {
+    "id": "hoetjip",
+    "source": "HTML",
+    "categoryId": "FOOD"
+  },
+  {
+    "id": "kalguksu",
+    "source": "HTML",
+    "categoryId": "FOOD"
+  },
+  {
+    "id": "gisa-sikdang",
+    "source": "HTML",
+    "categoryId": "FOOD"
+  },
+  {
+    "id": "sundae-gukbap",
+    "source": "HTML",
+    "categoryId": "FOOD"
+  },
+  {
+    "id": "open",
+    "source": "HTML",
+    "categoryId": "DAILY"
+  },
+  {
+    "id": "store",
+    "source": "HTML",
+    "categoryId": "DAILY"
+  },
+  {
+    "id": "emergency",
+    "source": "HTML",
+    "categoryId": "SAFETY"
+  },
+  {
+    "id": "myeongdong",
+    "source": "SRS section 5.2",
+    "categoryId": "STAY"
+  },
+  {
+    "id": "hongdae",
+    "source": "SRS section 5.2",
+    "categoryId": "STAY"
+  },
+  {
+    "id": "seongsu",
+    "source": "SRS section 5.2",
+    "categoryId": "STAY"
+  },
+  {
+    "id": "ikseondong",
+    "source": "SRS section 5.2",
+    "categoryId": "STAY"
+  },
+  {
+    "id": "bukchon",
+    "source": "SRS section 5.2",
+    "categoryId": "STAY"
+  },
+  {
+    "id": "gyeongbokgung",
+    "source": "SRS section 5.2",
+    "categoryId": "STAY"
+  },
+  {
+    "id": "gwangjang-market",
+    "source": "SRS section 5.2",
+    "categoryId": "STAY"
+  },
+  {
+    "id": "namsan-tower",
+    "source": "SRS section 5.2",
+    "categoryId": "STAY"
+  },
+  {
+    "id": "hangang-park",
+    "source": "SRS section 5.2",
+    "categoryId": "STAY"
+  },
+  {
+    "id": "dongdaemun",
+    "source": "SRS section 5.2",
+    "categoryId": "STAY"
+  },
+  {
+    "id": "insadong",
+    "source": "SRS section 5.2",
+    "categoryId": "STAY"
+  },
+  {
+    "id": "haeundae",
+    "source": "SRS section 5.2",
+    "categoryId": "STAY"
+  },
+  {
+    "id": "gamcheon",
+    "source": "SRS section 5.2",
+    "categoryId": "STAY"
+  },
+  {
+    "id": "jeonju-hanok",
+    "source": "SRS section 5.2",
+    "categoryId": "STAY"
+  },
+  {
+    "id": "jeju-olle",
+    "source": "SRS section 5.2",
+    "categoryId": "STAY"
+  },
+  {
+    "id": "cafe",
+    "source": "SRS section 5.2",
+    "categoryId": "DAILY"
+  },
+  {
+    "id": "photo-zone",
+    "source": "SRS section 5.2",
+    "categoryId": "STAY"
+  },
+  {
+    "id": "jontong-market",
+    "source": "SRS section 5.2",
+    "categoryId": "DAILY"
+  },
+  {
+    "id": "tourist-info-new",
+    "source": "SRS section 5.2",
+    "categoryId": "STAY"
+  },
+  {
+    "id": "luggage-storage",
+    "source": "SRS section 5.2",
+    "categoryId": "DAILY"
+  }
+]

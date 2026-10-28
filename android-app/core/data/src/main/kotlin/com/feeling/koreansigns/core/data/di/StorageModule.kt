@@ -33,7 +33,8 @@ object StorageModule {
                 context,
                 FeelingDatabase::class.java,
                 "feeling.db",
-            ).build()
+            ).addMigrations(FeelingDatabase.MIGRATION_1_2)
+            .build()
 
     @Provides
     fun provideContentDao(database: FeelingDatabase): ContentDao = database.contentDao()

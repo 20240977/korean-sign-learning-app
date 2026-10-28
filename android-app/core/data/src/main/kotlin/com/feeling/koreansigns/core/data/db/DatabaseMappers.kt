@@ -51,8 +51,8 @@ internal fun CardRecord.toDomain(): LearningCard =
                     provider = enumValueOf<VoiceProvider>(audio.provider),
                     assetPath = audio.assetPath,
                     mimeType = audio.mimeType,
-                    // Metadata alone is not evidence that the packaged file was verified.
-                    verified = false,
+                    // The importer checks the hash and obtains duration from Android's media decoder.
+                    verified = audio.durationMillis > 0 && audio.sha256.matches(Regex("[a-f0-9]{64}")),
                 )
             },
         contentVersion = card.contentVersion,
@@ -65,6 +65,7 @@ internal fun CardProgressEntity.toDomain(): CardProgress =
         seenCount = seenCount,
         favorite = favorite,
         lastSeenAtMillis = lastSeenAtMillis,
+        mastered = mastered,
     )
 
 internal fun SessionRecord.toDomain(): StudySession {

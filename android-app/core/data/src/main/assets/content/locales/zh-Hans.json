@@ -1,0 +1,326 @@
+{
+  "locale": "zh-Hans",
+  "reviewStatus": "DRAFT",
+  "cards": {
+    "pharmacy": {
+      "meaning": "药店",
+      "explanation": "需要药品或日常保健用品时寻找这个招牌。",
+      "reviewStatus": "DRAFT"
+    },
+    "subway": {
+      "meaning": "地铁",
+      "explanation": "常见于地铁入口立柱和道路指示牌，是最基础的交通词。",
+      "reviewStatus": "DRAFT"
+    },
+    "station": {
+      "meaning": "首尔站",
+      "explanation": "通过主要车站名称认识地名后面的“역”表示车站。",
+      "reviewStatus": "DRAFT"
+    },
+    "platform": {
+      "meaning": "站台",
+      "explanation": "前往乘坐地铁或火车的站台时需要寻找的标识。",
+      "reviewStatus": "DRAFT"
+    },
+    "exit": {
+      "meaning": "出口",
+      "explanation": "指引离开车站的方向，通常出现在醒目的黄色标牌上。",
+      "reviewStatus": "DRAFT"
+    },
+    "transfer": {
+      "meaning": "换乘",
+      "explanation": "指引换乘其他地铁线路或交通工具的方向。",
+      "reviewStatus": "DRAFT"
+    },
+    "train-station": {
+      "meaning": "火车站",
+      "explanation": "表示乘坐KTX、SRT等城际列车的大型铁路车站。",
+      "reviewStatus": "DRAFT"
+    },
+    "bus-stop": {
+      "meaning": "公交车站",
+      "explanation": "表示城市公交或本地巴士上下客的路边站点。",
+      "reviewStatus": "DRAFT"
+    },
+    "express-bus": {
+      "meaning": "高速巴士",
+      "explanation": "在前往其他城市的巴士站台或客运站内可以看到。",
+      "reviewStatus": "DRAFT"
+    },
+    "terminal": {
+      "meaning": "客运站",
+      "explanation": "是Terminal的韩文写法，常用于大型巴士和交通设施。",
+      "reviewStatus": "DRAFT"
+    },
+    "airport-bus": {
+      "meaning": "机场巴士",
+      "explanation": "表示前往机场的巴士或站点，对旅客非常实用。",
+      "reviewStatus": "DRAFT"
+    },
+    "taxi-stand": {
+      "meaning": "出租车乘车点",
+      "explanation": "机场、车站和繁华地区专用的出租车排队乘车区域。",
+      "reviewStatus": "DRAFT"
+    },
+    "vacant-taxi": {
+      "meaning": "空车",
+      "explanation": "红色“빈차”表示出租车空着可以乘坐，并不是停止服务。",
+      "reviewStatus": "DRAFT"
+    },
+    "reserved-taxi": {
+      "meaning": "预约",
+      "explanation": "表示出租车已被预约；“휴무”则表示暂停营业。",
+      "reviewStatus": "DRAFT"
+    },
+    "bike-rental": {
+      "meaning": "自行车租赁点",
+      "explanation": "表示可以租借和归还公共或私人自行车的地点。",
+      "reviewStatus": "DRAFT"
+    },
+    "transit-card": {
+      "meaning": "交通卡",
+      "explanation": "表示可以购买或使用公交和地铁充值卡的地点。",
+      "reviewStatus": "DRAFT"
+    },
+    "card-topup": {
+      "meaning": "卡片充值",
+      "explanation": "表示可以给交通卡充值的机器或服务柜台。",
+      "reviewStatus": "DRAFT"
+    },
+    "ticket-machine": {
+      "meaning": "自助售票机",
+      "explanation": "可以自行购买或打印交通票和门票的机器。",
+      "reviewStatus": "DRAFT"
+    },
+    "tourist-info": {
+      "meaning": "旅游咨询处",
+      "explanation": "需要路线、地图或旅行帮助时可以寻找的服务台。",
+      "reviewStatus": "DRAFT"
+    },
+    "ticket-office": {
+      "meaning": "售票处",
+      "explanation": "在车站、客运站或景点由工作人员售票的地方。",
+      "reviewStatus": "DRAFT"
+    },
+    "restroom": {
+      "meaning": "洗手间",
+      "explanation": "在车站、客运站等公共交通设施中最常寻找的标识之一。",
+      "reviewStatus": "DRAFT"
+    },
+    "dakgalbi": {
+      "meaning": "辣炒鸡排",
+      "explanation": "通常供应鸡肉、卷心菜和年糕辣炒，最后还可以做炒饭。",
+      "reviewStatus": "DRAFT"
+    },
+    "donkatsu": {
+      "meaning": "炸猪排",
+      "explanation": "通常供应裹面包糠炸猪排，搭配酱汁、米饭、卷心菜和汤。",
+      "reviewStatus": "DRAFT"
+    },
+    "budae-jjigae": {
+      "meaning": "部队锅",
+      "explanation": "通常供应加入香肠、火腿、豆类、豆腐和方便面的辣汤。",
+      "reviewStatus": "DRAFT"
+    },
+    "gamjatang": {
+      "meaning": "脊骨土豆汤",
+      "explanation": "通常供应猪脊骨、土豆、青菜和紫苏籽炖煮的汤。",
+      "reviewStatus": "DRAFT"
+    },
+    "samgyeopsal": {
+      "meaning": "烤五花肉",
+      "explanation": "通常把厚切五花肉在桌上烤制，配生菜包和小菜。",
+      "reviewStatus": "DRAFT"
+    },
+    "jokbal": {
+      "meaning": "酱猪蹄",
+      "explanation": "通常供应酱卤猪蹄切片，搭配蔬菜包和蘸酱。",
+      "reviewStatus": "DRAFT"
+    },
+    "bunsikjip": {
+      "meaning": "韩式小吃店",
+      "explanation": "通常售卖炒年糕、紫菜包饭、鱼糕和炸物等平价小吃。",
+      "reviewStatus": "DRAFT"
+    },
+    "gopchang": {
+      "meaning": "烤肥肠",
+      "explanation": "通常供应牛或猪内脏与蔬菜一起烤，常以炒饭收尾。",
+      "reviewStatus": "DRAFT"
+    },
+    "gukbap": {
+      "meaning": "汤饭",
+      "explanation": "通常供应肉汤或蔬菜汤，米饭放在汤里或另行搭配。",
+      "reviewStatus": "DRAFT"
+    },
+    "bibimbap": {
+      "meaning": "拌饭",
+      "explanation": "通常把米饭与调味蔬菜、鸡蛋、肉和辣椒酱拌在一起。",
+      "reviewStatus": "DRAFT"
+    },
+    "gimbap": {
+      "meaning": "紫菜包饭",
+      "explanation": "通常售卖米饭和馅料卷成的紫菜卷，也常搭配面食或炒年糕。",
+      "reviewStatus": "DRAFT"
+    },
+    "samgyetang": {
+      "meaning": "参鸡汤",
+      "explanation": "通常供应整只童子鸡，填入米、人参、大蒜和红枣后炖汤。",
+      "reviewStatus": "DRAFT"
+    },
+    "bulgogi": {
+      "meaning": "烤牛肉",
+      "explanation": "通常供应以甜咸酱汁腌制的薄切牛肉，烤制或锅炒。",
+      "reviewStatus": "DRAFT"
+    },
+    "hanwoo": {
+      "meaning": "韩牛",
+      "explanation": "专门供应韩国本土饲养的优质牛肉，常见烤肉或精选部位。",
+      "reviewStatus": "DRAFT"
+    },
+    "pojangmacha": {
+      "meaning": "路边帐篷摊",
+      "explanation": "通常售卖鱼糕、煎饼、烤物等下酒菜和烧酒。",
+      "reviewStatus": "DRAFT"
+    },
+    "naengmyeon": {
+      "meaning": "冷面",
+      "explanation": "通常供应有嚼劲的荞麦面，配冷汤或辣拌酱。",
+      "reviewStatus": "DRAFT"
+    },
+    "hoetjip": {
+      "meaning": "生鱼片店",
+      "explanation": "通常供应切片生鱼、贝类和其他新鲜海鲜及小菜。",
+      "reviewStatus": "DRAFT"
+    },
+    "kalguksu": {
+      "meaning": "刀切面",
+      "explanation": "通常供应手工刀切小麦面，搭配鳀鱼、蛤蜊或鸡汤。",
+      "reviewStatus": "DRAFT"
+    },
+    "gisa-sikdang": {
+      "meaning": "司机食堂",
+      "explanation": "最初面向出租车和货车司机，通常供应份量足、价格实惠的家常套餐。",
+      "reviewStatus": "DRAFT"
+    },
+    "sundae-gukbap": {
+      "meaning": "血肠汤饭",
+      "explanation": "通常供应加入韩式血肠和猪肉的热汤，并配米饭。",
+      "reviewStatus": "DRAFT"
+    },
+    "open": {
+      "meaning": "营业中",
+      "explanation": "商店或餐厅正在营业时会看到。",
+      "reviewStatus": "DRAFT"
+    },
+    "store": {
+      "meaning": "便利店",
+      "explanation": "可以买饮料、零食、交通卡和日用品。",
+      "reviewStatus": "DRAFT"
+    },
+    "emergency": {
+      "meaning": "紧急出口",
+      "explanation": "紧急情况下使用的疏散出口。",
+      "reviewStatus": "DRAFT"
+    },
+    "myeongdong": {
+      "meaning": "明洞",
+      "explanation": "首尔中心的购物区，常见于车站和街道指示牌。",
+      "reviewStatus": "DRAFT"
+    },
+    "hongdae": {
+      "meaning": "弘大入口",
+      "explanation": "前往弘益大学周边的车站名，附近有商店、咖啡馆和现场音乐。",
+      "reviewStatus": "DRAFT"
+    },
+    "seongsu": {
+      "meaning": "圣水洞",
+      "explanation": "首尔街区，有许多由旧工业建筑改造的咖啡馆和商店。",
+      "reviewStatus": "DRAFT"
+    },
+    "ikseondong": {
+      "meaning": "益善洞",
+      "explanation": "小巷中分布着由传统韩屋改造的咖啡馆和餐厅。",
+      "reviewStatus": "DRAFT"
+    },
+    "bukchon": {
+      "meaning": "北村韩屋村",
+      "explanation": "仍有居民生活的传统韩屋街区，请保持安静并遵守参观时间。",
+      "reviewStatus": "DRAFT"
+    },
+    "gyeongbokgung": {
+      "meaning": "景福宫",
+      "explanation": "位于首尔的王宫，参观时请留意售票处和入口指示。",
+      "reviewStatus": "DRAFT"
+    },
+    "gwangjang-market": {
+      "meaning": "广藏市场",
+      "explanation": "首尔的传统市场，有小吃摊和纺织品商店。",
+      "reviewStatus": "DRAFT"
+    },
+    "namsan-tower": {
+      "meaning": "南山首尔塔",
+      "explanation": "位于南山的高塔，相关标牌指引观景设施和交通接驳点。",
+      "reviewStatus": "DRAFT"
+    },
+    "hangang-park": {
+      "meaning": "汉江公园",
+      "explanation": "汉江沿岸公园的统称，选择路线前请确认具体公园名称。",
+      "reviewStatus": "DRAFT"
+    },
+    "dongdaemun": {
+      "meaning": "东大门",
+      "explanation": "用于城门及周边购物区的地标和地区名称。",
+      "reviewStatus": "DRAFT"
+    },
+    "insadong": {
+      "meaning": "仁寺洞",
+      "explanation": "首尔街区，聚集着工艺品店、画廊和传统茶馆。",
+      "reviewStatus": "DRAFT"
+    },
+    "haeundae": {
+      "meaning": "海云台",
+      "explanation": "釜山的地区和海滩名称，请确认标牌指向海滩还是车站。",
+      "reviewStatus": "DRAFT"
+    },
+    "gamcheon": {
+      "meaning": "甘川文化村",
+      "explanation": "釜山山坡上的居民区，有艺术游览路线，请尊重住户生活。",
+      "reviewStatus": "DRAFT"
+    },
+    "jeonju-hanok": {
+      "meaning": "全州韩屋村",
+      "explanation": "全州的传统韩屋街区，有文化设施、商店和住宿。",
+      "reviewStatus": "DRAFT"
+    },
+    "jeju-olle": {
+      "meaning": "济州偶来小路",
+      "explanation": "济州的步行路线，出发前请确认路线编号、距离和天气。",
+      "reviewStatus": "DRAFT"
+    },
+    "cafe": {
+      "meaning": "咖啡店",
+      "explanation": "供应咖啡等饮品，通常也供应甜品。",
+      "reviewStatus": "DRAFT"
+    },
+    "photo-zone": {
+      "meaning": "拍照区",
+      "explanation": "指定的拍照地点，请留意进入和拍摄限制。",
+      "reviewStatus": "DRAFT"
+    },
+    "jontong-market": {
+      "meaning": "传统市场",
+      "explanation": "售卖食品和日常用品的当地市场。",
+      "reviewStatus": "DRAFT"
+    },
+    "tourist-info-new": {
+      "meaning": "游客咨询处",
+      "explanation": "提供地图、路线指引和当地旅游信息的咨询点。",
+      "reviewStatus": "DRAFT"
+    },
+    "luggage-storage": {
+      "meaning": "行李寄存",
+      "explanation": "临时存放行李的地方，请确认费用、营业时间和领取方式。",
+      "reviewStatus": "DRAFT"
+    }
+  }
+}

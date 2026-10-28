@@ -24,6 +24,12 @@ android {
     testOptions {
         unitTests.isIncludeAndroidResources = true
     }
+
+    androidResources {
+        noCompress += listOf("mp3", "wav")
+    }
+
+    sourceSets.getByName("androidTest").assets.srcDir("$projectDir/schemas")
 }
 
 kotlin {

@@ -25,6 +25,10 @@ interface LearningProgressPort {
 }
 
 interface SessionPort {
+    fun observeHistory(): Flow<List<StudySession>>
+
+    suspend fun get(id: SessionId): StudySession?
+
     fun observeActive(): Flow<StudySession?>
 
     suspend fun create(session: StudySession)

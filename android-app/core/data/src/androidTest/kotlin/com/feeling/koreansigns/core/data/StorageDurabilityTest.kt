@@ -47,9 +47,11 @@ class StorageDurabilityTest {
                 val id = SessionId("durable-session")
                 val card = CardId("exit")
                 val sessions = RoomSessionAdapter(database, database.sessionDao(), database.progressDao())
-                val progress = RoomLearningProgressAdapter(database, database.progressDao(), database.sessionDao()) { 2000L }
+                val progress =
+                    RoomLearningProgressAdapter(database, database.progressDao(), database.sessionDao()) { 2000L }
                 sessions.create(StudySession.start(id, listOf(card), 1000L))
-                val command = PersistAnswerCommand(id, SessionAnswer(card, RecallAnswer.I_KNOW, AnswerInput.BUTTON, 900L))
+                val command =
+                    PersistAnswerCommand(id, SessionAnswer(card, RecallAnswer.I_KNOW, AnswerInput.BUTTON, 900L))
                 progress.recordAnswer(command)
                 repeat(3) {
                     progress.correctAnswer(command.copy(answer = command.answer.copy(answer = RecallAnswer.NOT_YET)))
@@ -87,10 +89,16 @@ class StorageDurabilityTest {
             val firstJob = SupervisorJob()
             val secondJob = SupervisorJob()
             try {
-                val first = PreferenceDataStoreFactory.create(scope = CoroutineScope(Dispatchers.IO + firstJob)) { file }
+                val first =
+                    PreferenceDataStoreFactory.create(
+                        scope = CoroutineScope(Dispatchers.IO + firstJob),
+                    ) { file }
                 PreferencesUserSettingsAdapter(first).update { it.copy(locale = LocaleTag("ja-JP")) }
                 firstJob.cancelAndJoin()
-                val reopened = PreferenceDataStoreFactory.create(scope = CoroutineScope(Dispatchers.IO + secondJob)) { file }
+                val reopened =
+                    PreferenceDataStoreFactory.create(
+                        scope = CoroutineScope(Dispatchers.IO + secondJob),
+                    ) { file }
                 assertEquals(LocaleTag("ja-JP"), PreferencesUserSettingsAdapter(reopened).settings.first().locale)
             } finally {
                 firstJob.cancelAndJoin()
@@ -99,5 +107,6 @@ class StorageDurabilityTest {
             }
         }
 
-    private fun open(name: String): FeelingDatabase = Room.databaseBuilder(context, FeelingDatabase::class.java, name).build()
+    private fun open(name: String): FeelingDatabase =
+        Room.databaseBuilder(context, FeelingDatabase::class.java, name).build()
 }

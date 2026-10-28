@@ -124,6 +124,7 @@ data class CardProgress(
     val seenCount: Int = 0,
     val favorite: Boolean = false,
     val lastSeenAtMillis: Long? = null,
+    val mastered: Boolean = false,
 ) {
     init {
         require(seenCount >= 0)

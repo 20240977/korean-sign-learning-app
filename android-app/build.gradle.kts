@@ -27,6 +27,28 @@ val forbiddenDomainImports = listOf(
     "import kotlinx.coroutines.android.",
 )
 
+tasks.register<Exec>("verifyContentPack") {
+    group = "verification"
+    commandLine("node", "tools/verify-content.mjs")
+}
+
+tasks.register<Exec>("verifyReleaseContentPack") {
+    group = "verification"
+    commandLine("node", "tools/verify-content.mjs", "--release")
+}
+
+tasks.register<Exec>("testContentVerifier") {
+    group = "verification"
+    commandLine("node", "--test", "tools/verify-content.test.mjs")
+}
+
+subprojects {
+    tasks.configureEach {
+        if (name == "preDebugBuild") dependsOn(rootProject.tasks.named("verifyContentPack"))
+        if (name == "preReleaseBuild") dependsOn(rootProject.tasks.named("verifyReleaseContentPack"))
+    }
+}
+
 tasks.register("verifyDomainIsolation") {
     group = "verification"
     description = "Fails when the pure Kotlin domain module imports framework code."
@@ -61,7 +83,7 @@ tasks.register("verifyNoSecrets") {
     description = "Fails when Android sources contain a credential-like literal."
 
     val checkedFiles = fileTree(projectDir) {
-        include("**/*.kt", "**/*.kts", "**/*.xml", "**/*.toml", "**/*.properties", "**/*.yml", "**/*.yaml")
+        include("**/*.kt", "**/*.kts", "**/*.xml", "**/*.toml", "**/*.properties", "**/*.yml", "**/*.yaml", "**/*.json")
         exclude("**/build/**", "**/.gradle/**", "**/local.properties")
     }
     inputs.files(checkedFiles)
@@ -85,6 +107,7 @@ tasks.register("qualityGate") {
     dependsOn(
         "verifyDomainIsolation",
         "verifyNoSecrets",
+        "testContentVerifier",
         ":core:domain:test",
         ":core:data:testDebugUnitTest",
         ":core:ui:testDebugUnitTest",

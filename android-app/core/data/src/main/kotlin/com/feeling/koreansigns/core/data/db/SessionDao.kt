@@ -11,6 +11,10 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface SessionDao {
     @Transaction
+    @Query("SELECT * FROM study_session ORDER BY started_at DESC, id")
+    fun observeHistory(): Flow<List<SessionRecord>>
+
+    @Transaction
     @Query("SELECT * FROM study_session WHERE status IN ('QUESTION', 'REVEAL') ORDER BY started_at DESC LIMIT 1")
     fun observeActive(): Flow<SessionRecord?>
 

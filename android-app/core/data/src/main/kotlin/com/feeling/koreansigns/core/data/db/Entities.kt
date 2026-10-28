@@ -8,6 +8,13 @@ import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
+@Entity(tableName = "content_pack")
+data class ContentPackEntity(
+    @PrimaryKey val id: Int = 1,
+    val version: Long,
+    val sha256: String,
+)
+
 @Entity(tableName = "content_card")
 data class ContentCardEntity(
     @PrimaryKey val id: String,
