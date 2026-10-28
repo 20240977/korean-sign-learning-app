@@ -1,0 +1,384 @@
+@file:Suppress("FunctionNaming", "ktlint:standard:function-naming")
+
+package com.feeling.koreansigns
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
+import com.feeling.koreansigns.core.domain.AnswerInput
+import com.feeling.koreansigns.core.domain.CategoryId
+import com.feeling.koreansigns.core.domain.LearningCard
+import com.feeling.koreansigns.core.domain.LocaleResolutionPolicy
+import com.feeling.koreansigns.core.domain.RecallAnswer
+import kotlin.math.abs
+import kotlin.math.roundToInt
+import com.feeling.koreansigns.LocalizedText as Text
+
+private const val HERO_ASPECT = 1.4f
+private const val STACK_ASPECT = 1.05f
+private const val CARD_ASPECT = 1.1f
+private const val SWIPE_THRESHOLD = .36f
+private const val CARD_ROTATION = 16f
+private const val STACK_OFFSET = 9
+private const val STACK_SCALE = .03f
+private const val STACK_ALPHA = .5f
+private const val MILLIS_PER_SECOND = 1000
+
+@Composable
+fun OnboardingScreen(
+    state: AppState,
+    model: FeelingViewModel,
+) {
+    LanguageChoices(state, model)
+    if (state.navigation.screen == Screen.WELCOME) {
+        Text("Read Korea. Feel at home.", style = MaterialTheme.typography.headlineLarge)
+        Text("Real signs · Quick swipes · Offline audio")
+        state.library.cards.firstOrNull()?.let {
+            AsyncImage(
+                "file:///android_asset/${it.content.imagePath}",
+                "Korean sign preview",
+                Modifier.fillMaxWidth().aspectRatio(HERO_ASPECT).clip(RoundedCornerShape(24.dp)),
+                contentScale = ContentScale.Fit,
+            )
+        }
+        Button(
+            onClick = { model.navigate(Screen.INTERESTS) },
+            modifier = Modifier.fillMaxWidth(),
+        ) { Text("Get started") }
+        TextButton(onClick = { model.navigate(Screen.TUTORIAL) }) { Text("Skip") }
+    } else {
+        Text("What signs do you want to recognize first?", style = MaterialTheme.typography.headlineMedium)
+        Text("Choose at least one. You can change this later.")
+        InterestChoices(state, model)
+        Button(
+            enabled =
+                state.library.settings.interests
+                    .isNotEmpty() &&
+                    !state.busy,
+            onClick = { model.navigate(Screen.TUTORIAL) },
+            modifier = Modifier.fillMaxWidth(),
+        ) { Text("Continue") }
+    }
+}
+
+@Composable
+fun InterestChoices(
+    state: AppState,
+    model: FeelingViewModel,
+) {
+    CategoryId.entries.forEach { category ->
+        val selected = category in state.library.settings.interests
+        FilterChip(selected, onClick = {
+            model.settings {
+                it.copy(interests = if (selected) it.interests - category else it.interests + category)
+            }
+        }, label = { Text(category.name.lowercase().replaceFirstChar { it.uppercase() }) })
+    }
+}
+
+@Composable
+fun HomeScreen(
+    state: AppState,
+    model: FeelingViewModel,
+) {
+    Text("안녕하세요 · annyeonghaseyo", style = MaterialTheme.typography.labelLarge)
+    Text("What will you recognize today?", style = MaterialTheme.typography.headlineMedium)
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text("TODAY'S KOREA SET")
+            Text("${state.library.settings.sessionSize.value} signs · A fresh mix for your trip")
+            Button(enabled = !state.busy, onClick = { model.start() }) { Text("Start / resume learning") }
+        }
+    }
+    Text("Choose a category", style = MaterialTheme.typography.titleLarge)
+    CategoryId.entries.chunked(2).forEach { row ->
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            row.forEach { category ->
+                val cards = state.library.cards.filter { it.content.category == category }
+                val mastered =
+                    state.library.progress.count {
+                        it.mastered &&
+                            cards.any { c -> c.content.id == it.cardId }
+                    }
+                OutlinedButton(onClick = { model.dialog(Dialog.CATEGORY, category) }, modifier = Modifier.weight(1f)) {
+                    Column {
+                        Text(category.name)
+                        Text("${cards.size} signs · $mastered mastered")
+                    }
+                }
+            }
+        }
+    }
+    val due = state.library.progress.count { it.lastAnswer == RecallAnswer.NOT_YET }
+    if (due > 0) TextButton(onClick = { model.navigate(Screen.REVIEW) }) { Text("Review due · $due signs") }
+}
+
+@Composable
+fun StudyScreen(
+    state: AppState,
+    model: FeelingViewModel,
+) {
+    val card = model.currentCard() ?: return
+    val reveal = state.navigation.screen in setOf(Screen.REVEAL, Screen.PRACTICE_RESULT)
+    val session = state.study.session
+    val tutorial = state.navigation.screen in setOf(Screen.TUTORIAL, Screen.PRACTICE_RESULT)
+    val view = LocalView.current
+
+    fun answer(
+        value: RecallAnswer,
+        input: AnswerInput = AnswerInput.BUTTON,
+    ) {
+        if (!state.busy) {
+            if (state.library.settings.playback.hapticsEnabled) {
+                view.performHapticFeedback(
+                    android.view.HapticFeedbackConstants.VIRTUAL_KEY,
+                )
+            }
+            model.answer(value, input)
+        }
+    }
+    if (!tutorial && state.study.selectedCard == null && session != null) {
+        TextButton(onClick = { model.dialog(Dialog.LEAVE) }) { Text("Close session") }
+        Text("${session.index + 1} / ${session.cardIds.size}")
+        LinearProgressIndicator(
+            progress = { (session.index + 1f) / session.cardIds.size },
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+    Text(
+        if (reveal) "Let's read this sign" else "Do you know what this sign means?",
+        style = MaterialTheme.typography.headlineSmall,
+    )
+    StudyPhoto(state, card, reveal, ::answer)
+    if (reveal) {
+        RevealContent(state, model, card)
+    } else {
+        AnswerButtons(state.busy) { answer(it) }
+    }
+}
+
+@Composable
+private fun StudyPhoto(
+    state: AppState,
+    card: LearningCard,
+    reveal: Boolean,
+    answer: (RecallAnswer, AnswerInput) -> Unit,
+) {
+    var drag by remember(card.content.id) { mutableFloatStateOf(0f) }
+    var width by remember { mutableFloatStateOf(1f) }
+    val gesture =
+        if (reveal || state.busy) {
+            Modifier
+        } else {
+            Modifier.pointerInput(card.content.id) {
+                detectHorizontalDragGestures(onDragEnd = {
+                    if (abs(drag) >=
+                        width * SWIPE_THRESHOLD
+                    ) {
+                        answer(
+                            if (drag <
+                                0
+                            ) {
+                                RecallAnswer.I_KNOW
+                            } else {
+                                RecallAnswer.NOT_YET
+                            },
+                            AnswerInput.SWIPE,
+                        )
+                    }
+                    drag = 0f
+                }, onDragCancel = { drag = 0f }, onHorizontalDrag = { change, amount ->
+                    change.consume()
+                    drag += amount
+                })
+            }
+        }
+    Box(Modifier.fillMaxWidth().aspectRatio(STACK_ASPECT), contentAlignment = Alignment.Center) {
+        if (!reveal) CardStack(state)
+        val rotated =
+            gesture.graphicsLayer {
+                rotationZ = (drag / width * CARD_ROTATION).coerceIn(-CARD_ROTATION, CARD_ROTATION)
+            }
+        ActivePhoto(
+            card,
+            reveal,
+            Modifier.offset { IntOffset(drag.roundToInt(), 0) }.then(rotated),
+            { width = it },
+            answer,
+        )
+    }
+}
+
+@Composable
+private fun CardStack(state: AppState) {
+    val session = state.study.session
+    if (session != null) {
+        val remaining = (session.cardIds.size - session.index - 1).coerceAtMost(2)
+        for (depth in remaining downTo 1) {
+            val preview = state.library.cards.find { it.content.id == session.cardIds[session.index + depth] }
+            AsyncImage(
+                "file:///android_asset/${preview?.content?.imagePath}",
+                null,
+                Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(CARD_ASPECT)
+                    .offset(y = (depth * STACK_OFFSET).dp)
+                    .graphicsLayer {
+                        scaleX = 1f - depth * STACK_SCALE
+                        scaleY = scaleX
+                        alpha = STACK_ALPHA
+                    }.clip(RoundedCornerShape(24.dp))
+                    .background(MaterialTheme.colorScheme.secondaryContainer),
+                contentScale = ContentScale.Fit,
+            )
+        }
+    }
+}
+
+@Composable
+private fun ActivePhoto(
+    card: LearningCard,
+    reveal: Boolean,
+    gesture: Modifier,
+    onWidth: (Float) -> Unit,
+    answer: (RecallAnswer, AnswerInput) -> Unit,
+) {
+    AsyncImage(
+        "file:///android_asset/${card.content.imagePath}",
+        card.content.korean,
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .aspectRatio(CARD_ASPECT)
+                .onSizeChanged { onWidth(it.width.toFloat()) }
+                .clip(RoundedCornerShape(24.dp))
+                .then(gesture)
+                .semantics {
+                    if (!reveal) {
+                        customActions =
+                            listOf(
+                                CustomAccessibilityAction("I know") {
+                                    answer(RecallAnswer.I_KNOW, AnswerInput.ACCESSIBILITY)
+                                    true
+                                },
+                                CustomAccessibilityAction("Not yet") {
+                                    answer(RecallAnswer.NOT_YET, AnswerInput.ACCESSIBILITY)
+                                    true
+                                },
+                            )
+                    }
+                },
+        contentScale = ContentScale.Fit,
+    )
+}
+
+@Composable
+private fun AnswerButtons(
+    busy: Boolean,
+    answer: (RecallAnswer) -> Unit,
+) {
+    Text("Left: I know · Right: Not yet")
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Button(onClick = {
+            answer(RecallAnswer.I_KNOW)
+        }, enabled = !busy, modifier = Modifier.weight(1f)) { Text("✓ I KNOW") }
+        OutlinedButton(
+            onClick = { answer(RecallAnswer.NOT_YET) },
+            enabled = !busy,
+            modifier = Modifier.weight(1f),
+        ) { Text("✕ NOT YET") }
+    }
+}
+
+@Composable
+private fun RevealContent(
+    state: AppState,
+    model: FeelingViewModel,
+    card: LearningCard,
+) {
+    val tutorial = state.navigation.screen == Screen.PRACTICE_RESULT
+    val session = state.study.session
+    val recorded = if (tutorial) state.study.practiceAnswer else session?.answers?.get(card.content.id)?.answer
+    recorded?.let { Text(if (it == RecallAnswer.I_KNOW) "✓ I KNOW" else "✕ NOT YET") }
+    val copy = LocaleResolutionPolicy.resolve(state.library.settings.locale, card.translations)
+    Text(card.content.korean, style = MaterialTheme.typography.headlineLarge)
+    Text(card.content.romanization)
+    Text(copy.meaning, style = MaterialTheme.typography.titleLarge)
+    Text(copy.explanation)
+    val source =
+        com.feeling.koreansigns.core.domain.AudioSourceResolutionPolicy.resolve(
+            state.library.settings.playback.voiceProvider,
+            card.audioSources,
+        )
+    TextButton(
+        onClick = { model.play() },
+        enabled = source != null,
+    ) { Text("▶ Play pronunciation · ${source?.provider ?: "Unavailable"}") }
+    val favorite =
+        state.library.progress
+            .find { it.cardId == card.content.id }
+            ?.favorite == true
+    TextButton(onClick = { model.favorite() }) { Text(if (favorite) "★ Saved favorite" else "☆ Add favorite") }
+    if (tutorial) {
+        Button(onClick = { model.start() }) { Text("Start my first set") }
+    } else if (state.study.selectedCard != null) {
+        TextButton(onClick = { model.navigate(Screen.REVIEW) }) { Text("Back to Review") }
+    } else {
+        TextButton(onClick = { model.correct() }, enabled = !state.busy) { Text("Change answer") }
+        Button(onClick = { model.advance() }, enabled = !state.busy, modifier = Modifier.fillMaxWidth()) {
+            Text(if (session?.index == session?.cardIds?.lastIndex) "See results" else "Next sign")
+        }
+    }
+}
+
+@Composable
+fun SummaryScreen(
+    state: AppState,
+    model: FeelingViewModel,
+) {
+    val session = state.study.session ?: return
+    Text("Set complete!", style = MaterialTheme.typography.headlineLarge)
+    Text("You practiced ${session.answers.size} Korean signs.")
+    Text("I know: ${session.answers.values.count { it.answer == RecallAnswer.I_KNOW }}")
+    Text("Not yet: ${session.answers.values.count { it.answer == RecallAnswer.NOT_YET }}")
+    val durationSeconds =
+        ((session.endedAtMillis ?: session.startedAtMillis) - session.startedAtMillis) / MILLIS_PER_SECOND
+    Text("Practice time: $durationSeconds seconds")
+    Button(onClick = { model.navigate(Screen.REVIEW) }) { Text("Review now") }
+    OutlinedButton(onClick = { model.start() }) { Text("Practice another set") }
+    TextButton(onClick = { model.navigate(Screen.HOME) }) { Text("Back to Learn") }
+}

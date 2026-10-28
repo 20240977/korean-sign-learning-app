@@ -1,0 +1,212 @@
+@file:Suppress("FunctionNaming", "ktlint:standard:function-naming")
+
+package com.feeling.koreansigns
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.feeling.koreansigns.core.domain.LocaleTag
+import com.feeling.koreansigns.core.domain.SessionSize
+import com.feeling.koreansigns.LocalizedText as Text
+
+@Composable
+fun FeelingApp(
+    state: AppState,
+    model: FeelingViewModel,
+) {
+    CompositionLocalProvider(LocalInterfaceCopy provides state.library.interfaceCopy) {
+        FeelingAppContent(state, model)
+    }
+}
+
+@Composable
+private fun FeelingAppContent(
+    state: AppState,
+    model: FeelingViewModel,
+) {
+    val screen = state.navigation.screen
+    BackHandler(screen != Screen.WELCOME) {
+        if (screen in setOf(Screen.STUDY, Screen.REVEAL) && state.study.selectedCard == null) {
+            model.dialog(Dialog.LEAVE)
+        } else {
+            model.navigate(if (screen == Screen.INTERESTS) Screen.WELCOME else Screen.HOME)
+        }
+    }
+    Scaffold(
+        topBar = {
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 24.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                TextButton(
+                    onClick = { model.navigate(Screen.HOME) },
+                ) { Text("Feeling", style = MaterialTheme.typography.titleLarge) }
+                TextButton(onClick = { model.navigate(Screen.SETTINGS) }) { Text("Settings") }
+            }
+        },
+        bottomBar = {
+            if (screen in setOf(Screen.HOME, Screen.REVIEW, Screen.PROGRESS, Screen.SETTINGS, Screen.ABOUT)) {
+                NavigationBar {
+                    MainNavigation(screen, model)
+                }
+            }
+        },
+    ) { inset ->
+        Column(Modifier.fillMaxSize().padding(inset), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(
+                Modifier
+                    .widthIn(max = 600.dp)
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp)
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                if (!state.ready) {
+                    CircularProgressIndicator()
+                    Text("Preparing verified offline content…")
+                } else {
+                    ScreenContent(state, model)
+                }
+                state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                if (state.busy) CircularProgressIndicator()
+                Text("Development preview · translations not yet reviewed", style = MaterialTheme.typography.labelSmall)
+            }
+        }
+    }
+    AppDialog(state, model)
+}
+
+@Composable
+private fun androidx.compose.foundation.layout.RowScope.MainNavigation(
+    screen: Screen,
+    model: FeelingViewModel,
+) {
+    val destinations = listOf(Screen.HOME to "Learn", Screen.REVIEW to "Review", Screen.PROGRESS to "Progress")
+    destinations.forEach { (route, label) ->
+        NavigationBarItem(
+            selected = screen == route,
+            onClick = { model.navigate(route) },
+            icon = {
+                Text(
+                    when (route) {
+                        Screen.HOME -> "▣"
+                        Screen.REVIEW -> "↻"
+                        else -> "▥"
+                    },
+                )
+            },
+            label = { Text(label) },
+        )
+    }
+}
+
+@Composable
+private fun ScreenContent(
+    state: AppState,
+    model: FeelingViewModel,
+) {
+    when (state.navigation.screen) {
+        Screen.WELCOME, Screen.INTERESTS -> OnboardingScreen(state, model)
+        Screen.TUTORIAL, Screen.PRACTICE_RESULT, Screen.STUDY, Screen.REVEAL -> StudyScreen(state, model)
+        Screen.SUMMARY -> SummaryScreen(state, model)
+        Screen.HOME -> HomeScreen(state, model)
+        Screen.REVIEW -> ReviewScreen(state, model)
+        Screen.PROGRESS -> ProgressScreen(state)
+        Screen.SETTINGS -> SettingsScreen(state, model)
+        Screen.ABOUT -> {
+            Text("Feeling — local development build", style = MaterialTheme.typography.headlineSmall)
+            Text(
+                "App ${BuildConfig.VERSION_NAME} · Content pack 1\n" +
+                    "64 signs · Offline pronunciation\nNo accounts, ads or analytics transmission.",
+            )
+            Text("Translations and commercial asset rights are awaiting review. Not for distribution.")
+        }
+    }
+}
+
+@Composable
+private fun AppDialog(
+    state: AppState,
+    model: FeelingViewModel,
+) {
+    val dialog = state.navigation.dialog ?: return
+    AlertDialog(
+        onDismissRequest = { model.dialog(null) },
+        title = {
+            Text(
+                when (dialog) {
+                    Dialog.LEAVE -> "Leave this session?"
+                    Dialog.RESET -> "Reset learning data?"
+                    Dialog.CATEGORY -> "Choose a set"
+                },
+            )
+        },
+        text = {
+            if (dialog == Dialog.CATEGORY) {
+                Column {
+                    Text("${state.navigation.category} · Beginner")
+                    listOf(SessionSize.SHORT, SessionSize.STANDARD, SessionSize.EXTENDED).forEach { size ->
+                        TextButton(onClick = { model.settings { it.copy(sessionSize = size) } }) {
+                            Text("${if (state.library.settings.sessionSize == size) "✓ " else ""}${size.value} cards")
+                        }
+                    }
+                }
+            } else {
+                Text(
+                    if (dialog ==
+                        Dialog.LEAVE
+                    ) {
+                        "Your recorded answers will be kept."
+                    } else {
+                        "This deletes learning history, favorites and settings. Offline content stays installed."
+                    },
+                )
+            }
+        },
+        confirmButton = {
+            Button(enabled = !state.busy, onClick = {
+                when (dialog) {
+                    Dialog.LEAVE -> model.leave()
+                    Dialog.RESET -> model.reset()
+                    Dialog.CATEGORY -> model.start(state.navigation.category)
+                }
+            }) { Text(if (dialog == Dialog.CATEGORY) "Start learning" else "Confirm") }
+        },
+        dismissButton = { TextButton(onClick = { model.dialog(null) }) { Text("Cancel") } },
+    )
+}
+
+@Composable
+fun LanguageChoices(
+    state: AppState,
+    model: FeelingViewModel,
+) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        listOf("en" to "EN", "ja" to "日本語", "zh-Hans" to "中文").forEach { (tag, label) ->
+            TextButton(onClick = { model.settings { it.copy(locale = LocaleTag(tag)) } }) {
+                Text(if (state.library.settings.locale.value == tag) "✓ $label" else label)
+            }
+        }
+    }
+}

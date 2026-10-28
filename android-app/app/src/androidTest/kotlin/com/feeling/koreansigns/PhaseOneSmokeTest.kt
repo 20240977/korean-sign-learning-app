@@ -2,7 +2,9 @@ package com.feeling.koreansigns
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
 import org.junit.Test
@@ -14,8 +16,13 @@ class PhaseOneSmokeTest {
     val composeRule = createAndroidComposeRule<MainActivity>()
 
     @Test
-    fun injectedFoundationScreenIsVisible() {
+    fun offlineWelcomeAndSkipFlowAreVisible() {
+        composeRule.waitUntil(30_000) {
+            composeRule.onAllNodesWithText("Get started").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithText("Feeling").assertIsDisplayed()
-        composeRule.onNodeWithText("Phase 1 foundation ready").assertIsDisplayed()
+        composeRule.onNodeWithText("Get started").assertIsDisplayed()
+        composeRule.onNodeWithText("Skip").performClick()
+        composeRule.onNodeWithText("✓ I KNOW").assertIsDisplayed()
     }
 }
