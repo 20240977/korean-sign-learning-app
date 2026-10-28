@@ -32,9 +32,12 @@ object MasteryPolicy {
     fun isMastered(
         lastAnswer: RecallAnswer?,
         completedKnownSessions: Collection<SessionId>,
-    ): Boolean =
-        lastAnswer == RecallAnswer.I_KNOW &&
-            completedKnownSessions.toSet().size >= REQUIRED_COMPLETED_SESSIONS
+    ): Boolean = isMastered(lastAnswer, completedKnownSessions.toSet().size)
+
+    fun isMastered(
+        lastAnswer: RecallAnswer?,
+        completedKnownSessionCount: Int,
+    ): Boolean = lastAnswer == RecallAnswer.I_KNOW && completedKnownSessionCount >= REQUIRED_COMPLETED_SESSIONS
 }
 
 object RecentPolicy {

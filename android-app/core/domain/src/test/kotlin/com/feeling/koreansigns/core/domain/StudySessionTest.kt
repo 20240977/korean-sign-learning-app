@@ -70,6 +70,25 @@ class StudySessionTest {
         assertEquals(listOf(first, second), original.cardIds)
     }
 
+    @Test
+    fun `restore accepts valid state and rejects corrupt state`() {
+        val revealed = session().answer(first, RecallAnswer.I_KNOW, AnswerInput.BUTTON, 1100)
+        val snapshot =
+            StudySessionSnapshot(
+                id = revealed.id,
+                cardIds = revealed.cardIds,
+                position = SessionPosition(revealed.index, revealed.stage),
+                answers = revealed.answers,
+                timing = SessionTiming(revealed.startedAtMillis, revealed.endedAtMillis),
+            )
+        val restored = StudySession.restore(snapshot)
+        assertEquals(SessionStage.REVEAL, restored.stage)
+        assertEquals(first, restored.currentCard)
+        assertThrows(IllegalArgumentException::class.java) {
+            StudySession.restore(snapshot.copy(position = SessionPosition(1, SessionStage.REVEAL)))
+        }
+    }
+
     private fun session(deck: List<CardId> = listOf(first, second)) =
         StudySession.start(
             id = SessionId("session-1"),

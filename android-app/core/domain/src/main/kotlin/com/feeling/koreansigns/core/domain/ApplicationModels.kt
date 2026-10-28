@@ -75,14 +75,14 @@ data class LearningProgressSummary(
 data class UserSettings(
     val locale: LocaleTag = LocaleTag("en"),
     val interests: Set<CategoryId> = emptySet(),
-    val sessionSize: SessionSize = SessionSize.STANDARD,
+    val sessionSize: SessionSize = SessionSize.SHORT,
     val playback: PlaybackPreferences = PlaybackPreferences(),
     val analyticsConsent: Boolean = false,
 )
 
 data class PlaybackPreferences(
     val hapticsEnabled: Boolean = true,
-    val autoplayEnabled: Boolean = true,
+    val autoplayEnabled: Boolean = false,
     val voiceProvider: VoiceProvider = VoiceProvider.TYPECAST,
 )
 

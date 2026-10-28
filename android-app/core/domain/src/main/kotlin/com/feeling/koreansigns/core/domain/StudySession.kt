@@ -11,9 +11,27 @@ data class SessionAnswer(
     val answeredAtMillis: Long,
 )
 
+data class SessionPosition(
+    val index: Int,
+    val stage: SessionStage,
+)
+
+data class SessionTiming(
+    val startedAtMillis: Long,
+    val endedAtMillis: Long?,
+)
+
+data class StudySessionSnapshot(
+    val id: SessionId,
+    val cardIds: List<CardId>,
+    val position: SessionPosition,
+    val answers: Map<CardId, SessionAnswer>,
+    val timing: SessionTiming,
+)
+
 /** No public copy/constructor: invalid restored or mutated aggregates cannot bypass transitions. */
 class StudySession private constructor(
-    private val snapshot: Snapshot,
+    private val snapshot: StudySessionSnapshot,
 ) {
     val id: SessionId get() = snapshot.id
     val cardIds: List<CardId> get() = snapshot.cardIds
@@ -106,7 +124,7 @@ class StudySession private constructor(
     ): StudySession =
         StudySession(
             snapshot.copy(
-                position = Position(nextIndex, nextStage),
+                position = SessionPosition(nextIndex, nextStage),
                 answers = Collections.unmodifiableMap(updated.toMap()),
                 timing = snapshot.timing.copy(endedAtMillis = endedAt),
             ),
@@ -123,32 +141,62 @@ class StudySession private constructor(
             require(cards.isNotEmpty() && cards.size <= MAX_CARDS && cards.distinct().size == cards.size)
             require(atMillis >= 0)
             return StudySession(
-                Snapshot(
+                StudySessionSnapshot(
                     id = id,
                     cardIds = Collections.unmodifiableList(cards.toList()),
-                    position = Position(0, SessionStage.QUESTION),
+                    position = SessionPosition(0, SessionStage.QUESTION),
                     answers = emptyMap(),
-                    timing = Timing(atMillis, null),
+                    timing = SessionTiming(atMillis, null),
                 ),
             )
         }
+
+        fun restore(snapshot: StudySessionSnapshot): StudySession {
+            validate(snapshot)
+            return StudySession(
+                snapshot.copy(
+                    cardIds = Collections.unmodifiableList(snapshot.cardIds.toList()),
+                    answers = Collections.unmodifiableMap(snapshot.answers.toMap()),
+                ),
+            )
+        }
+
+        private fun validate(snapshot: StudySessionSnapshot) {
+            require(
+                snapshot.cardIds.isNotEmpty() &&
+                    snapshot.cardIds.size <= MAX_CARDS &&
+                    snapshot.cardIds.distinct().size == snapshot.cardIds.size,
+            )
+            require(snapshot.position.index in snapshot.cardIds.indices)
+            require(snapshot.answers.keys.all { it in snapshot.cardIds })
+            require(snapshot.cardIds.take(snapshot.position.index).all { it in snapshot.answers })
+            require(snapshot.cardIds.drop(snapshot.position.index + 1).none { it in snapshot.answers })
+            require(snapshot.answers.all { (cardId, answer) -> cardId == answer.cardId })
+            require(snapshot.timing.startedAtMillis >= 0)
+            require(snapshot.answers.values.all { it.answeredAtMillis >= snapshot.timing.startedAtMillis })
+            validateStage(snapshot)
+        }
+
+        private fun validateStage(snapshot: StudySessionSnapshot) {
+            val endedAt = snapshot.timing.endedAtMillis
+            val latestAnswer = snapshot.answers.values.maxOfOrNull { it.answeredAtMillis }
+            require(endedAt == null || endedAt >= maxOf(snapshot.timing.startedAtMillis, latestAnswer ?: 0))
+            when (snapshot.position.stage) {
+                SessionStage.QUESTION -> {
+                    require(endedAt == null)
+                    require(snapshot.cardIds[snapshot.position.index] !in snapshot.answers)
+                }
+                SessionStage.REVEAL -> {
+                    require(endedAt == null)
+                    require(snapshot.cardIds[snapshot.position.index] in snapshot.answers)
+                }
+                SessionStage.COMPLETED -> {
+                    require(endedAt != null)
+                    require(snapshot.position.index == snapshot.cardIds.lastIndex)
+                    require(snapshot.answers.keys.containsAll(snapshot.cardIds))
+                }
+                SessionStage.ABANDONED -> require(endedAt != null)
+            }
+        }
     }
-
-    private data class Snapshot(
-        val id: SessionId,
-        val cardIds: List<CardId>,
-        val position: Position,
-        val answers: Map<CardId, SessionAnswer>,
-        val timing: Timing,
-    )
-
-    private data class Position(
-        val index: Int,
-        val stage: SessionStage,
-    )
-
-    private data class Timing(
-        val startedAtMillis: Long,
-        val endedAtMillis: Long?,
-    )
 }
