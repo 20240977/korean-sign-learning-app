@@ -10,6 +10,46 @@ import org.junit.Test
 
 class LearningServiceTest {
     @Test
+    fun `failed answer persistence never advances or completes the session`() =
+        runBlocking {
+            val ports = MemoryPorts()
+            val service = LearningService(ports, ports, ports, { 1000L }, { SessionId("test") })
+            val session = service.start(StartSessionCommand(SessionSize.SHORT))
+            val failure =
+                runCatching {
+                    service.answer(
+                        AnswerCardCommand(
+                            session.id,
+                            session.currentCard,
+                            RecallAnswer.I_KNOW,
+                            AnswerInput.BUTTON,
+                            1000L,
+                        ),
+                    )
+                }
+            assertTrue(failure.isFailure)
+            assertEquals(SessionStage.QUESTION, ports.stored?.stage)
+            assertEquals(0, ports.stored?.answers?.size)
+            assertEquals(0, ports.completions)
+        }
+
+    @Test
+    fun `empty review candidates do not create a session`() =
+        runBlocking {
+            val ports = MemoryPorts()
+            val service = LearningService(ports, ports, ports, { 1000L }, { SessionId("test") })
+            val failure =
+                runCatching {
+                    service.start(
+                        StartSessionCommand(SessionSize.SHORT),
+                        emptySet(),
+                    )
+                }.exceptionOrNull()
+            assertTrue(failure is NoCardsAvailable)
+            assertEquals(null, ports.stored)
+        }
+
+    @Test
     fun `start uses selected cards and refuses to overwrite active session`() =
         runBlocking {
             val ports = MemoryPorts()

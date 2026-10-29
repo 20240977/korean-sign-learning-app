@@ -38,6 +38,9 @@ export const cardCorrections = {
 };
 
 export const reviewedUiCopy = [
+  ['Retry reset', 'リセットを再試行', '重试重置'],
+  ['{n} signs available', '学習できる看板：{n}枚', '可学习的标识：{n}个'],
+  ['This set: {n} signs', '今回のセット：{n}枚', '本组：{n}个标识'],
   ['Korean sign to recognize', '読み取り練習用の韓国の看板', '请辨认这个韩文招牌'],
   ['EN', 'EN', 'EN'], ['日本語', '日本語', '日本語'], ['中文', '中文', '中文'],
   ['Left for “I know” · Right for “Not yet”', '左：知っている · 右：まだ', '向左：认识 · 向右：还不认识'],

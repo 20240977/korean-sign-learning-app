@@ -58,18 +58,9 @@ private fun FeelingAppContent(
         }
     }
     Scaffold(
-        topBar = {
-            FlowRow(
-                Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                TextButton(
-                    onClick = { model.navigate(Screen.HOME) },
-                ) { Text("Feeling", style = MaterialTheme.typography.titleLarge) }
-                TextButton(onClick = { model.navigate(Screen.SETTINGS) }) { Text("Settings") }
-            }
-        },
+        topBar = { AppHeader(state, model) },
         bottomBar = {
+            if (state.ready) StudyActions(state, model)
             if (screen in setOf(Screen.HOME, Screen.REVIEW, Screen.PROGRESS, Screen.SETTINGS, Screen.ABOUT)) {
                 NavigationBar {
                     MainNavigation(screen, model)
@@ -95,6 +86,9 @@ private fun FeelingAppContent(
                     }
                     state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                     if (state.busy) CircularProgressIndicator()
+                    if (state.resetPending && !state.busy) {
+                        Button(onClick = { model.reset() }) { Text("Retry reset") }
+                    }
                     Text(
                         "Development preview · AI self-reviewed translations",
                         style = MaterialTheme.typography.labelSmall,
@@ -104,6 +98,25 @@ private fun FeelingAppContent(
         }
     }
     AppDialog(state, model)
+}
+
+@Composable
+@OptIn(ExperimentalLayoutApi::class)
+private fun AppHeader(
+    state: AppState,
+    model: FeelingViewModel,
+) {
+    val active = state.navigation.screen in setOf(Screen.STUDY, Screen.REVEAL)
+    FlowRow(
+        Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        TextButton(
+            enabled = !active || state.study.selectedCard != null,
+            onClick = { model.navigate(Screen.HOME) },
+        ) { Text("Feeling", style = MaterialTheme.typography.titleLarge) }
+        TextButton(enabled = !active, onClick = { model.navigate(Screen.SETTINGS) }) { Text("Settings") }
+    }
 }
 
 @Composable
@@ -162,6 +175,10 @@ private fun AppDialog(
     model: FeelingViewModel,
 ) {
     val dialog = state.navigation.dialog ?: return
+    if (dialog == Dialog.CATEGORY) {
+        CategorySheet(state, model)
+        return
+    }
     AlertDialog(
         onDismissRequest = { model.dialog(null) },
         title = {

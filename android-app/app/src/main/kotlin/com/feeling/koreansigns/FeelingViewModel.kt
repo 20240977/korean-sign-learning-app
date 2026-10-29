@@ -31,6 +31,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.util.UUID
@@ -81,6 +82,7 @@ data class AppState(
     val ready: Boolean = false,
     val busy: Boolean = false,
     val error: String? = null,
+    val resetPending: Boolean = false,
 )
 
 class LearningDependencies
@@ -104,6 +106,7 @@ class FeelingViewModel
         private val dependencies: LearningDependencies,
         private val savedState: SavedStateHandle,
         private val application: android.app.Application,
+        private val resetCoordinator: com.feeling.koreansigns.core.data.LearningResetCoordinator,
     ) : ViewModel() {
         private val mutable =
             MutableStateFlow(
@@ -120,6 +123,9 @@ class FeelingViewModel
         val state = mutable.asStateFlow()
         val playback = dependencies.player.state
         private val pronunciation = PronunciationController(dependencies.player)
+        private val analytics = LocalAnalytics(dependencies.settings, viewModelScope)
+        private var presentedAtMillis = 0L
+        private var pendingPronunciation: Pair<CardId, String>? = null
         private val service =
             LearningService(
                 dependencies.catalog,
@@ -137,10 +143,16 @@ class FeelingViewModel
                             mutable.update { it.copy(error = "Audio unavailable. Please retry pronunciation.") }
                         }
                     }
+                    if (status.status == AudioPlaybackStatus.PLAYING) recordPlayback(status.provider)
                 }
             }
             viewModelScope.launch {
                 try {
+                    if (resetCoordinator.recover()) {
+                        savedState.remove<String>("session")
+                        savedState.remove<String>("selectedCard")
+                        navigate(Screen.WELCOME)
+                    }
                     dependencies.importer.seed()
                     combine(
                         dependencies.catalog.observePublishedCards(),
@@ -166,7 +178,7 @@ class FeelingViewModel
                                 }
                             old.copy(
                                 library = library,
-                                ready = true,
+                                ready = !old.resetPending,
                                 study =
                                     old.study.copy(
                                         session =
@@ -198,6 +210,15 @@ class FeelingViewModel
             stopAudio()
             savedState["screen"] = screen.name
             mutable.update { it.copy(navigation = it.navigation.copy(screen = screen, dialog = null), error = null) }
+            if (screen in setOf(Screen.WELCOME, Screen.INTERESTS, Screen.TUTORIAL)) {
+                viewModelScope.launch {
+                    analytics.track(
+                        "onboarding_viewed",
+                        "step" to screen.name,
+                        "locale" to state.value.library.settings.locale.value,
+                    )
+                }
+            }
         }
 
         fun dialog(
@@ -216,7 +237,12 @@ class FeelingViewModel
             }
         }
 
-        fun settings(transform: (UserSettings) -> UserSettings) = command { dependencies.settings.update(transform) }
+        fun settings(transform: (UserSettings) -> UserSettings) =
+            command {
+                val before = dependencies.settings.settings.first()
+                dependencies.settings.update(transform)
+                analytics.settingsChanged(before, dependencies.settings.settings.first())
+            }
 
         fun start(
             category: CategoryId? = null,
@@ -243,6 +269,19 @@ class FeelingViewModel
                         selected,
                     )
                 showSession(session)
+                analytics.track(
+                    "session_started",
+                    "set_size" to session.cardIds.size.toString(),
+                    "source" to if (review) "review" else "learn",
+                    "category_id" to (category?.name ?: "ALL"),
+                )
+                if (review) {
+                    analytics.track(
+                        "review_started",
+                        "filter" to current.navigation.reviewFilter.name,
+                        "card_count" to session.cardIds.size.toString(),
+                    )
+                }
             }
         }
 
@@ -260,12 +299,19 @@ class FeelingViewModel
                         AnswerCardCommand(session.id, session.currentCard, answer, input, System.currentTimeMillis()),
                     )
                 showSession(result.session)
+                analytics.track(
+                    "card_answered",
+                    "card_id" to session.currentCard.value,
+                    "answer" to answer.name,
+                    "input_method" to input.name,
+                    "response_ms" to responseMillis().toString(),
+                )
             }
             val accessibility =
                 application.getSystemService(android.view.accessibility.AccessibilityManager::class.java)
             // Never interrupt screen-reader speech. The named Play button remains available.
             if (state.value.library.settings.playback.autoplayEnabled && !accessibility.isTouchExplorationEnabled) {
-                playCurrent()
+                playCurrent("autoplay")
             }
         }
 
@@ -280,9 +326,35 @@ class FeelingViewModel
                             ChangeAnswerCommand(session.id, session.currentCard, answer, System.currentTimeMillis()),
                         ).session,
                 )
+                analytics.track(
+                    "answer_changed",
+                    "card_id" to session.currentCard.value,
+                    "from" to previous.name,
+                    "to" to answer.name,
+                )
             }
 
-        fun advance() = command { showSession(service.advance(requireNotNull(state.value.study.session).id)) }
+        fun advance() =
+            command {
+                val session = service.advance(requireNotNull(state.value.study.session).id)
+                showSession(session)
+                if (session.stage == SessionStage.COMPLETED) {
+                    analytics.track(
+                        "session_completed",
+                        "set_size" to session.cardIds.size.toString(),
+                        "known_count" to
+                            session.answers.values
+                                .count { it.answer == RecallAnswer.I_KNOW }
+                                .toString(),
+                        "not_yet_count" to
+                            session.answers.values
+                                .count { it.answer == RecallAnswer.NOT_YET }
+                                .toString(),
+                        "duration_ms" to
+                            ((session.endedAtMillis ?: session.startedAtMillis) - session.startedAtMillis).toString(),
+                    )
+                }
+            }
 
         fun leave() =
             command {
@@ -300,6 +372,7 @@ class FeelingViewModel
                         .find { it.cardId == id }
                         ?.favorite == true
                 dependencies.progress.setFavorite(id, !previous)
+                analytics.track("favorite_changed", "card_id" to id.value, "selected" to (!previous).toString())
             }
 
         fun selectCard(id: CardId) {
@@ -344,21 +417,42 @@ class FeelingViewModel
         fun play() = command { playCurrent() }
 
         fun stopAudio() {
+            pendingPronunciation = null
             viewModelScope.launch { pronunciation.stop() }
         }
 
         fun reset() =
-            command {
+            command(recoverReset = true) {
+                mutable.update { it.copy(resetPending = true, ready = false) }
+                analytics.track("learning_data_reset")
                 pronunciation.stop()
-                dependencies.progress.reset()
-                dependencies.settings.reset()
+                resetCoordinator.reset()
+                analytics.clear()
+                mutable.update { it.copy(resetPending = false, ready = true) }
                 savedState.remove<String>("session")
                 savedState.remove<String>("selectedCard")
                 savedState["screen"] = Screen.WELCOME.name
                 mutable.update { AppState(library = it.library, ready = true) }
             }
 
-        private suspend fun playCurrent() {
+        private suspend fun recordPlayback(provider: com.feeling.koreansigns.core.domain.VoiceProvider?) {
+            val pending = pendingPronunciation ?: return
+            pendingPronunciation = null
+            val preferred = state.value.library.settings.playback.voiceProvider
+            analytics.track(
+                "pronunciation_played",
+                "card_id" to pending.first.value,
+                "provider" to (provider?.name ?: "UNKNOWN"),
+                "trigger" to pending.second,
+                "fallback_used" to (provider != preferred).toString(),
+            )
+        }
+
+        private fun responseMillis(): Long =
+            if (presentedAtMillis == 0L) 0L else (System.currentTimeMillis() - presentedAtMillis).coerceAtLeast(0)
+
+        private suspend fun playCurrent(trigger: String = "manual") {
+            pendingPronunciation = requireNotNull(currentCard()).content.id to trigger
             pronunciation
                 .play(
                     state.value.library.settings.playback.voiceProvider,
@@ -367,6 +461,17 @@ class FeelingViewModel
         }
 
         private fun showSession(session: StudySession) {
+            if (session.stage == SessionStage.QUESTION && session != state.value.study.session) {
+                presentedAtMillis = System.currentTimeMillis()
+                viewModelScope.launch {
+                    analytics.track(
+                        "card_presented",
+                        "card_id" to session.currentCard.value,
+                        "position" to session.index.toString(),
+                        "session_id" to session.id.value,
+                    )
+                }
+            }
             savedState.remove<String>("selectedCard")
             savedState["session"] = session.id.value
             mutable.update { it.copy(study = StudyState(session = session)) }
@@ -380,8 +485,11 @@ class FeelingViewModel
             )
         }
 
-        private fun command(block: suspend () -> Unit) {
-            if (state.value.busy) return
+        private fun command(
+            recoverReset: Boolean = false,
+            block: suspend () -> Unit,
+        ) {
+            if (state.value.busy || (state.value.resetPending && !recoverReset)) return
             mutable.update { it.copy(busy = true, error = null) }
             viewModelScope.launch {
                 try {

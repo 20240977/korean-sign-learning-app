@@ -46,3 +46,17 @@ The historical bullets above describe earlier checkpoints, not the current compl
 - Removed the spoken answer from question-image accessibility descriptions; reveal images retain the Korean text. TalkBack is still awaiting device validation.
 - Added large-font wrapping, reduced-motion handling, dark system-bar icons on the light theme, bounded image cache, startup diagnostics and low-memory cache clearing. These are implementation changes, NOT measured performance or visual acceptance evidence.
 - Still open: fixed-position primary actions, full gesture feedback/animation and category-sheet fidelity, analytics integration, cross-store reset consistency, full 115-case traceability, screenshot comparison, process-death coverage, device accessibility/offline E2E and measured performance. No claim that all 24 phases are complete.
+
+## Second follow-up — local completion work
+
+This section supersedes the previous open-work list for the items implemented below.
+
+- Final validation passed: `qualityGate`, debug APK assembly, app/data instrumentation compilation; 40 JVM tests (35 domain, three data, two app) and 15 content-verifier tests, zero failures. All Detekt/ktlint/Lint checks passed. The formatter initially reported a long test line, reformatted it, and the subsequent full quality gate passed. No phone/emulator execution is claimed.
+
+- Study/tutorial answer buttons and reveal next/result actions now live in the fixed bottom action area with system navigation insets. Long image/explanation content scrolls independently. Header shortcuts no longer bypass an active learning session's leave confirmation.
+- Category selection uses a scrollable bottom sheet, shows the actual available count and the capped set size, and blocks starting an empty category.
+- Drag feedback includes explicit Know/Not yet text and a short return animation; reduced-motion mode keeps rotation/translation disabled. A pure SwipeDecisionPolicy handles 36% thresholds, direction, cancellation and invalid dimensions.
+- Reset writes a durable pending intent, clears Room/settings, then removes the intent. Startup finishes an interrupted reset before exposing data. A failed in-app reset blocks new learning commands and provides a retry button. This is recoverable completion, not a single atomic transaction spanning two stores.
+- Optional development analytics now connects all 13 schema event types to a bounded in-memory sink, including language/interests, card presentation, actual pronunciation playback start and reset. Consent gates collection; revocation/reset clears it. No network or disk export. Full device event-ordering acceptance remains pending.
+- ACCEPTANCE-TRACEABILITY.md inventories all 115 cases, distinguishes policy evidence from UI/OS acceptance, and records excluded release work and AI-review scope changes. LOCAL-HANDOFF.md documents local checks, content/version updates, migration, privacy and device-test isolation.
+- Remaining acceptance work: additional automated error-path coverage and full prototype/requirement fidelity; screenshots, gestures, TalkBack, real audio, OS process death, offline end-to-end and measured performance. No all-phase completion claim.

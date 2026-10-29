@@ -2,8 +2,9 @@
 
 package com.feeling.koreansigns
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,7 +33,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -50,20 +50,19 @@ import com.feeling.koreansigns.core.domain.InterfaceLocalization
 import com.feeling.koreansigns.core.domain.LearningCard
 import com.feeling.koreansigns.core.domain.LocaleResolutionPolicy
 import com.feeling.koreansigns.core.domain.RecallAnswer
-import kotlin.math.abs
 import kotlin.math.roundToInt
 import com.feeling.koreansigns.LocalizedText as Text
 
 private const val HERO_ASPECT = 1.4f
 private const val STACK_ASPECT = 1.05f
 private const val CARD_ASPECT = 1.1f
-private const val SWIPE_THRESHOLD = .36f
 private const val CARD_ROTATION = 16f
 private const val STACK_OFFSET = 9
 private const val STACK_SCALE = .03f
 private const val STACK_ALPHA = .5f
 private const val MILLIS_PER_SECOND = 1000
 private const val LARGE_FONT_SCALE = 1.5f
+private const val CARD_RETURN_MILLIS = 150
 
 @Composable
 fun OnboardingScreen(
@@ -194,8 +193,6 @@ fun StudyScreen(
     StudyPhoto(state, card, reveal, ::answer)
     if (reveal) {
         RevealContent(state, model, card)
-    } else {
-        AnswerButtons(state.busy) { answer(it) }
     }
 }
 
@@ -210,32 +207,17 @@ private fun StudyPhoto(
     val motionEnabled = android.animation.ValueAnimator.areAnimatorsEnabled()
     var drag by remember(card.content.id) { mutableFloatStateOf(0f) }
     var width by remember { mutableFloatStateOf(1f) }
+    val visualDrag by animateFloatAsState(
+        targetValue = if (motionEnabled) drag else 0f,
+        animationSpec = tween(if (drag == 0f && motionEnabled) CARD_RETURN_MILLIS else 0),
+        label = "cardReturn",
+    )
     val gesture =
-        if (reveal || state.busy) {
-            Modifier
-        } else {
-            Modifier.pointerInput(card.content.id) {
-                detectHorizontalDragGestures(onDragEnd = {
-                    if (abs(drag) >=
-                        width * SWIPE_THRESHOLD
-                    ) {
-                        latestAnswer(
-                            if (drag <
-                                0
-                            ) {
-                                RecallAnswer.I_KNOW
-                            } else {
-                                RecallAnswer.NOT_YET
-                            },
-                            AnswerInput.SWIPE,
-                        )
-                    }
-                    drag = 0f
-                }, onDragCancel = { drag = 0f }, onHorizontalDrag = { change, amount ->
-                    change.consume()
-                    drag += amount
-                })
+        Modifier.studySwipe(card.content.id, !reveal && !state.busy, { drag += it }) { cancelled ->
+            com.feeling.koreansigns.core.domain.SwipeDecisionPolicy.resolve(drag, width, cancelled)?.let {
+                latestAnswer(it, AnswerInput.SWIPE)
             }
+            drag = 0f
         }
     Box(Modifier.fillMaxWidth().aspectRatio(STACK_ASPECT), contentAlignment = Alignment.Center) {
         if (!reveal) CardStack(state)
@@ -243,7 +225,7 @@ private fun StudyPhoto(
             gesture.graphicsLayer {
                 rotationZ =
                     if (motionEnabled) {
-                        (drag / width * CARD_ROTATION).coerceIn(-CARD_ROTATION, CARD_ROTATION)
+                        (visualDrag / width * CARD_ROTATION).coerceIn(-CARD_ROTATION, CARD_ROTATION)
                     } else {
                         0f
                     }
@@ -251,10 +233,22 @@ private fun StudyPhoto(
         ActivePhoto(
             card,
             reveal,
-            Modifier.offset { IntOffset(if (motionEnabled) drag.roundToInt() else 0, 0) }.then(rotated),
+            Modifier.offset { IntOffset(visualDrag.roundToInt(), 0) }.then(rotated),
             { width = it },
             answer,
         )
+        if (!reveal && drag != 0f) {
+            Text(
+                if (drag < 0) "✓ I KNOW" else "✕ NOT YET",
+                modifier =
+                    Modifier
+                        .align(
+                            Alignment.TopCenter,
+                        ).background(MaterialTheme.colorScheme.surface)
+                        .padding(8.dp),
+                style = MaterialTheme.typography.titleLarge,
+            )
+        }
     }
 }
 
@@ -326,7 +320,7 @@ private fun ActivePhoto(
 
 @Composable
 @OptIn(ExperimentalLayoutApi::class)
-private fun AnswerButtons(
+fun AnswerButtons(
     busy: Boolean,
     answer: (RecallAnswer) -> Unit,
 ) {
@@ -372,15 +366,8 @@ private fun RevealContent(
             .find { it.cardId == card.content.id }
             ?.favorite == true
     TextButton(onClick = { model.favorite() }) { Text(if (favorite) "★ Saved favorite" else "☆ Add favorite") }
-    if (tutorial) {
-        Button(onClick = { model.start() }) { Text("Start my first set") }
-    } else if (state.study.selectedCard != null) {
-        TextButton(onClick = { model.navigate(Screen.REVIEW) }) { Text("Back to Review") }
-    } else {
+    if (!tutorial && state.study.selectedCard == null) {
         TextButton(onClick = { model.correct() }, enabled = !state.busy) { Text("Change answer") }
-        Button(onClick = { model.advance() }, enabled = !state.busy, modifier = Modifier.fillMaxWidth()) {
-            Text(if (session?.index == session?.cardIds?.lastIndex) "See results" else "Next sign")
-        }
     }
 }
 

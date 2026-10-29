@@ -235,7 +235,10 @@ class DeviceRegressionTest {
 
     private fun click(text: String) {
         await { !model.state.value.busy }
-        compose.onNodeWithText(text).performScrollTo().performClick()
+        val fixed = setOf("✓ I KNOW", "✕ NOT YET", "Start my first set", "Next sign", "See results", "Back to Review")
+        val node = compose.onNodeWithText(text)
+        if (text !in fixed) node.performScrollTo()
+        node.assertIsDisplayed().performClick()
     }
 
     private fun await(condition: () -> Boolean) = compose.waitUntil(TIMEOUT, condition)
