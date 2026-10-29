@@ -41,7 +41,7 @@ class DatabaseMigrationTest {
                     val table = entity.getValue("tableName").jsonPrimitive.content
                     val sql = entity.getValue("createSql").jsonPrimitive.content
                     old.execSQL(sql.replace("\${TABLE_NAME}", table))
-                    entity.getValue("indices").jsonArray.forEach { index ->
+                    entity["indices"]?.jsonArray.orEmpty().forEach { index ->
                         old.execSQL(
                             index.jsonObject
                                 .getValue("createSql")

@@ -12,7 +12,7 @@ object InterfaceLocalization {
         entries: Map<String, String>,
     ): String {
         entries.forEach { (source, target) ->
-            val placeholders = Regex("\\{[a-zA-Z]+}").findAll(source).toList()
+            val placeholders = Regex("\\{[a-zA-Z]+\\}").findAll(source).toList()
             if (placeholders.isNotEmpty()) {
                 var offset = 0
                 val expression =
@@ -30,7 +30,8 @@ object InterfaceLocalization {
                 if (match != null) {
                     var result = target
                     placeholders.forEachIndexed { index, token ->
-                        result = result.replace(token.value, match.groupValues[index + 1])
+                        val value = match.groupValues[index + 1]
+                        result = result.replace(token.value, entries[value] ?: value)
                     }
                     return result
                 }

@@ -5,10 +5,12 @@ package com.feeling.koreansigns
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -22,8 +24,10 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import com.feeling.koreansigns.core.domain.LocaleTag
 import com.feeling.koreansigns.core.domain.SessionSize
@@ -40,6 +44,7 @@ fun FeelingApp(
 }
 
 @Composable
+@OptIn(ExperimentalLayoutApi::class)
 private fun FeelingAppContent(
     state: AppState,
     model: FeelingViewModel,
@@ -54,10 +59,9 @@ private fun FeelingAppContent(
     }
     Scaffold(
         topBar = {
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 24.dp),
+            FlowRow(
+                Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
             ) {
                 TextButton(
                     onClick = { model.navigate(Screen.HOME) },
@@ -74,23 +78,28 @@ private fun FeelingAppContent(
         },
     ) { inset ->
         Column(Modifier.fillMaxSize().padding(inset), horizontalAlignment = Alignment.CenterHorizontally) {
-            Column(
-                Modifier
-                    .widthIn(max = 600.dp)
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp)
-                    .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                if (!state.ready) {
-                    CircularProgressIndicator()
-                    Text("Preparing verified offline content…")
-                } else {
-                    ScreenContent(state, model)
+            key(screen) {
+                Column(
+                    Modifier
+                        .widthIn(max = 600.dp)
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    if (!state.ready) {
+                        CircularProgressIndicator()
+                        Text("Preparing verified offline content…")
+                    } else {
+                        ScreenContent(state, model)
+                    }
+                    state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                    if (state.busy) CircularProgressIndicator()
+                    Text(
+                        "Development preview · AI self-reviewed translations",
+                        style = MaterialTheme.typography.labelSmall,
+                    )
                 }
-                state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-                if (state.busy) CircularProgressIndicator()
-                Text("Development preview · translations not yet reviewed", style = MaterialTheme.typography.labelSmall)
             }
         }
     }
@@ -114,6 +123,7 @@ private fun androidx.compose.foundation.layout.RowScope.MainNavigation(
                         Screen.REVIEW -> "↻"
                         else -> "▥"
                     },
+                    modifier = Modifier.clearAndSetSemantics { },
                 )
             },
             label = { Text(label) },
@@ -136,11 +146,12 @@ private fun ScreenContent(
         Screen.SETTINGS -> SettingsScreen(state, model)
         Screen.ABOUT -> {
             Text("Feeling — local development build", style = MaterialTheme.typography.headlineSmall)
+            Text("App ${BuildConfig.VERSION_NAME} · Content pack ${BuildConfig.CONTENT_VERSION}")
+            Text("64 signs · Offline pronunciation")
+            Text("No accounts, ads or analytics transmission.")
             Text(
-                "App ${BuildConfig.VERSION_NAME} · Content pack 1\n" +
-                    "64 signs · Offline pronunciation\nNo accounts, ads or analytics transmission.",
+                "Translations were AI self-reviewed. Commercial asset rights remain unverified. Not for distribution.",
             )
-            Text("Translations and commercial asset rights are awaiting review. Not for distribution.")
         }
     }
 }
@@ -198,11 +209,12 @@ private fun AppDialog(
 }
 
 @Composable
+@OptIn(ExperimentalLayoutApi::class)
 fun LanguageChoices(
     state: AppState,
     model: FeelingViewModel,
 ) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         listOf("en" to "EN", "ja" to "日本語", "zh-Hans" to "中文").forEach { (tag, label) ->
             TextButton(onClick = { model.settings { it.copy(locale = LocaleTag(tag)) } }) {
                 Text(if (state.library.settings.locale.value == tag) "✓ $label" else label)

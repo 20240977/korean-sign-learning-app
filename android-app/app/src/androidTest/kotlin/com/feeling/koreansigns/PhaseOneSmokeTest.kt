@@ -5,6 +5,8 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.lifecycle.ViewModelProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
 import org.junit.Test
@@ -17,12 +19,21 @@ class PhaseOneSmokeTest {
 
     @Test
     fun offlineWelcomeAndSkipFlowAreVisible() {
+        val model = ViewModelProvider(composeRule.activity)[FeelingViewModel::class.java]
+        composeRule.waitUntil(30_000) { model.state.value.ready }
+        if (BuildConfig.APPLICATION_ID.endsWith(".uitest")) {
+            composeRule.runOnUiThread { model.reset() }
+            composeRule.waitUntil(30_000) {
+                !model.state.value.busy &&
+                    model.state.value.library.settings.locale.value == "en"
+            }
+        }
         composeRule.waitUntil(30_000) {
             composeRule.onAllNodesWithText("Get started").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("Feeling").assertIsDisplayed()
         composeRule.onNodeWithText("Get started").assertIsDisplayed()
         composeRule.onNodeWithText("Skip").performClick()
-        composeRule.onNodeWithText("✓ I KNOW").assertIsDisplayed()
+        composeRule.onNodeWithText("✓ I KNOW").performScrollTo().assertIsDisplayed()
     }
 }

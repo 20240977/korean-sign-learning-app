@@ -71,7 +71,7 @@ enum class AnswerInput { SWIPE, BUTTON, ACCESSIBILITY }
 
 enum class VoiceProvider { TYPECAST, GEMINI, LEGACY }
 
-enum class ReviewStatus { DRAFT, NATIVE_REVIEWED, APPROVED }
+enum class ReviewStatus { DRAFT, SELF_REVIEWED, NATIVE_REVIEWED, APPROVED }
 
 data class ContentCard(
     val id: CardId,

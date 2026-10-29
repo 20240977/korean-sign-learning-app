@@ -6,7 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.feeling.koreansigns.core.data.ContentPackImporter
 import com.feeling.koreansigns.core.domain.AnswerCardCommand
 import com.feeling.koreansigns.core.domain.AnswerInput
-import com.feeling.koreansigns.core.domain.AudioSourceResolutionPolicy
+import com.feeling.koreansigns.core.domain.AudioPlaybackStatus
 import com.feeling.koreansigns.core.domain.CardCatalogPort
 import com.feeling.koreansigns.core.domain.CardId
 import com.feeling.koreansigns.core.domain.CardProgress
@@ -15,6 +15,7 @@ import com.feeling.koreansigns.core.domain.ChangeAnswerCommand
 import com.feeling.koreansigns.core.domain.LearningCard
 import com.feeling.koreansigns.core.domain.LearningProgressPort
 import com.feeling.koreansigns.core.domain.LearningService
+import com.feeling.koreansigns.core.domain.PronunciationController
 import com.feeling.koreansigns.core.domain.PronunciationPlayerPort
 import com.feeling.koreansigns.core.domain.RecallAnswer
 import com.feeling.koreansigns.core.domain.ReviewFilter
@@ -102,6 +103,7 @@ class FeelingViewModel
     constructor(
         private val dependencies: LearningDependencies,
         private val savedState: SavedStateHandle,
+        private val application: android.app.Application,
     ) : ViewModel() {
         private val mutable =
             MutableStateFlow(
@@ -117,6 +119,7 @@ class FeelingViewModel
             )
         val state = mutable.asStateFlow()
         val playback = dependencies.player.state
+        private val pronunciation = PronunciationController(dependencies.player)
         private val service =
             LearningService(
                 dependencies.catalog,
@@ -127,6 +130,15 @@ class FeelingViewModel
             )
 
         init {
+            viewModelScope.launch {
+                playback.collect { status ->
+                    if (status.status == AudioPlaybackStatus.ERROR) {
+                        pronunciation.retryAfterError().onFailure {
+                            mutable.update { it.copy(error = "Audio unavailable. Please retry pronunciation.") }
+                        }
+                    }
+                }
+            }
             viewModelScope.launch {
                 try {
                     dependencies.importer.seed()
@@ -249,7 +261,12 @@ class FeelingViewModel
                     )
                 showSession(result.session)
             }
-            if (state.value.library.settings.playback.autoplayEnabled) playCurrent()
+            val accessibility =
+                application.getSystemService(android.view.accessibility.AccessibilityManager::class.java)
+            // Never interrupt screen-reader speech. The named Play button remains available.
+            if (state.value.library.settings.playback.autoplayEnabled && !accessibility.isTouchExplorationEnabled) {
+                playCurrent()
+            }
         }
 
         fun correct() =
@@ -327,12 +344,12 @@ class FeelingViewModel
         fun play() = command { playCurrent() }
 
         fun stopAudio() {
-            viewModelScope.launch { dependencies.player.stop() }
+            viewModelScope.launch { pronunciation.stop() }
         }
 
         fun reset() =
             command {
-                dependencies.player.stop()
+                pronunciation.stop()
                 dependencies.progress.reset()
                 dependencies.settings.reset()
                 savedState.remove<String>("session")
@@ -342,12 +359,11 @@ class FeelingViewModel
             }
 
         private suspend fun playCurrent() {
-            val source =
-                AudioSourceResolutionPolicy.resolve(
+            pronunciation
+                .play(
                     state.value.library.settings.playback.voiceProvider,
                     requireNotNull(currentCard()).audioSources,
-                ) ?: error("No verified pronunciation available")
-            dependencies.player.play(source).getOrThrow()
+                ).getOrThrow()
         }
 
         private fun showSession(session: StudySession) {

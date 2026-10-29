@@ -7,6 +7,8 @@ import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -24,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,6 +35,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
@@ -39,8 +43,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import coil3.compose.SubcomposeAsyncImage
 import com.feeling.koreansigns.core.domain.AnswerInput
 import com.feeling.koreansigns.core.domain.CategoryId
+import com.feeling.koreansigns.core.domain.InterfaceLocalization
 import com.feeling.koreansigns.core.domain.LearningCard
 import com.feeling.koreansigns.core.domain.LocaleResolutionPolicy
 import com.feeling.koreansigns.core.domain.RecallAnswer
@@ -57,6 +63,7 @@ private const val STACK_OFFSET = 9
 private const val STACK_SCALE = .03f
 private const val STACK_ALPHA = .5f
 private const val MILLIS_PER_SECOND = 1000
+private const val LARGE_FONT_SCALE = 1.5f
 
 @Composable
 fun OnboardingScreen(
@@ -125,7 +132,8 @@ fun HomeScreen(
         }
     }
     Text("Choose a category", style = MaterialTheme.typography.titleLarge)
-    CategoryId.entries.chunked(2).forEach { row ->
+    val columns = if (LocalDensity.current.fontScale >= LARGE_FONT_SCALE) 1 else 2
+    CategoryId.entries.chunked(columns).forEach { row ->
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             row.forEach { category ->
                 val cards = state.library.cards.filter { it.content.category == category }
@@ -198,6 +206,8 @@ private fun StudyPhoto(
     reveal: Boolean,
     answer: (RecallAnswer, AnswerInput) -> Unit,
 ) {
+    val latestAnswer by rememberUpdatedState(answer)
+    val motionEnabled = android.animation.ValueAnimator.areAnimatorsEnabled()
     var drag by remember(card.content.id) { mutableFloatStateOf(0f) }
     var width by remember { mutableFloatStateOf(1f) }
     val gesture =
@@ -209,7 +219,7 @@ private fun StudyPhoto(
                     if (abs(drag) >=
                         width * SWIPE_THRESHOLD
                     ) {
-                        answer(
+                        latestAnswer(
                             if (drag <
                                 0
                             ) {
@@ -231,12 +241,17 @@ private fun StudyPhoto(
         if (!reveal) CardStack(state)
         val rotated =
             gesture.graphicsLayer {
-                rotationZ = (drag / width * CARD_ROTATION).coerceIn(-CARD_ROTATION, CARD_ROTATION)
+                rotationZ =
+                    if (motionEnabled) {
+                        (drag / width * CARD_ROTATION).coerceIn(-CARD_ROTATION, CARD_ROTATION)
+                    } else {
+                        0f
+                    }
             }
         ActivePhoto(
             card,
             reveal,
-            Modifier.offset { IntOffset(drag.roundToInt(), 0) }.then(rotated),
+            Modifier.offset { IntOffset(if (motionEnabled) drag.roundToInt() else 0, 0) }.then(rotated),
             { width = it },
             answer,
         )
@@ -273,29 +288,30 @@ private fun CardStack(state: AppState) {
 private fun ActivePhoto(
     card: LearningCard,
     reveal: Boolean,
-    gesture: Modifier,
+    modifier: Modifier,
     onWidth: (Float) -> Unit,
     answer: (RecallAnswer, AnswerInput) -> Unit,
 ) {
-    AsyncImage(
+    val copy = LocalInterfaceCopy.current
+    SubcomposeAsyncImage(
         "file:///android_asset/${card.content.imagePath}",
-        card.content.korean,
+        if (reveal) card.content.korean else InterfaceLocalization.translate("Korean sign to recognize", copy),
         modifier =
             Modifier
                 .fillMaxWidth()
                 .aspectRatio(CARD_ASPECT)
                 .onSizeChanged { onWidth(it.width.toFloat()) }
                 .clip(RoundedCornerShape(24.dp))
-                .then(gesture)
+                .then(modifier)
                 .semantics {
                     if (!reveal) {
                         customActions =
                             listOf(
-                                CustomAccessibilityAction("I know") {
+                                CustomAccessibilityAction(InterfaceLocalization.translate("✓ I KNOW", copy)) {
                                     answer(RecallAnswer.I_KNOW, AnswerInput.ACCESSIBILITY)
                                     true
                                 },
-                                CustomAccessibilityAction("Not yet") {
+                                CustomAccessibilityAction(InterfaceLocalization.translate("✕ NOT YET", copy)) {
                                     answer(RecallAnswer.NOT_YET, AnswerInput.ACCESSIBILITY)
                                     true
                                 },
@@ -303,16 +319,22 @@ private fun ActivePhoto(
                     }
                 },
         contentScale = ContentScale.Fit,
+        loading = { Text("Loading image…") },
+        error = { Text("Image unavailable. You can still study the sign text.") },
     )
 }
 
 @Composable
+@OptIn(ExperimentalLayoutApi::class)
 private fun AnswerButtons(
     busy: Boolean,
     answer: (RecallAnswer) -> Unit,
 ) {
     Text("Left: I know · Right: Not yet")
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        maxItemsInEachRow = if (LocalDensity.current.fontScale >= LARGE_FONT_SCALE) 1 else 2,
+    ) {
         Button(onClick = {
             answer(RecallAnswer.I_KNOW)
         }, enabled = !busy, modifier = Modifier.weight(1f)) { Text("✓ I KNOW") }
@@ -344,10 +366,7 @@ private fun RevealContent(
             state.library.settings.playback.voiceProvider,
             card.audioSources,
         )
-    TextButton(
-        onClick = { model.play() },
-        enabled = source != null,
-    ) { Text("▶ Play pronunciation · ${source?.provider ?: "Unavailable"}") }
+    PronunciationButton(model, source?.provider)
     val favorite =
         state.library.progress
             .find { it.cardId == card.content.id }

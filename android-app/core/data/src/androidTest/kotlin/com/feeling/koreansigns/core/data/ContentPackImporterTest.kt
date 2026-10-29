@@ -30,7 +30,7 @@ class ContentPackImporterTest {
                 assertEquals(192, cards.sumOf { it.translations.size })
                 assertEquals(76, cards.sumOf { it.audioAssets.size })
                 assertTrue(cards.flatMap { it.audioAssets }.all { it.durationMillis > 0 })
-                assertEquals(1L, database.contentDao().getPack()?.version)
+                assertEquals(2L, database.contentDao().getPack()?.version)
             } finally {
                 database.close()
             }

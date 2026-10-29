@@ -11,6 +11,7 @@ import com.feeling.koreansigns.core.domain.AudioPlaybackStatus
 import com.feeling.koreansigns.core.domain.AudioSource
 import com.feeling.koreansigns.core.domain.PronunciationPlayerPort
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -25,6 +26,7 @@ class OfflinePronunciationPlayer
         @ApplicationContext private val context: Context,
     ) : PronunciationPlayerPort {
         private var player: ExoPlayer? = null
+        private var generation = 0
         private val playback = MutableStateFlow(AudioPlaybackState())
         override val state: StateFlow<AudioPlaybackState> = playback
 
@@ -33,7 +35,8 @@ class OfflinePronunciationPlayer
                 runCatching {
                     require(source.verified) { "Unverified audio" }
                     stop()
-                    playback.value = AudioPlaybackState(AudioPlaybackStatus.LOADING)
+                    val requestGeneration = generation
+                    playback.value = AudioPlaybackState(AudioPlaybackStatus.LOADING, provider = source.provider)
                     player =
                         ExoPlayer.Builder(context).build().apply {
                             setAudioAttributes(AudioAttributes.DEFAULT, true)
@@ -41,17 +44,22 @@ class OfflinePronunciationPlayer
                             addListener(
                                 object : Player.Listener {
                                     override fun onIsPlayingChanged(isPlaying: Boolean) {
+                                        if (requestGeneration != generation) return
                                         val status =
                                             if (isPlaying) {
                                                 AudioPlaybackStatus.PLAYING
-                                            } else {
+                                            } else if (playback.value.status == AudioPlaybackStatus.PLAYING) {
                                                 AudioPlaybackStatus.IDLE
+                                            } else {
+                                                playback.value.status
                                             }
-                                        playback.value = AudioPlaybackState(status)
+                                        playback.value = playback.value.copy(status = status)
                                     }
 
                                     override fun onPlayerError(error: PlaybackException) {
-                                        playback.value = AudioPlaybackState(AudioPlaybackStatus.ERROR)
+                                        if (requestGeneration == generation) {
+                                            playback.value = playback.value.copy(status = AudioPlaybackStatus.ERROR)
+                                        }
                                     }
                                 },
                             )
@@ -59,11 +67,15 @@ class OfflinePronunciationPlayer
                             prepare()
                             play()
                         }
-                }.onFailure { playback.value = AudioPlaybackState(AudioPlaybackStatus.ERROR) }
+                }.onFailure {
+                    if (it is CancellationException) throw it
+                    playback.value = playback.value.copy(status = AudioPlaybackStatus.ERROR)
+                }
             }
 
         override suspend fun stop() =
             withContext(Dispatchers.Main.immediate) {
+                generation++
                 player?.release()
                 player = null
                 playback.value = AudioPlaybackState()

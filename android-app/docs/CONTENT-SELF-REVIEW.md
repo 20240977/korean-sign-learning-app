@@ -1,0 +1,32 @@
+# Content self-review — 2026-10-29
+
+## Scope and decision
+
+The user requested AI self-review instead of a separate native-speaker review. This is the local-development content gate only. Content version 2 records `SELF_REVIEWED`, not `APPROVED`; distribution rights remain `UNVERIFIED`. No external reviewer, pronunciation listening approval, or commercial permission is implied.
+
+Reviewed all 64 cards in English, Japanese and Simplified Chinese (192 meaning/explanation pairs), plus all three UI dictionaries. Checks covered meaning, misleading generalizations, natural wording, terminology, language-selection labels, interpolation placeholders, and internal implementation notes leaking into copy.
+
+## Corrections
+
+- Removed an implementation/source-ID note from the traditional-market explanation.
+- Removed the claim that emergency exits are exclusively for evacuation.
+- Avoided implying every railway station serves high-speed trains.
+- Removed an unconditional taxi-stand safety claim and clarified reading the vacant-taxi wording rather than relying on lamp colors.
+- Corrected Chinese transport-card terminology and Japanese tourist-information wording.
+- Improved Japanese tonkatsu, driver-restaurant and sundae-soup descriptions.
+- Narrowed gopchang descriptions to intestines and removed the implication that all cold noodles use the same flour.
+- Preserved language names as autonyms in every locale; made Chinese “Not yet” terminology consistent.
+- Translated dynamic category values in UI templates and added image/audio failure messages.
+- Replaced draft/native-review messaging with an accurate AI-self-review notice. App/content versions now come from build/manifest metadata.
+
+The reproducible corrections are in `tools/reviewed-copy.mjs`; generated evidence is `core/data/src/main/assets/content/review.json`. Export preserves source card IDs and commercial-rights restrictions.
+
+## Limits
+
+No further obvious textual issue was found in this pass; this is not a guarantee of perfect native fluency. Audio pronunciation has not been listened to and approved. On-device clipping, TalkBack pronunciation, timing and locale rendering remain pending. Automated checks verify completeness, hashes, placeholders and metadata, not linguistic correctness.
+
+## Deferred/out-of-scope work
+
+- Phone-connected tests are paused at the user's request; compilation is not device execution.
+- Native-speaker review is excluded by user decision, replaced by this documented self-review for local development.
+- Play publication is excluded. Release checks still reject unapproved assets; no bypass, signing or upload is performed.

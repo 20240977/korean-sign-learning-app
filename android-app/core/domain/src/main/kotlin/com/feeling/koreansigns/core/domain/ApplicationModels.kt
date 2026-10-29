@@ -91,6 +91,7 @@ enum class AudioPlaybackStatus { IDLE, LOADING, PLAYING, ERROR }
 data class AudioPlaybackState(
     val status: AudioPlaybackStatus = AudioPlaybackStatus.IDLE,
     val cardId: CardId? = null,
+    val provider: VoiceProvider? = null,
 )
 
 data class AnalyticsEvent(

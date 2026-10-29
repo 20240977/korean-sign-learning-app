@@ -47,7 +47,6 @@
   "Play pronunciation": "Play pronunciation",
   "Settings": "Settings",
   "Preparing verified offline content…": "Preparing verified offline content…",
-  "Development preview · translations not yet reviewed": "Development preview · translations not yet reviewed",
   "Leave this session?": "Leave this session?",
   "Reset learning data?": "Reset learning data?",
   "Choose a set": "Choose a set",
@@ -106,5 +105,19 @@
   "Could not complete the action. Please retry.": "Could not complete the action. Please retry.",
   "Could not load offline content. Close and reopen the app to retry.": "Could not load offline content. Close and reopen the app to retry.",
   "Feeling — local development build": "Feeling — local development build",
-  "Translations and commercial asset rights are awaiting review. Not for distribution.": "Translations and commercial asset rights are awaiting review. Not for distribution."
+  "Korean sign to recognize": "Korean sign to recognize",
+  "日本語": "日本語",
+  "中文": "中文",
+  "Unavailable": "Unavailable",
+  "Korean sign preview": "Korean sign preview",
+  "Loading image…": "Loading image…",
+  "Image unavailable. You can still study the sign text.": "Image unavailable. You can still study the sign text.",
+  "Loading audio…": "Loading audio…",
+  "Playing pronunciation": "Playing pronunciation",
+  "Audio unavailable. Please retry pronunciation.": "Audio unavailable. Please retry pronunciation.",
+  "Development preview · AI self-reviewed translations": "Development preview · AI self-reviewed translations",
+  "Translations were AI self-reviewed. Commercial asset rights remain unverified. Not for distribution.": "Translations were AI self-reviewed. Commercial asset rights remain unverified. Not for distribution.",
+  "App {version} · Content pack {pack}": "App {version} · Content pack {pack}",
+  "64 signs · Offline pronunciation": "64 signs · Offline pronunciation",
+  "No accounts, ads or analytics transmission.": "No accounts, ads or analytics transmission."
 }

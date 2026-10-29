@@ -18,13 +18,16 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
+        val pack = rootProject.file("core/data/src/main/assets/content/manifest.json").readText()
+        val contentVersion = Regex("\"contentVersion\"\\s*:\\s*(\\d+)").find(pack)!!.groupValues[1]
+        buildConfigField("int", "CONTENT_VERSION", contentVersion)
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
         debug {
-            applicationIdSuffix = ".debug"
+            applicationIdSuffix = if (providers.gradleProperty("deviceTest").isPresent) ".uitest" else ".debug"
             versionNameSuffix = "-debug"
         }
         release {

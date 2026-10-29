@@ -10,6 +10,33 @@ const locales = Object.fromEntries(['en','ja','zh-Hans'].map(l=>[l,JSON.parse(re
 const rights = JSON.parse(read('rights/manifest.json'));
 test('complete development pack passes',()=>assert.deepEqual(validatePack(original,locales,rights,read),[]));
 
+test('self-review is recorded without claiming native or rights approval',()=>{
+  const review=JSON.parse(read('review.json'));
+  assert.equal(review.status,'SELF_REVIEWED');
+  assert.equal(review.contentVersion,original.contentVersion);
+  for (const locale of Object.values(locales)) {
+    assert.equal(locale.reviewStatus,'SELF_REVIEWED');
+    assert.ok(Object.values(locale.cards).every(card=>card.reviewStatus==='SELF_REVIEWED'));
+  }
+  assert.equal(rights.status,'UNVERIFIED');
+  assert.equal(original.developmentOnly,true);
+});
+
+test('language labels stay recognizable in every UI locale',()=>{
+  for (const locale of ['en','ja','zh-Hans']) {
+    const ui=JSON.parse(read(`ui/${locale}.json`));
+    for (const label of ['EN','日本語','中文']) assert.equal(ui[label],label);
+  }
+});
+
+test('user content excludes source implementation notes',()=>{
+  for (const locale of Object.values(locales)) {
+    for (const card of Object.values(locale.cards)) {
+      assert.doesNotMatch(card.explanation,/source card ID|TODO|FIXME/);
+    }
+  }
+});
+
 test('missing UI language fails',()=>assert.ok(validatePack(original,locales,rights,p=>{
   if (p==='ui/ja.json') throw Error('missing');
   return read(p);

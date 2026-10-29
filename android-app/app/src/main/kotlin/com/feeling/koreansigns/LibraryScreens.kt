@@ -4,9 +4,13 @@ package com.feeling.koreansigns
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.LinearProgressIndicator
@@ -16,6 +20,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.feeling.koreansigns.core.domain.LocaleResolutionPolicy
 import com.feeling.koreansigns.core.domain.ReviewFilter
@@ -25,12 +30,13 @@ import java.time.ZoneId
 import com.feeling.koreansigns.LocalizedText as Text
 
 @Composable
+@OptIn(ExperimentalLayoutApi::class)
 fun ReviewScreen(
     state: AppState,
     model: FeelingViewModel,
 ) {
     Text("Review", style = MaterialTheme.typography.headlineLarge)
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         ReviewFilter.entries.forEach { filter ->
             FilterChip(state.navigation.reviewFilter == filter, onClick = {
                 model.reviewFilter(filter)
@@ -111,8 +117,16 @@ private fun SettingToggle(
     value: Boolean,
     onChange: (Boolean) -> Unit,
 ) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(
+            value = value,
+            role = Role.Switch,
+            onValueChange = onChange,
+        ),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+    ) {
         Text(label, modifier = Modifier.weight(1f))
-        Switch(checked = value, onCheckedChange = onChange)
+        Switch(checked = value, onCheckedChange = null)
     }
 }

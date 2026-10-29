@@ -1,326 +1,326 @@
 {
   "locale": "ja",
-  "reviewStatus": "DRAFT",
+  "reviewStatus": "SELF_REVIEWED",
   "cards": {
     "pharmacy": {
       "meaning": "薬局",
       "explanation": "薬や日用品が必要なときに探す看板です。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "subway": {
       "meaning": "地下鉄",
       "explanation": "地下鉄の入口や周辺の案内標識に表示される、最も基本的な交通用語です。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "station": {
       "meaning": "ソウル駅",
       "explanation": "主要駅の名前を通して、地名の末尾に付く「역」が駅を意味することを学びます。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "platform": {
       "meaning": "乗り場・ホーム",
       "explanation": "電車や地下鉄に乗るホームへ向かうときに探す表示です。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "exit": {
       "meaning": "出口",
       "explanation": "駅の外へ出る方向を示し、黄色い案内板でよく見かけます。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "transfer": {
       "meaning": "乗り換え",
       "explanation": "別の地下鉄路線や交通手段に乗り換える方向を示します。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "train-station": {
       "meaning": "鉄道駅",
-      "explanation": "KTXやSRTなど都市間列車を利用する大きな鉄道駅を表します。",
-      "reviewStatus": "DRAFT"
+      "explanation": "鉄道の駅を示します。乗車前に列車の種類と行き先を確認しましょう。",
+      "reviewStatus": "SELF_REVIEWED"
     },
     "bus-stop": {
       "meaning": "バス停",
       "explanation": "市内バスや路線バスが乗客を乗せる道路沿いの場所です。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "express-bus": {
       "meaning": "高速バス",
       "explanation": "別の都市へ移動する高速バスの乗り場やターミナルで見ます。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "terminal": {
       "meaning": "ターミナル",
       "explanation": "英語のTerminalをハングルで表した言葉で、主要な交通施設に使われます。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "airport-bus": {
       "meaning": "空港バス",
       "explanation": "空港へ向かうバスや停留所を示す、旅行者に重要な表示です。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "taxi-stand": {
       "meaning": "タクシー乗り場",
       "explanation": "空港、駅、繁華街にあるタクシー専用の待機・乗車場所です。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "vacant-taxi": {
       "meaning": "空車",
-      "explanation": "赤い「빈차」は乗車できる空車という意味で、利用不可ではありません。",
-      "reviewStatus": "DRAFT"
+      "explanation": "タクシーの「빈차」は乗車できる空車を意味します。ランプの色だけでなく、表示の文字を確認しましょう。",
+      "reviewStatus": "SELF_REVIEWED"
     },
     "reserved-taxi": {
       "meaning": "予約",
       "explanation": "この表示は予約済みで乗れない状態です。「휴무」は休業を意味します。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "bike-rental": {
       "meaning": "自転車レンタル所",
       "explanation": "公共または民間の自転車を借りたり返したりする場所です。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "transit-card": {
       "meaning": "交通カード",
       "explanation": "バスや地下鉄で使うチャージ式カードを販売・利用できる場所です。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "card-topup": {
       "meaning": "カードチャージ",
       "explanation": "交通カードに残高を追加する機械やカウンターを示します。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "ticket-machine": {
       "meaning": "自動券売機",
       "explanation": "交通券や入場券を自分で購入・発券する機械です。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "tourist-info": {
       "meaning": "観光案内所",
-      "explanation": "道順、地図、旅行の助けが必要なときに探す案内カウンターです。",
-      "reviewStatus": "DRAFT"
+      "explanation": "道案内や地図、観光情報が必要なときに利用する窓口です。",
+      "reviewStatus": "SELF_REVIEWED"
     },
     "ticket-office": {
       "meaning": "切符売り場",
       "explanation": "駅、ターミナル、観光地で係員から切符を購入する場所です。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "restroom": {
       "meaning": "トイレ",
       "explanation": "駅、ターミナルなど公共交通施設で特によく探す必須表示です。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "dakgalbi": {
       "meaning": "タッカルビ",
       "explanation": "鶏肉、キャベツ、餅を辛いタレで炒め、最後に炒飯を作る店が多いです。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "donkatsu": {
-      "meaning": "豚カツ",
-      "explanation": "衣をつけて揚げた豚肉をソース、ご飯、キャベツ、スープと提供します。",
-      "reviewStatus": "DRAFT"
+      "meaning": "とんかつ",
+      "explanation": "衣をつけて揚げた豚肉に、ソース、ご飯、キャベツ、スープなどを添えて提供します。",
+      "reviewStatus": "SELF_REVIEWED"
     },
     "budae-jjigae": {
       "meaning": "プデチゲ",
       "explanation": "ソーセージ、ハム、豆、豆腐、インスタント麺が入った辛い鍋です。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "gamjatang": {
       "meaning": "カムジャタン",
       "explanation": "豚の背骨、じゃがいも、青菜、エゴマを煮込んだ鍋料理です。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "samgyeopsal": {
       "meaning": "サムギョプサル",
       "explanation": "厚切りの豚バラ肉をテーブルで焼き、葉野菜とおかずで包んで食べます。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "jokbal": {
       "meaning": "チョッパル",
       "explanation": "醤油で煮込んだ豚足を薄切りにし、葉野菜やタレと提供します。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "bunsikjip": {
       "meaning": "軽食店",
       "explanation": "トッポッキ、キンパ、練り物、揚げ物など手頃な軽食を売る店です。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "gopchang": {
-      "meaning": "ホルモン焼き",
-      "explanation": "牛や豚の内臓を野菜と焼き、最後に炒飯を作る店が多いです。",
-      "reviewStatus": "DRAFT"
+      "meaning": "コプチャン（腸の焼き物）",
+      "explanation": "牛や豚の腸を焼いて食べる料理です。野菜や締めの炒飯を提供する店もあります。",
+      "reviewStatus": "SELF_REVIEWED"
     },
     "gukbap": {
       "meaning": "クッパ",
       "explanation": "肉や野菜の熱いスープにご飯を入れるか、別添えで提供します。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "bibimbap": {
       "meaning": "ビビンバ",
       "explanation": "ご飯に味付け野菜、卵、肉、コチュジャンを混ぜて食べます。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "gimbap": {
       "meaning": "キンパ",
       "explanation": "ご飯と具材を海苔で巻いた料理で、麺やトッポッキも一緒に売ります。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "samgyetang": {
       "meaning": "サムゲタン",
       "explanation": "若鶏に米、高麗人参、にんにく、ナツメを詰めて煮たスープです。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "bulgogi": {
       "meaning": "プルコギ",
       "explanation": "甘辛いタレに漬けた薄切り牛肉を焼くか、鍋で調理します。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "hanwoo": {
       "meaning": "韓牛",
       "explanation": "韓国産の高級牛肉を焼肉や部位別メニューで提供する専門店です。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "pojangmacha": {
       "meaning": "屋台",
       "explanation": "練り物、チヂミ、焼き物などの酒のつまみと焼酎を楽しむ気軽な屋台です。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "naengmyeon": {
       "meaning": "冷麺",
-      "explanation": "冷たいスープ、または辛いタレで和えたコシのあるそば麺を提供します。",
-      "reviewStatus": "DRAFT"
+      "explanation": "冷たいスープに入れたり、辛いタレで和えたりする、コシのある麺料理です。麺の原料は種類によって異なります。",
+      "reviewStatus": "SELF_REVIEWED"
     },
     "hoetjip": {
       "meaning": "刺身店",
       "explanation": "魚の刺身、貝類など新鮮な海産物をおかずと一緒に提供します。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "kalguksu": {
       "meaning": "カルグクス",
       "explanation": "包丁で切った手打ち小麦麺を、煮干し、あさり、鶏などの熱いスープで提供します。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "gisa-sikdang": {
       "meaning": "運転手食堂",
-      "explanation": "タクシーやトラック運転手向けに始まった、量が多く手頃な家庭料理の定食店です。",
-      "reviewStatus": "DRAFT"
+      "explanation": "運転手に親しまれてきた、手頃な価格でボリュームのある定食を出す食堂です。一般の旅行者も利用できます。",
+      "reviewStatus": "SELF_REVIEWED"
     },
     "sundae-gukbap": {
       "meaning": "スンデクッパ",
-      "explanation": "韓国式血のソーセージと豚肉が入った熱いスープを、ご飯と一緒に提供します。",
-      "reviewStatus": "DRAFT"
+      "explanation": "韓国の血入りソーセージ「スンデ」と豚肉などが入った温かいスープに、ご飯を合わせた料理です。",
+      "reviewStatus": "SELF_REVIEWED"
     },
     "open": {
       "meaning": "営業中",
       "explanation": "店やレストランが営業しているときに表示されます。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "store": {
       "meaning": "コンビニ",
       "explanation": "飲み物、軽食、交通カード、日用品を買える場所です。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "emergency": {
       "meaning": "非常口",
       "explanation": "緊急時に避難する出口を示します。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "myeongdong": {
       "meaning": "明洞",
       "explanation": "ソウル中心部の買い物エリア。駅や街路の案内で見かけます。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "hongdae": {
       "meaning": "弘大入口",
       "explanation": "弘益大学周辺への駅名。買い物、カフェ、ライブ音楽で知られるエリアです。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "seongsu": {
       "meaning": "聖水洞",
       "explanation": "工場跡を利用したカフェや店が集まるソウルの街です。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "ikseondong": {
       "meaning": "益善洞",
       "explanation": "細い路地に韓屋を利用したカフェや飲食店が並ぶ街です。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "bukchon": {
       "meaning": "北村韓屋村",
       "explanation": "住民が暮らす韓屋の街。静かに見学し、訪問可能な時間を守りましょう。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "gyeongbokgung": {
       "meaning": "景福宮",
       "explanation": "ソウルにある王宮。見学時はチケット売り場や入口の案内を確認しましょう。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "gwangjang-market": {
       "meaning": "広蔵市場",
       "explanation": "屋台料理や織物の店が集まるソウルの伝統市場です。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "namsan-tower": {
       "meaning": "南山ソウルタワー",
       "explanation": "南山にあるタワー。展望施設や交通機関への案内で見かける名前です。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "hangang-park": {
       "meaning": "漢江公園",
       "explanation": "漢江沿いの公園の総称。目的地となる公園名も確認しましょう。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "dongdaemun": {
       "meaning": "東大門",
       "explanation": "城門とその周辺の買い物エリアを示す地名です。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "insadong": {
       "meaning": "仁寺洞",
       "explanation": "工芸品店、ギャラリー、伝統茶の店が集まるソウルの街です。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "haeundae": {
       "meaning": "海雲台",
       "explanation": "釜山の地区名・海水浴場名。海岸と駅のどちらを示すか確認しましょう。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "gamcheon": {
       "meaning": "甘川文化村",
       "explanation": "釜山の丘にある住宅街。アートを楽しみながら住民の生活に配慮しましょう。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "jeonju-hanok": {
       "meaning": "全州韓屋村",
       "explanation": "文化施設、店、宿泊施設が集まる全州の韓屋地区です。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "jeju-olle": {
       "meaning": "済州オルレ道",
       "explanation": "済州の徒歩ルート。出発前にコース番号、距離、天候を確認しましょう。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "cafe": {
       "meaning": "カフェ",
       "explanation": "コーヒーなどの飲み物やデザートを提供する店です。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "photo-zone": {
       "meaning": "撮影スポット",
       "explanation": "写真撮影用の場所。立ち入りや撮影に関する注意も確認しましょう。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "jontong-market": {
       "meaning": "伝統市場",
       "explanation": "食品や日用品を扱う地域の市場です。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "tourist-info-new": {
       "meaning": "観光案内所",
       "explanation": "地図、道案内、地域の観光情報を相談できる場所です。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     },
     "luggage-storage": {
       "meaning": "荷物預かり",
       "explanation": "一時的に荷物を預ける場所。料金、営業時間、受け取り方法を確認しましょう。",
-      "reviewStatus": "DRAFT"
+      "reviewStatus": "SELF_REVIEWED"
     }
   }
 }

@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { additionalCards } from './additional-cards.mjs';
 import { uiCopy } from './ui-copy.mjs';
+import { cardCorrections, contentReview, reviewedUiCopy } from './reviewed-copy.mjs';
 
 const android = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const root = path.resolve(android, '..');
@@ -33,7 +34,7 @@ function dataAsset(relative, uri, origin) {
 }
 function translation(id, locale, meaning, explanation) {
   if (!meaning || !explanation) throw new Error(`Missing ${locale} translation: ${id}`);
-  locales[locale][id] = { meaning, explanation, reviewStatus: 'DRAFT' };
+  locales[locale][id] = { meaning, explanation, ...cardCorrections[id]?.[locale], reviewStatus: contentReview.status };
 }
 const cards = source.cards.map((card, sortOrder) => {
   const camel = card.id.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
@@ -68,14 +69,18 @@ function json(relative, value) {
   fs.mkdirSync(path.dirname(target),{recursive:true});
   fs.writeFileSync(target,JSON.stringify(value,null,2)+'\n');
 }
-json('manifest.json',{ schemaVersion:1,contentVersion:1,developmentOnly:true,
+json('manifest.json',{ schemaVersion:1,contentVersion:contentReview.contentVersion,developmentOnly:true,
   sourceHash:sha256(Buffer.from(html)),locales:Object.keys(locales),cards });
-for(const [locale,entries] of Object.entries(locales)) json(`locales/${locale}.json`,{locale,reviewStatus:'DRAFT',cards:entries});
+for(const [locale,entries] of Object.entries(locales)) json(`locales/${locale}.json`,{locale,reviewStatus:contentReview.status,cards:entries});
 for (const [locale,sourceLocale,index] of [['en','en',0],['ja','ja',1],['zh-Hans','zh',2]]) {
   const entries = Object.fromEntries(Object.entries(source.I18N.en).map(([key,en])=>[en,source.I18N[sourceLocale][key] ?? en]));
   for (const row of uiCopy) entries[row[0]] = row[index];
+  for (const row of reviewedUiCopy) entries[row[0]] = row[index];
+  delete entries['Development preview · translations not yet reviewed'];
+  delete entries['Translations and commercial asset rights are awaiting review. Not for distribution.'];
   json(`ui/${locale}.json`,entries);
 }
 json('rights/manifest.json',{status:'UNVERIFIED',assets:rights});
+json('review.json', contentReview);
 json('source-map.json',cards.map(card=>({id:card.id,source:source.cards.some(c=>c.id===card.id)?'HTML':'SRS section 5.2',categoryId:card.categoryId})));
-console.log(`Exported ${cards.length} development cards. Rights and translations remain unapproved.`);
+console.log(`Exported ${cards.length} AI self-reviewed development cards. Commercial rights remain unverified.`);

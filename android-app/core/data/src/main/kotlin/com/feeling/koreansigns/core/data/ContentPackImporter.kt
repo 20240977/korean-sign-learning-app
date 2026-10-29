@@ -18,6 +18,7 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import java.security.MessageDigest
+import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -28,6 +29,8 @@ class ContentPackImporter
         @ApplicationContext private val context: Context,
         private val database: FeelingDatabase,
     ) {
+        private val interfaceCopies = ConcurrentHashMap<String, Map<String, String>>()
+
         suspend fun interfaceCopy(locale: String): Map<String, String> =
             withContext(Dispatchers.IO) {
                 val language =
@@ -36,8 +39,14 @@ class ContentPackImporter
                         locale.startsWith("zh") -> "zh-Hans"
                         else -> "en"
                     }
-                context.assets.open("content/ui/$language.json").bufferedReader().use { reader ->
-                    Json.parseToJsonElement(reader.readText()).jsonObject.mapValues { it.value.jsonPrimitive.content }
+                interfaceCopies.getOrPut(language) {
+                    context.assets.open("content/ui/$language.json").bufferedReader().use { reader ->
+                        Json
+                            .parseToJsonElement(
+                                reader.readText(),
+                            ).jsonObject
+                            .mapValues { it.value.jsonPrimitive.content }
+                    }
                 }
             }
 
@@ -51,6 +60,13 @@ class ContentPackImporter
                         context.assets.open("content/locales/$locale.json").use { hash(it.readBytes()) }
                     }
                 val digest = hash(bytes + localeHashes.encodeToByteArray())
+                // Pack assets are immutable inside the installed APK and verified before the first commit.
+                // Avoid decoding every image and probing every audio file on subsequent cold starts.
+                val installed = database.contentDao().getPack()
+                if (installed?.version == version) {
+                    require(installed.sha256 == digest) { "Changed content must increment its version" }
+                    return@withContext false
+                }
                 val prepared = prepare(manifest)
                 database.withTransaction {
                     val dao = database.contentDao()
