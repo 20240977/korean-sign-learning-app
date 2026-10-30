@@ -148,7 +148,7 @@ class DeviceRegressionTest {
                 ?.answer,
         )
         click("Change answer")
-        val play = compose.onNodeWithText("▶ Play pronunciation", substring = true)
+        val play = compose.onNodeWithContentDescription("Play pronunciation")
         play.performScrollTo().performClick()
         await { model.playback.value.status == AudioPlaybackStatus.PLAYING }
         click("Close session")

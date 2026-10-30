@@ -42,4 +42,10 @@ The requested functional checks and the original 24-phase release plan have diff
 
 The regular development package `com.feeling.koreansigns.debug` (0.1.0-debug) was built separately, installed successfully and launched on the phone. `am start -W` returned Status ok / COLD / TotalTime 458ms; first-install content preparation reported ready_ms=724. No AndroidRuntime error was present in the inspected process log. No INTERNET permission is declared.
 
-Local artifact: `android-app/build/local-handoff/Feeling-debug.apk` (ignored build output, not committed). SHA-256: `5CD37EFBD38DFFEDDF59CD56E5E782DB41A9C994B0D2974BFAA0CD5D6507BCEF`. Source and validation changes: `06cf5bb`. No upload or Play signing performed.
+Initial handoff artifact: `android-app/build/local-handoff/Feeling-debug.apk` (ignored build output, not committed). Initial SHA-256: `5CD37EFBD38DFFEDDF59CD56E5E782DB41A9C994B0D2974BFAA0CD5D6507BCEF`. Source and validation changes: `06cf5bb`. This artifact is replaced by subsequent local UI updates; the initial hash is historical. No upload or Play signing performed.
+
+## Follow-up: answer button order and inline pronunciation
+
+Requested button order is now NOT YET on the left and I KNOW on the right. The visible Left/Right instruction was removed. Swipe policy is unchanged; this request concerned button placement. The Korean word and a 48dp speaker button share a row, replacing the separate text playback button. The icon has a localized accessibility label and uses the existing offline playback controller.
+
+Quality gate and both test APK builds passed. Three targeted Galaxy S25+ scenarios passed in 6.194s: physical swipes, five-card button completion/restoration, and favorite/correction/review flow with actual playback started by the new speaker icon. A device screenshot confirmed the speaker immediately to the right of 지하철.

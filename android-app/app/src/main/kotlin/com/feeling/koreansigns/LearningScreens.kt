@@ -335,19 +335,18 @@ fun AnswerButtons(
     busy: Boolean,
     answer: (RecallAnswer) -> Unit,
 ) {
-    Text("Left: I know · Right: Not yet")
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         maxItemsInEachRow = if (LocalDensity.current.fontScale >= LARGE_FONT_SCALE) 1 else 2,
     ) {
-        Button(onClick = {
-            answer(RecallAnswer.I_KNOW)
-        }, enabled = !busy, modifier = Modifier.weight(1f)) { Text("✓ I KNOW") }
         OutlinedButton(
             onClick = { answer(RecallAnswer.NOT_YET) },
             enabled = !busy,
             modifier = Modifier.weight(1f),
         ) { Text("✕ NOT YET") }
+        Button(onClick = {
+            answer(RecallAnswer.I_KNOW)
+        }, enabled = !busy, modifier = Modifier.weight(1f)) { Text("✓ I KNOW") }
     }
 }
 
@@ -362,16 +361,15 @@ private fun RevealContent(
     val recorded = if (tutorial) state.study.practiceAnswer else session?.answers?.get(card.content.id)?.answer
     recorded?.let { Text(if (it == RecallAnswer.I_KNOW) "✓ I KNOW" else "✕ NOT YET") }
     val copy = LocaleResolutionPolicy.resolve(state.library.settings.locale, card.translations)
-    Text(card.content.korean, style = MaterialTheme.typography.headlineLarge)
-    Text(card.content.romanization)
-    Text(copy.meaning, style = MaterialTheme.typography.titleLarge)
-    Text(copy.explanation)
     val source =
         com.feeling.koreansigns.core.domain.AudioSourceResolutionPolicy.resolve(
             state.library.settings.playback.voiceProvider,
             card.audioSources,
         )
-    PronunciationButton(model, source?.provider)
+    PronunciationButton(model, source?.provider, card.content.korean)
+    Text(card.content.romanization)
+    Text(copy.meaning, style = MaterialTheme.typography.titleLarge)
+    Text(copy.explanation)
     val favorite =
         state.library.progress
             .find { it.cardId == card.content.id }
