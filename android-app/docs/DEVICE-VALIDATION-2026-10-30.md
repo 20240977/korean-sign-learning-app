@@ -37,3 +37,9 @@ Galaxy S25+ SM-S936N, Android 17. All reset fixtures and force-stop commands tar
 Automated accessibility semantics are not manual TalkBack traversal. Phone-size screenshots do not prove tablet or 360x640 layouts. No actual airplane-mode run, audio-focus interruption matrix, low-memory OS kill, interrupted-reset OS kill, release benchmark or Baseline Profile is claimed. The 115-case traceability inventory remains an evidence map, not 115 passed tests.
 
 The requested functional checks and the original 24-phase release plan have different scope: Play release remains excluded, and unexecuted original acceptance items must stay explicit rather than being marked complete.
+
+## Installed local handoff
+
+The regular development package `com.feeling.koreansigns.debug` (0.1.0-debug) was built separately, installed successfully and launched on the phone. `am start -W` returned Status ok / COLD / TotalTime 458ms; first-install content preparation reported ready_ms=724. No AndroidRuntime error was present in the inspected process log. No INTERNET permission is declared.
+
+Local artifact: `android-app/build/local-handoff/Feeling-debug.apk` (ignored build output, not committed). SHA-256: `5CD37EFBD38DFFEDDF59CD56E5E782DB41A9C994B0D2974BFAA0CD5D6507BCEF`. Source and validation changes: `06cf5bb`. No upload or Play signing performed.
