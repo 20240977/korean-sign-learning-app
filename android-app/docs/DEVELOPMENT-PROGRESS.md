@@ -2,6 +2,8 @@
 
 ## Current checkpoint — 2026-10-30
 
+Exception follow-up: airplane-mode learning/review/audio (3 tests), four device fault/interruption tests, interrupted-reset process recovery (2 stages), and background-process record recovery passed. See EXCEPTION-VALIDATION-2026-10-30.md for exact injection methods and limitations. No production UI or swipe changes were made in this follow-up. Real disk exhaustion, cellular calls and actual low-memory pressure remain unverified.
+
 The user explicitly rejected implementing the draft screenshot layout. The Android layout is retained with a pale blue background. The photo-composition crash and inaccessible custom actions found on the phone were fixed. The proposed splash/interest/reveal-size redesign was reverted.
 
 Validated: 40 JVM tests, 15 content-verifier tests, quality gate, 9 device storage tests, 12 device UI scenarios (full run plus targeted reruns) and two separate process-restart stages. Added button coverage includes category/session-size selection, leave cancel/confirm, settings/languages/reset, favorites/correction/audio and review filters. See DEVICE-VALIDATION-2026-10-30.md for failure history, measurements, exact scope and limitations.

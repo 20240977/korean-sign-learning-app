@@ -25,7 +25,7 @@ This is a coverage inventory, not a 115-test pass report. POLICY COVERED means a
 | TC-ANS-007 | 버튼 빠른 더블 탭 | 처리 | seenCount 1 증가 | PENDING | StudySessionTest / DeviceRegressionTest; UI and persistence evidence pending |
 | TC-ANS-008 | 스와이프 중 버튼 탭 | 처리 | 최초 유효 입력 하나만 반영 | PENDING | StudySessionTest / DeviceRegressionTest; UI and persistence evidence pending |
 | TC-ANS-009 | 이전 카드 지연 명령 | 다음 카드 상태에서 도착 | StaleCommand, 현재 카드 변경 없음 | POLICY COVERED | StudySessionTest (JVM; not persistence/UI acceptance) |
-| TC-ANS-010 | 답변 저장 후 DB 예외 | 처리 | UI 오류, 카드 advance 안 함 | PENDING | StudySessionTest / DeviceRegressionTest; UI and persistence evidence pending |
+| TC-ANS-010 | 답변 저장 후 DB 예외 | 처리 | UI 오류, 카드 advance 안 함 | DEVICE VERIFIED | ExceptionRegressionTest: transaction rollback on injected write failure; same question, retry writes once; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md |
 | TC-ANS-011 | NOT_YET 저장 | Review 관찰 | 즉시 목록에 표시 | PENDING | StudySessionTest / DeviceRegressionTest; UI and persistence evidence pending |
 | TC-ANS-012 | Change answer 반복 | 3회 전환 | 최종 값 하나만 집계 | PENDING | StudySessionTest / DeviceRegressionTest; UI and persistence evidence pending |
 | TC-REV-001 | 한 세션 Know 1회 | 완료 | mastered=false | POLICY COVERED | LearningPoliciesTest (JVM; not end-to-end acceptance) |
@@ -69,7 +69,7 @@ This is a coverage inventory, not a 115-test pass report. POLICY COVERED means a
 | TC-SET-005 | 알 수 없는 provider 저장 | 읽기 | Typecast로 복구 | PENDING | PreferencesUserSettingsAdapterTest / LearningResetCoordinatorTest; device evidence pending |
 | TC-SET-006 | Reset 취소 | 처리 | 데이터 유지 | PENDING | PreferencesUserSettingsAdapterTest / LearningResetCoordinatorTest; device evidence pending |
 | TC-SET-007 | Reset 확인 | 처리 | 사용자 DB·설정 삭제, 콘텐츠 유지 | PENDING | PreferencesUserSettingsAdapterTest / LearningResetCoordinatorTest; device evidence pending |
-| TC-SET-008 | Reset 중 앱 종료 | 재실행 | 원자적 완료 또는 이전 상태, 반쪽 삭제 없음 | PENDING | LearningResetCoordinatorTest: interruption recovery; OS-kill test pending |
+| TC-SET-008 | Reset 중 앱 종료 | 재실행 | 원자적 완료 또는 이전 상태, 반쪽 삭제 없음 | DEVICE PARTIAL | Pending reset recovered after actual force-stop; kill exactly between Room/DataStore commits still untested; EXCEPTION-VALIDATION-2026-10-30.md |
 | TC-SET-009 | 분석 Off | 이벤트 발생 | AnalyticsPort 전송 없음 | POLICY COVERED | ConsentAnalyticsTest; full UI event integration not asserted |
 | TC-SET-010 | 분석 On | 이벤트 발생 | 허용 이벤트만 기록 | POLICY COVERED | ConsentAnalyticsTest; full UI event integration not asserted |
 | TC-I18N-001 | en | 카드 로드 | 승인된 영어 의미·설명 | SCOPE ADAPTED | CONTENT-SELF-REVIEW.md; AI self-review replaces human approval for local development |
@@ -95,7 +95,7 @@ This is a coverage inventory, not a 115-test pass report. POLICY COVERED means a
 | TC-DB-007 | Flow 관찰 중 transaction | commit | 완료 상태만 한 번 방출 | PENDING | core/data/src/androidTest; latest content-v2 run pending |
 | TC-DB-008 | DataStore 손상 | 읽기 | 안전 기본값과 복구 경로 | PENDING | core/data/src/androidTest; latest content-v2 run pending |
 | TC-DB-009 | 디스크 부족 | 답변 저장 | 실패 표시, advance 안 함 | PENDING | core/data/src/androidTest; latest content-v2 run pending |
-| TC-DB-010 | 사용자 초기화 | 콘텐츠 조회 | 64장 유지 | PENDING | core/data/src/androidTest; latest content-v2 run pending |
+| TC-DB-010 | 사용자 초기화 | 콘텐츠 조회 | 64장 유지 | DEVICE VERIFIED | ExceptionRegressionTest: reset retry clears progress and retains 64 content cards; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md |
 | TC-UI-001 | 카드 3장 이상 | Study | 뒤 카드 2장 | PENDING | DeviceRegressionTest; screenshot and TalkBack execution pending |
 | TC-UI-002 | 카드 2장 | Study | 뒤 카드 1장 | PENDING | DeviceRegressionTest; screenshot and TalkBack execution pending |
 | TC-UI-003 | 카드 1장 | Study | 뒤 카드 0장, 크기 유지 | PENDING | DeviceRegressionTest; screenshot and TalkBack execution pending |
@@ -114,8 +114,8 @@ This is a coverage inventory, not a 115-test pass report. POLICY COVERED means a
 | TC-NFR-001 | 기준 기기 cold start | 측정 | 3초 내 상호작용 | PENDING | DeviceRegressionTest / startup diagnostics; measured acceptance pending |
 | TC-NFR-002 | 카드 전환 | Macrobenchmark | 300ms 내 완료, 심각한 jank 없음 | PENDING | DeviceRegressionTest / startup diagnostics; measured acceptance pending |
 | TC-NFR-003 | 20장 세션 | 반복 | OOM 없음 | PENDING | DeviceRegressionTest / startup diagnostics; measured acceptance pending |
-| TC-NFR-004 | 저메모리 kill | 복원 | 기록 손실 없음 | PENDING | DeviceRegressionTest / startup diagnostics; measured acceptance pending |
-| TC-NFR-005 | 비행기 모드 | 전체 흐름 | 성공 | PENDING | DeviceRegressionTest / startup diagnostics; measured acceptance pending |
+| TC-NFR-004 | 저메모리 kill | 복원 | 기록 손실 없음 | DEVICE PARTIAL | Background am kill followed by record recovery passed; actual RAM-pressure kill not reproduced; EXCEPTION-VALIDATION-2026-10-30.md |
+| TC-NFR-005 | 비행기 모드 | 전체 흐름 | 성공 | DEVICE PARTIAL | Airplane mode with Wi-Fi off: five-card session, review/favorites and 76 recording starts passed; not every screen/state; EXCEPTION-VALIDATION-2026-10-30.md |
 | TC-NFR-006 | release AAB | secret scan | API 키 0건 | OUT OF SCOPE | User excludes Play/release distribution; debug checks are not release evidence |
 | TC-NFR-007 | release manifest | 권한 검사 | 금지 권한 0건 | OUT OF SCOPE | User excludes Play/release distribution; debug checks are not release evidence |
 | TC-NFR-008 | 난독화 release | 실행 | 직렬화·Room 정상 | OUT OF SCOPE | User excludes Play/release distribution; debug checks are not release evidence |

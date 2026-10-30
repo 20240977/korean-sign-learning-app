@@ -1,5 +1,7 @@
 # Galaxy S25+ local development validation — 2026-10-30
 
+Later exception-check results are recorded in EXCEPTION-VALIDATION-2026-10-30.md. They supersede this checkpoint's pending airplane-mode and interrupted-reset statements, with explicit limits.
+
 ## Scope and design decision
 
 The user clarified that the six supplied HTML screenshots are early drafts and must NOT be implemented as the Android layout. Preserve the current Android layout, apply a pale blue background, and prioritize functioning controls. Prototype pixel matching is no longer a gate for this local handoff. The temporary logo/splash and wider interest-chip changes were reverted before validation. The proposed 220dp reveal image frame was also reverted.
