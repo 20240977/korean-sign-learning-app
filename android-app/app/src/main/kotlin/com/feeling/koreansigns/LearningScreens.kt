@@ -25,6 +25,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -38,8 +39,9 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
@@ -190,7 +192,7 @@ fun StudyScreen(
         if (reveal) "Let's read this sign" else "Do you know what this sign means?",
         style = MaterialTheme.typography.headlineSmall,
     )
-    StudyPhoto(state, card, reveal, ::answer)
+    key(card.content.id) { StudyPhoto(state, card, reveal, ::answer) }
     if (reveal) {
         RevealContent(state, model, card)
     }
@@ -289,7 +291,7 @@ private fun ActivePhoto(
     val copy = LocalInterfaceCopy.current
     SubcomposeAsyncImage(
         "file:///android_asset/${card.content.imagePath}",
-        if (reveal) card.content.korean else InterfaceLocalization.translate("Korean sign to recognize", copy),
+        null,
         modifier =
             Modifier
                 .fillMaxWidth()
@@ -297,7 +299,16 @@ private fun ActivePhoto(
                 .onSizeChanged { onWidth(it.width.toFloat()) }
                 .clip(RoundedCornerShape(24.dp))
                 .then(modifier)
-                .semantics {
+                .clearAndSetSemantics {
+                    contentDescription =
+                        if (reveal) {
+                            card.content.korean
+                        } else {
+                            InterfaceLocalization.translate(
+                                "Korean sign to recognize",
+                                copy,
+                            )
+                        }
                     if (!reveal) {
                         customActions =
                             listOf(

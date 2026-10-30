@@ -17,6 +17,9 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.unit.Density
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -51,6 +54,173 @@ class DeviceRegressionTest {
                     .isEmpty() &&
                 model.state.value.library.settings.locale.value == "en"
         }
+    }
+
+    @Test
+    fun categoryButtonsAndLeaveConfirmationWork() {
+        click("Get started")
+        await { model.state.value.navigation.screen == Screen.INTERESTS }
+        click("Transport")
+        click("Continue")
+        await { model.state.value.navigation.screen == Screen.TUTORIAL }
+        click("Feeling")
+        await { model.state.value.navigation.screen == Screen.HOME }
+        click("TRANSPORT")
+        await { model.state.value.navigation.dialog == Dialog.CATEGORY }
+        click("10 cards")
+        await { !model.state.value.busy && model.state.value.library.settings.sessionSize.value == 10 }
+        assertEquals(10, model.state.value.library.settings.sessionSize.value)
+        click("Start learning")
+        await { model.state.value.navigation.screen == Screen.STUDY }
+        assertEquals(
+            10,
+            model.state.value.study.session
+                ?.cardIds
+                ?.size,
+        )
+        click("Close session")
+        compose.onNodeWithText("Cancel").performClick()
+        await { model.state.value.navigation.dialog == null }
+        assertEquals(Screen.STUDY, model.state.value.navigation.screen)
+        click("Close session")
+        compose.onNodeWithText("Confirm").performClick()
+        await { model.state.value.navigation.screen == Screen.HOME }
+        compose.onNodeWithText("Progress").performClick()
+        await { model.state.value.navigation.screen == Screen.PROGRESS }
+        compose.onNodeWithText("Learn").performClick()
+        await { model.state.value.navigation.screen == Screen.HOME }
+    }
+
+    @Test
+    fun settingsLanguageAboutAndResetButtonsWork() {
+        click("Settings")
+        click("日本語")
+        await { model.state.value.library.settings.locale.value == "ja" && !model.state.value.busy }
+        click("中文")
+        await { model.state.value.library.settings.locale.value == "zh-Hans" && !model.state.value.busy }
+        click("EN")
+        await { model.state.value.library.settings.locale.value == "en" && !model.state.value.busy }
+        click("Auto-play pronunciation")
+        await { !model.state.value.busy }
+        compose.onNodeWithText("Auto-play pronunciation").assertIsOn()
+        click("Anonymous analytics (no transmission in this build)")
+        await { !model.state.value.busy }
+        compose.onNodeWithText("Anonymous analytics (no transmission in this build)").assertIsOn()
+        click("About Feeling")
+        await { model.state.value.navigation.screen == Screen.ABOUT }
+        click("Settings")
+        click("Reset learning data")
+        compose.onNodeWithText("Cancel").performClick()
+        await { model.state.value.navigation.dialog == null }
+        assertTrue(model.state.value.library.settings.analyticsConsent)
+        click("Reset learning data")
+        compose.onNodeWithText("Confirm").performClick()
+        await { model.state.value.navigation.screen == Screen.WELCOME && !model.state.value.busy }
+        assertTrue(
+            model.state.value.library.progress
+                .isEmpty(),
+        )
+        assertEquals(false, model.state.value.library.settings.analyticsConsent)
+    }
+
+    @Test
+    fun favoriteCorrectionPlaybackAndReviewButtonsWork() {
+        click("Feeling")
+        click("Start / resume learning")
+        click("✕ NOT YET")
+        click("☆ Add favorite")
+        await { !model.state.value.busy }
+        click("★ Saved favorite")
+        await { !model.state.value.busy }
+        assertTrue(
+            model.state.value.library.progress
+                .none { it.favorite },
+        )
+        click("☆ Add favorite")
+        click("Change answer")
+        await { !model.state.value.busy }
+        assertEquals(
+            RecallAnswer.I_KNOW,
+            model.state.value.study.session
+                ?.answers
+                ?.values
+                ?.single()
+                ?.answer,
+        )
+        click("Change answer")
+        val play = compose.onNodeWithText("▶ Play pronunciation", substring = true)
+        play.performScrollTo().performClick()
+        await { model.playback.value.status == AudioPlaybackStatus.PLAYING }
+        click("Close session")
+        compose.onNodeWithText("Confirm").performClick()
+        await { model.state.value.navigation.screen == Screen.HOME }
+        compose.onNodeWithText("Review").performClick()
+        click("FAVORITES")
+        val card = model.reviewCards().single()
+        click(card.content.korean)
+        click("Back to Review")
+        click("RECENT")
+        assertTrue(model.reviewCards().any { it.content.id == card.content.id })
+        click("NOT YET")
+        click("Review a set (1 available)")
+        await { model.state.value.navigation.screen == Screen.STUDY }
+        click("✓ I KNOW")
+        click("See results")
+        click("Review now")
+        await { model.state.value.navigation.screen == Screen.REVIEW }
+    }
+
+    @Test
+    fun physicalSwipesPersistTheCorrectDirections() {
+        compose.runOnIdle { model.start() }
+        await { model.state.value.navigation.screen == Screen.STUDY }
+        compose.onNodeWithContentDescription("Korean sign to recognize").performTouchInput { swipeLeft() }
+        await { model.state.value.navigation.screen == Screen.REVEAL }
+        assertEquals(
+            RecallAnswer.I_KNOW,
+            model.state.value.study.session
+                ?.answers
+                ?.values
+                ?.last()
+                ?.answer,
+        )
+        click("Next sign")
+        await { model.state.value.navigation.screen == Screen.STUDY }
+        compose.onNodeWithContentDescription("Korean sign to recognize").performTouchInput { swipeRight() }
+        await { model.state.value.navigation.screen == Screen.REVEAL }
+        val answer =
+            model.state.value.study.session
+                ?.answers
+                ?.values
+                ?.last()
+        assertEquals(RecallAnswer.NOT_YET, answer?.answer)
+        assertEquals(AnswerInput.SWIPE, answer?.input)
+        screenshot("swipe-right-reveal")
+    }
+
+    @Test
+    fun everyPackagedRecordingStartsWithoutFallback() {
+        var count = 0
+        model.state.value.library.cards.forEach { card ->
+            card.audioSources.forEach { source ->
+                compose.runOnIdle { model.selectCard(card.content.id) }
+                compose.runOnIdle {
+                    model.settings {
+                        it.copy(
+                            playback = it.playback.copy(voiceProvider = source.provider),
+                        )
+                    }
+                }
+                await { !model.state.value.busy }
+                compose.runOnIdle { model.play() }
+                await { model.playback.value.status == AudioPlaybackStatus.PLAYING }
+                assertEquals(source.provider, model.playback.value.provider)
+                compose.runOnIdle { model.stopAudio() }
+                await { model.playback.value.status == AudioPlaybackStatus.IDLE }
+                count++
+            }
+        }
+        assertEquals(76, count)
     }
 
     @Test
@@ -237,7 +407,7 @@ class DeviceRegressionTest {
         await { !model.state.value.busy }
         val fixed = setOf("✓ I KNOW", "✕ NOT YET", "Start my first set", "Next sign", "See results", "Back to Review")
         val node = compose.onNodeWithText(text)
-        if (text !in fixed) node.performScrollTo()
+        if (text !in fixed && text !in setOf("Feeling", "Settings")) node.performScrollTo()
         node.assertIsDisplayed().performClick()
     }
 

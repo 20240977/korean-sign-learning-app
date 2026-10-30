@@ -1,6 +1,14 @@
 # Local development scope and evidence
 
-User decision (updated 2026-10-29): implement locally; no Play Store publication and no OneDrive writes. Phone-connected tests are currently deferred because the phone is unavailable. Replace external native-language review with documented AI self-review for local development. Commercial rights remain unverified; do not bypass release checks. See `CONTENT-SELF-REVIEW.md`.
+## Current checkpoint — 2026-10-30
+
+The user explicitly rejected implementing the draft screenshot layout. The Android layout is retained with a pale blue background. The photo-composition crash and inaccessible custom actions found on the phone were fixed. The proposed splash/interest/reveal-size redesign was reverted.
+
+Validated: 40 JVM tests, 15 content-verifier tests, quality gate, 9 device storage tests, 12 device UI scenarios (full run plus targeted reruns) and two separate process-restart stages. Added button coverage includes category/session-size selection, leave cancel/confirm, settings/languages/reset, favorites/correction/audio and review filters. See DEVICE-VALIDATION-2026-10-30.md for failure history, measurements, exact scope and limitations.
+
+Original-plan acceptance still open: manual TalkBack, wider device-size/error/interruption matrices, airplane-mode run, release benchmarks/Baseline Profile and the remaining unverified rows of the 115-case inventory. Draft HTML fidelity is excluded by the latest user decision; Play distribution remains excluded. This checkpoint does not certify every original phase complete.
+
+User decision (updated 2026-10-30): implement locally; no Play Store publication and no OneDrive writes. Phone-connected testing has resumed. Keep the existing Android layout with a blue background; the supplied HTML screenshots are drafts, not a layout target. Replace external native-language review with documented AI self-review for local development. Commercial rights remain unverified; do not bypass release checks. See `CONTENT-SELF-REVIEW.md` and `DEVICE-VALIDATION-2026-10-30.md`. Historical checkpoints below are retained as history.
 
 ## Baseline reconciliation
 

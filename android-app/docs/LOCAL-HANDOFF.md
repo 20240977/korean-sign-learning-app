@@ -2,7 +2,7 @@
 
 ## Scope
 
-Develop and validate outside OneDrive. Do not publish, sign a distribution build, upload assets, or grant unverified commercial rights. AI self-review replaces external native-speaker review for this local build only. Phone-connected tests remain deferred by user request.
+Develop and validate outside OneDrive. Do not publish, sign a distribution build, upload assets, or grant unverified commercial rights. AI self-review replaces external native-speaker review for this local build only. Phone-connected testing resumed on 2026-10-30; see DEVICE-VALIDATION-2026-10-30.md. The user excludes matching the draft HTML layout: retain Android layout, use a blue background, and validate controls.
 
 ## Reproducible checks
 
@@ -36,4 +36,4 @@ Optional analytics records learning actions only after consent, in a bounded 100
 
 ## Acceptance limits
 
-See ACCEPTANCE-TRACEABILITY.md for all 115 cases. Policy coverage is not UI acceptance. The remaining evidence includes device gestures, large-font and three-locale rendering, TalkBack order, actual audio playback, process death, offline E2E, startup/jank/memory measurements and HTML screenshot comparison. Additional automated failure-path and event coverage is explicitly pending. This handoff is not a Phase 24 release approval.
+See ACCEPTANCE-TRACEABILITY.md for all 115 cases and DEVICE-VALIDATION-2026-10-30.md for actual phone evidence. Gestures, button-only learning, 200% font onboarding/settings in three locales, playback startup for 76 sources, background audio stop and committed-state restoration after force-stop have device evidence. Manual TalkBack order, airplane-mode E2E, interruption/error matrices, release performance benchmarks and broader device sizes remain unverified. The user removed draft HTML matching from this local scope. This handoff is not a Phase 24 release approval.
