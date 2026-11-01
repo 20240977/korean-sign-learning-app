@@ -8,7 +8,7 @@
 - Phase 19: 런타임 의존성 186개를 OSV에 대조하고 Guava 취약점을 수정했다. 재검사에서 일치 항목 0건. CI 검사 단계와 186개 라이선스 선언 목록을 추가했고, 실제 학습 명령의 동의·철회·커밋 순서·중복 이벤트도 기기에서 검증했다.
 - Phase 20: 4개 논리적 화면 크기 × 3개 언어 × 2개 글자 크기에서 주요 화면 접근 검사를 통과했다. 360×640, 200%의 긴 pseudo 문구·RTL과 실제 TalkBack 자동재생 억제도 검사했다. 물리적 태블릿과 TalkBack 전체 수동 발화 순서 검수를 의미하지 않는다.
 - Phase 21: 실제 Galaxy S25+ Macrobenchmark와 Baseline Profile 생성·적용 비교를 완료했다. 적용 후 준비 완료 중앙값 201.9ms, 최대 216.1ms. 640회 상세 표시·10회 Activity 재생성과 3×20장 세션에서 OOM/잔존 Activity가 없음을 확인했다. 다만 프레임 지연 기준은 아직 미달이다.
-- Phase 22: [115개 추적표](android-app/docs/ACCEPTANCE-TRACEABILITY.md)를 유지한다. 현재 DEVICE VERIFIED 49, DEVICE PARTIAL 16, BUILD/SCAN VERIFIED 6, POLICY COVERED 19, SCOPE ADAPTED 7, OUT OF SCOPE 4, PENDING 14이다. 부분·정책 검사를 전체 통과로 취급하지 않는다.
+- Phase 22: [115개 추적표](android-app/docs/ACCEPTANCE-TRACEABILITY.md)를 유지한다. 현재 DEVICE VERIFIED 55, DEVICE PARTIAL 18, BUILD/SCAN VERIFIED 6, POLICY COVERED 19, SCOPE ADAPTED 7, OUT OF SCOPE 4, PENDING 6이다. 부분·정책 검사를 전체 통과로 취급하지 않는다.
 - Phase 23: 사용자 결정으로 Play 배포·서명·내부 테스트 제외.
 - Phase 24: 출시 승인이 아닌 로컬 APK·개발 인수인계로 범위 변경.
 

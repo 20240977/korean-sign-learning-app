@@ -36,8 +36,8 @@ This is a coverage inventory, not a 115-test pass report. POLICY COVERED means a
 | TC-REV-006 | 같은 카드 재학습 | Recent 관찰 | 한 항목이 맨 앞으로 이동 | POLICY COVERED | LearningPoliciesTest (JVM; not end-to-end acceptance) |
 | TC-REV-007 | Recent 101개 | 새 카드 추가 | 가장 오래된 1개 제거 | POLICY COVERED | LearningPoliciesTest (JVM; not end-to-end acceptance) |
 | TC-REV-008 | 삭제된 카드 진행 기록 | Review 관찰 | UI 목록에서 제외, crash 없음 | PENDING | LearningPoliciesTest / LearningServiceTest; UI evidence pending |
-| TC-REV-009 | Not yet 0개 | Review 탭 | 정확한 빈 상태 | PENDING | LearningPoliciesTest / LearningServiceTest; UI evidence pending |
-| TC-REV-010 | Favorites 0개 | Favorites 탭 | 정확한 빈 상태 | PENDING | LearningPoliciesTest / LearningServiceTest; UI evidence pending |
+| TC-REV-009 | Not yet 0개 | Review 탭 | 정확한 빈 상태 | DEVICE VERIFIED | RemainingUiAcceptanceTest: empty NOT_YET filter renders the exact empty state; Galaxy S25+ and API 26 emulator, 2026-11-01 |
+| TC-REV-010 | Favorites 0개 | Favorites 탭 | 정확한 빈 상태 | DEVICE VERIFIED | RemainingUiAcceptanceTest: empty FAVORITES filter renders the exact empty state; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-STA-001 | ACTIVE/STUDY | 판정 | ACTIVE/REVEAL | DEVICE VERIFIED | buttonsCompleteFiveCardsAndRecreationPreservesSummary: question to reveal; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md |
 | TC-STA-002 | REVEAL, 다음 카드 있음 | Next | 다음 STUDY | DEVICE VERIFIED | buttonsCompleteFiveCardsAndRecreationPreservesSummary: Next to question; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md |
 | TC-STA-003 | REVEAL, 마지막 카드 | See results | COMPLETED/SUMMARY | DEVICE VERIFIED | buttonsCompleteFiveCardsAndRecreationPreservesSummary: final result is COMPLETED; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md |
@@ -64,9 +64,9 @@ This is a coverage inventory, not a 115-test pass report. POLICY COVERED means a
 | TC-AUD-014 | 해시 불일치 | resolve | 후보 제외, fallback | BUILD VERIFIED | verify-content.test.mjs rejects a hash mismatch and LearningPoliciesTest excludes an unverified source. |
 | TC-SET-001 | 기본 설치 | 읽기 | en, 5, haptic on, autoplay off, Typecast | DEVICE VERIFIED | PreferencesUserSettingsAdapterTest: clean settings use safe defaults; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-SET-002 | 일본어 선택 | 재실행 | ja 유지 | DEVICE VERIFIED | PreferencesUserSettingsAdapterTest and StorageDurabilityTest: locale survives store recreation; Galaxy S25+ and API 26 emulator, 2026-11-01 |
-| TC-SET-003 | Gemini 파일 0개 | Settings | Gemini 비활성 | PENDING | PreferencesUserSettingsAdapterTest / LearningResetCoordinatorTest; device evidence pending |
-| TC-SET-004 | Gemini 파일 12개 | Settings | 선택 가능, 12 표시 | PENDING | PreferencesUserSettingsAdapterTest / LearningResetCoordinatorTest; device evidence pending |
-| TC-SET-005 | 알 수 없는 provider 저장 | 읽기 | Typecast로 복구 | PENDING | PreferencesUserSettingsAdapterTest / LearningResetCoordinatorTest; device evidence pending |
+| TC-SET-003 | Gemini 파일 0개 | Settings | Gemini 비활성 | DEVICE VERIFIED | RemainingUiAcceptanceTest: a zero-file Gemini fixture disables the Gemini control; Galaxy S25+ and API 26 emulator, 2026-11-01 |
+| TC-SET-004 | Gemini 파일 12개 | Settings | 선택 가능, 12 표시 | DEVICE VERIFIED | RemainingUiAcceptanceTest: the real pack exposes twelve verified Gemini files and enables the control; Galaxy S25+ and API 26 emulator, 2026-11-01 |
+| TC-SET-005 | 알 수 없는 provider 저장 | 읽기 | Typecast로 복구 | DEVICE VERIFIED | PreferencesUserSettingsAdapterTest: an UNKNOWN stored provider resolves to Typecast; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-SET-006 | Reset 취소 | 처리 | 데이터 유지 | DEVICE VERIFIED | DeviceRegressionTest: reset cancellation preserves settings and dismisses the dialog; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-SET-007 | Reset 확인 | 처리 | 사용자 DB·설정 삭제, 콘텐츠 유지 | DEVICE VERIFIED | DeviceRegressionTest and ExceptionRegressionTest: confirmed reset clears user state and retains 64 content cards; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-SET-008 | Reset 중 앱 종료 | 재실행 | 원자적 완료 또는 이전 상태, 반쪽 삭제 없음 | DEVICE PARTIAL | Pending reset recovered after actual force-stop; kill exactly between Room/DataStore commits still untested; EXCEPTION-VALIDATION-2026-10-30.md |
@@ -99,14 +99,14 @@ This is a coverage inventory, not a 115-test pass report. POLICY COVERED means a
 | TC-UI-001 | 카드 3장 이상 | Study | 뒤 카드 2장 | DEVICE VERIFIED | CardStackTest: sessions with three or more remaining cards render two back cards; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-UI-002 | 카드 2장 | Study | 뒤 카드 1장 | DEVICE VERIFIED | CardStackTest: two remaining cards render one back card; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-UI-003 | 카드 1장 | Study | 뒤 카드 0장, 크기 유지 | DEVICE VERIFIED | CardStackTest: last card renders no back card and keeps the study root; Galaxy S25+ and API 26 emulator, 2026-11-01 |
-| TC-UI-004 | 세로형 이미지 | 표시 | 전체 보임, 좌우 여백 허용 | PENDING | DeviceRegressionTest; screenshot and TalkBack execution pending |
-| TC-UI-005 | 가로형 이미지 | 표시 | 전체 보임, 상하 여백 허용 | PENDING | DeviceRegressionTest; screenshot and TalkBack execution pending |
+| TC-UI-004 | 세로형 이미지 | 표시 | 전체 보임, 좌우 여백 허용 | DEVICE PARTIAL | DeviceRegressionTest renders all 64 packaged images and Study/Reveal use ContentScale.Fit; automated pixel-level crop comparison is not implemented. |
+| TC-UI-005 | 가로형 이미지 | 표시 | 전체 보임, 상하 여백 허용 | DEVICE PARTIAL | DeviceRegressionTest renders all 64 packaged images and Study/Reveal use ContentScale.Fit; automated pixel-level crop comparison is not implemented. |
 | TC-UI-006 | 360×640dp | 핵심 흐름 | CTA 접근 가능 | DEVICE PARTIAL | ViewportRegressionTest: 4 logical sizes x 3 locales x 2 font scales plus 360x640 long pseudo RTL; Welcome/Settings/Study/Reveal controls reachable. Not all screens or physical tablet hardware. |
 | TC-UI-007 | 글자 200% | Reveal | 원문·Next 잘림 없음 | DEVICE PARTIAL | ViewportRegressionTest: 4 logical sizes x 3 locales x 2 font scales plus 360x640 long pseudo RTL; Welcome/Settings/Study/Reveal controls reachable. Not all screens or physical tablet hardware. |
 | TC-UI-008 | TalkBack | Study | 이미지가 정답을 읽지 않음 | DEVICE VERIFIED | TalkBackIntegrationTest: real touch exploration exposes a question label without the answer; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-UI-009 | TalkBack | Reveal | 한국어·의미·버튼 순서 정확 | DEVICE PARTIAL | TalkBackIntegrationTest with real touch exploration: autoplay suppressed and Korean plus named pronunciation control exposed; full manual speech order traversal remains subjective. |
 | TC-UI-010 | 스와이프 불가 | 버튼만 사용 | 세션 완료 | DEVICE VERIFIED | buttonsCompleteFiveCardsAndRecreationPreservesSummary: five cards completed using buttons; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md |
-| TC-UI-011 | 색각 이상 | 판정 상태 | 텍스트·아이콘으로 구분 | PENDING | DeviceRegressionTest; screenshot and TalkBack execution pending |
+| TC-UI-011 | 색각 이상 | 판정 상태 | 텍스트·아이콘으로 구분 | DEVICE VERIFIED | DeviceRegressionTest: every answer state remains distinguishable by explicit I KNOW or NOT YET text and check/cross symbols; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-UI-012 | 모션 감소 | 카드 판정 | 회전 없이 짧은 전환 | PENDING | DeviceRegressionTest; screenshot and TalkBack execution pending |
 | TC-UI-013 | 시스템 gesture nav | 하단 CTA | inset과 겹치지 않음 | DEVICE PARTIAL | Galaxy S25+ gesture-navigation runs reached and pressed bottom CTAs across onboarding, learning and settings; inset geometry was not numerically measured. |
 | TC-UI-014 | 태블릿 | 화면 | 최대 폭 중앙 정렬 | DEVICE PARTIAL | ViewportRegressionTest: 4 logical sizes x 3 locales x 2 font scales plus 360x640 long pseudo RTL; Welcome/Settings/Study/Reveal controls reachable. Not all screens or physical tablet hardware. |

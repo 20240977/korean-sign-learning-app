@@ -43,6 +43,8 @@ const latestDevice = {
   'ANS-011': 'AnalyticsIntegrationTest: a NOT_YET answer appears in the observed Review filter immediately',
   'ANS-012': 'AnalyticsIntegrationTest: three corrections retain one answer row and the final value',
   'REV-005': 'AnalyticsIntegrationTest: favorite remains selected through three answer corrections',
+  'REV-009': 'RemainingUiAcceptanceTest: empty NOT_YET filter renders the exact empty state',
+  'REV-010': 'RemainingUiAcceptanceTest: empty FAVORITES filter renders the exact empty state',
   'STA-005': 'DeviceRegressionTest: Keep learning cancellation dismisses the dialog without leaving Study',
   'STA-009': 'AnalyticsIntegrationTest: three final advance commands produce one completion event',
   'AUD-006': 'AudioBehaviorTest: selecting and playing card B after card A leaves only B active',
@@ -52,6 +54,9 @@ const latestDevice = {
   'AUD-011': 'AudioBehaviorTest: Activity recreation on Reveal does not restart playback',
   'SET-001': 'PreferencesUserSettingsAdapterTest: clean settings use safe defaults',
   'SET-002': 'PreferencesUserSettingsAdapterTest and StorageDurabilityTest: locale survives store recreation',
+  'SET-003': 'RemainingUiAcceptanceTest: a zero-file Gemini fixture disables the Gemini control',
+  'SET-004': 'RemainingUiAcceptanceTest: the real pack exposes twelve verified Gemini files and enables the control',
+  'SET-005': 'PreferencesUserSettingsAdapterTest: an UNKNOWN stored provider resolves to Typecast',
   'SET-006': 'DeviceRegressionTest: reset cancellation preserves settings and dismisses the dialog',
   'SET-007': 'DeviceRegressionTest and ExceptionRegressionTest: confirmed reset clears user state and retains 64 content cards',
   'SET-009': 'AnalyticsIntegrationTest: consent off records no learning events and revocation clears prior events',
@@ -62,6 +67,7 @@ const latestDevice = {
   'UI-002': 'CardStackTest: two remaining cards render one back card',
   'UI-003': 'CardStackTest: last card renders no back card and keeps the study root',
   'UI-008': 'TalkBackIntegrationTest: real touch exploration exposes a question label without the answer',
+  'UI-011': 'DeviceRegressionTest: every answer state remains distinguishable by explicit I KNOW or NOT YET text and check/cross symbols',
   'NFR-003': 'LifecycleStressTest and ExtendedSessionTest: 640 card-detail displays, ten recreations and three 20-card sessions complete without OOM',
 };
 const categories = {
@@ -109,6 +115,9 @@ const output = rows.map(row => {
   }
   if (['UI-006', 'UI-007', 'UI-014', 'UI-015'].includes(id)) {
     status = 'DEVICE PARTIAL'; evidence = 'ViewportRegressionTest: 4 logical sizes x 3 locales x 2 font scales plus 360x640 long pseudo RTL; Welcome/Settings/Study/Reveal controls reachable. Not all screens or physical tablet hardware.';
+  }
+  if (['UI-004', 'UI-005'].includes(id)) {
+    status = 'DEVICE PARTIAL'; evidence = 'DeviceRegressionTest renders all 64 packaged images and Study/Reveal use ContentScale.Fit; automated pixel-level crop comparison is not implemented.';
   }
   if (['I18N-010', 'I18N-012'].includes(id)) {
     status = 'DEVICE PARTIAL'; evidence = 'ViewportRegressionTest: 360x640, 200% long pseudo copy in RTL keeps Welcome/Settings/Study/Reveal controls reachable; not a shipped RTL locale or every screen.';

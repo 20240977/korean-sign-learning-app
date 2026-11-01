@@ -33,7 +33,7 @@ The exporter applies padding from the original HTML source exactly once. Content
 - Final Galaxy S25+ UI/exception/pharmacy/repeated-session rerun passed 17/17 (67.001 s). The expanded storage suite passed 12/12 on Galaxy S25+ and API 26.
 - Analytics, card-stack, viewport and lifecycle additions passed 7/7 on both devices. Lifecycle evidence: 640 detail displays and ten Activity recreations, with all retired Activity references collected; three consecutive 20-card sessions also passed.
 - Real TalkBack touch exploration passed on Galaxy S25+: autoplay was suppressed, the question image did not expose the answer, and Reveal exposed Korean plus the named pronunciation control. TalkBack settings were restored to off afterward.
-- Rapid start/mixed input and repeated-correction/favorite/review integration passed on both devices. Galaxy S25+ audio behavior also passed 3/3: autoplay off/on, no rotation replay, card replacement and screen-exit stop. The acceptance trace now records 49 device-verified, 16 device-partial, 6 build/scan-verified and 14 pending cases out of 115.
+- Rapid start/mixed input and repeated-correction/favorite/review integration passed on both devices. Galaxy S25+ audio behavior passed 3/3, Review empty states passed 2/2, and Settings verified Gemini 12 enabled, Gemini 0 disabled and unknown-provider fallback. The acceptance trace now records 55 device-verified, 18 device-partial, 6 build/scan-verified and 6 pending cases out of 115.
 - Final runtime-source qualityGate passed: Detekt, ktlint, Lint, JVM/content tests, domain isolation and secret scan. The follow-up dependency export task and Kotlin build-script check also passed.
 
 ## Installed local handoff
@@ -54,7 +54,7 @@ Tutorial frame CPU P50 3.6 ms, P90 42.3 ms, P95 44.6 ms, P99 47.2 ms. Frame over
 
 ## Still open
 
-- Fourteen explicitly listed acceptance cases remain pending in `ACCEPTANCE-TRACEABILITY.md`; traceability distinguishes device, partial, build, policy, adapted and excluded evidence.
+- Six explicitly listed acceptance cases remain pending in `ACCEPTANCE-TRACEABILITY.md`; traceability distinguishes device, partial, build, policy, adapted and excluded evidence.
 - Full TalkBack manual speech order and whole-session navigation, every-screen viewport coverage, and physical tablet coverage.
 - Transition latency/jank remediation. The measured tutorial P95 frame overrun remains above the plan target.
 - Exact low-memory kill and all interruption points; existing force-stop/background kill and reset recovery checks are narrower.

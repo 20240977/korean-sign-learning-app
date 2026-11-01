@@ -2,6 +2,8 @@ package com.feeling.koreansigns.core.data
 
 import android.content.Context
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -19,6 +21,22 @@ import java.io.File
 
 @RunWith(AndroidJUnit4::class)
 class PreferencesUserSettingsAdapterTest {
+    @Test
+    fun unknownVoiceProviderFallsBackToTypecast() =
+        runTest {
+            val context = ApplicationProvider.getApplicationContext<Context>()
+            val file = File(context.cacheDir, "unknown-provider-${System.nanoTime()}.preferences_pb")
+            val dataStore = PreferenceDataStoreFactory.create(scope = backgroundScope) { file }
+            dataStore.edit { it[stringPreferencesKey("voice_provider")] = "UNKNOWN" }
+            assertEquals(
+                VoiceProvider.TYPECAST,
+                PreferencesUserSettingsAdapter(dataStore)
+                    .settings
+                    .first()
+                    .playback.voiceProvider,
+            )
+        }
+
     @Test
     fun corruptedPreferencesAreReplacedAndRemainWritable() =
         runTest {
