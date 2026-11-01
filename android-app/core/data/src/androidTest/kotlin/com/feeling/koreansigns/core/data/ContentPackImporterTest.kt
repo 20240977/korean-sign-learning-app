@@ -58,10 +58,10 @@ class ContentPackImporterTest {
                 assertFalse(importer.seed())
                 val cards = database.contentDao().observePublished().first()
                 assertEquals(64, cards.size)
-                assertEquals(192, cards.sumOf { it.translations.size })
+                assertEquals(256, cards.sumOf { it.translations.size })
                 assertEquals(76, cards.sumOf { it.audioAssets.size })
                 assertTrue(cards.flatMap { it.audioAssets }.all { it.durationMillis > 0 })
-                assertEquals(4L, database.contentDao().getPack()?.version)
+                assertEquals(5L, database.contentDao().getPack()?.version)
             } finally {
                 database.close()
             }

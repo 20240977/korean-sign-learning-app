@@ -21,6 +21,7 @@ The canonical replacement is `assets/audio/korean/pharmacy.wav`; the exporter pa
 
 ## Observed checks
 
+- 2026-11-02: Korean UI support added in content v5: 125 UI entries and all 64 Korean card explanations. Content verification covers 256 translations and rejects missing Korean UI, placeholder changes and English fallback. Galaxy S25+ language switching plus 200% font reachability passed 2/2 (6.398 s).
 - 2026-10-31: storage instrumentation 10/10 passed, including actual corrupt-preferences recovery.
 - 2026-11-01: storage instrumentation 11/11 passed (2.470 s), now including v2-to-v3 audio pack update preserving pharmacy seenCount and favorite.
 - 2026-10-31: viewport + existing device + exception regression instrumentation 16/16 passed on Galaxy S25+.
@@ -46,7 +47,7 @@ The canonical replacement is `assets/audio/korean/pharmacy.wav`; the exporter pa
 Updated existing `com.feeling.koreansigns.debug` with install -r on 2026-11-02 after checking the **Feeling(s)** label. Launch succeeded and user learning data was not reset. Temporary benchmark, instrumentation and Feeling UI-test packages were removed; only the user app package remains.
 
 APK: `build/local-handoff/Feeling-debug.apk`.
-SHA-256: `A18A0DF8EB2485BCFB2462444A8E06D41459C8BAAB8D427788C6A7AFB231EDFC`.
+SHA-256: `FD80C50F7FE5654BE3C63D9E4BF7B50F9325E90DF25E4093D46BA0964655E39A`.
 The user deferred listening verification; subjective clipping confirmation is not counted as passed.
 
 ## Performance evidence

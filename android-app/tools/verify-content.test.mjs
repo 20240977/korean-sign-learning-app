@@ -6,7 +6,7 @@ import { validatePack } from './verify-content.mjs';
 const root = new URL('../core/data/src/main/assets/content/',import.meta.url);
 const read = file=>fs.readFileSync(new URL(file,root));
 const original = JSON.parse(read('manifest.json'));
-const locales = Object.fromEntries(['en','ja','zh-Hans'].map(l=>[l,JSON.parse(read(`locales/${l}.json`))]));
+const locales = Object.fromEntries(['en','ko','ja','zh-Hans'].map(l=>[l,JSON.parse(read(`locales/${l}.json`))]));
 const rights = JSON.parse(read('rights/manifest.json'));
 test('complete development pack passes',()=>assert.deepEqual(validatePack(original,locales,rights,read),[]));
 
@@ -23,9 +23,19 @@ test('self-review is recorded without claiming native or rights approval',()=>{
 });
 
 test('language labels stay recognizable in every UI locale',()=>{
-  for (const locale of ['en','ja','zh-Hans']) {
+  for (const locale of ['en','ko','ja','zh-Hans']) {
     const ui=JSON.parse(read(`ui/${locale}.json`));
-    for (const label of ['EN','日本語','中文']) assert.equal(ui[label],label);
+    for (const label of ['EN','한국어','日本語','中文']) assert.equal(ui[label],label);
+  }
+});
+
+test('Korean UI is complete and does not fall back to English',()=>{
+  const english=JSON.parse(read('ui/en.json'));
+  const korean=JSON.parse(read('ui/ko.json'));
+  assert.deepEqual(Object.keys(korean).sort(),Object.keys(english).sort());
+  for (const key of Object.keys(english)) {
+    if (['EN','한국어','日本語','中文'].includes(key)) continue;
+    assert.notEqual(korean[key],english[key],`untranslated Korean UI: ${key}`);
   }
 });
 

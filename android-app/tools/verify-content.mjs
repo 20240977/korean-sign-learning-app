@@ -9,7 +9,7 @@ export function validatePack(manifest, locales, rights, read, release = false) {
   const demand = (valid, message) => { if (!valid) errors.push(message); };
   const placeholders = text => [...new Set(text.match(/\{[a-zA-Z]+}/g) ?? [])].sort().join(',');
   try {
-    const ui = Object.fromEntries(['en','ja','zh-Hans'].map(locale =>
+    const ui = Object.fromEntries(['en','ko','ja','zh-Hans'].map(locale =>
       [locale, JSON.parse(read(`ui/${locale}.json`).toString('utf8'))]));
     const sourceKeys = Object.keys(ui.en).sort();
     demand(sourceKeys.length > 0, 'empty UI copy');
@@ -25,7 +25,7 @@ export function validatePack(manifest, locales, rights, read, release = false) {
   } catch (error) { errors.push(`unreadable UI copy: ${error.message}`); }
   demand(manifest.schemaVersion === 1, 'unsupported schema');
   demand(Number.isSafeInteger(manifest.contentVersion) && manifest.contentVersion > 0, 'invalid version');
-  demand(JSON.stringify([...(manifest.locales ?? [])].sort())===JSON.stringify(['en','ja','zh-Hans']), 'invalid locale registry');
+  demand(JSON.stringify([...(manifest.locales ?? [])].sort())===JSON.stringify(['en','ja','ko','zh-Hans']), 'invalid locale registry');
   demand(Array.isArray(manifest.cards) && manifest.cards.length === 64, 'expected 64 cards');
   const ids = new Set(), orders = new Set(), counts = {}, files = [];
   for (const card of manifest.cards ?? []) {
@@ -62,7 +62,7 @@ export function validatePack(manifest, locales, rights, read, release = false) {
         }
       } catch (error) { errors.push(`unreadable asset: ${asset.path}: ${error.message}`); }
     }
-    for (const locale of ['en','ja','zh-Hans']) {
+    for (const locale of ['en','ko','ja','zh-Hans']) {
       const copy = locales[locale]?.cards?.[card.id];
       demand(Boolean(copy?.meaning?.trim() && copy?.explanation?.trim()), `missing translation ${locale}:${card.id}`);
       if (release) demand(copy?.reviewStatus==='APPROVED', `unapproved translation ${locale}:${card.id}`);
@@ -72,7 +72,7 @@ export function validatePack(manifest, locales, rights, read, release = false) {
     demand(counts[category]===count, `category count: ${category}`);
   }
   demand(Object.keys(counts).length===5, 'unknown category');
-  for (const locale of ['en','ja','zh-Hans']) {
+  for (const locale of ['en','ko','ja','zh-Hans']) {
     demand(Object.keys(locales[locale]?.cards ?? {}).length===64, `locale count: ${locale}`);
     if (release) demand(locales[locale]?.reviewStatus==='APPROVED', `unapproved locale: ${locale}`);
   }
@@ -91,12 +91,12 @@ if (process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta
   const root = path.resolve(tools,'../core/data/src/main/assets/content');
   const json = file=>JSON.parse(fs.readFileSync(path.join(root,file),'utf8'));
   const manifest = json('manifest.json');
-  const locales = Object.fromEntries(['en','ja','zh-Hans'].map(l=>[l,json(`locales/${l}.json`)]));
+  const locales = Object.fromEntries(['en','ko','ja','zh-Hans'].map(l=>[l,json(`locales/${l}.json`)]));
   const errors = validatePack(manifest,locales,json('rights/manifest.json'),p=>fs.readFileSync(path.join(root,p)),process.argv.includes('--release'));
   if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
   const java = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME,'bin','java') : 'java';
   const decoded = spawnSync(java,[path.join(tools,'DecodeImages.java'),...manifest.cards.map(c=>path.join(root,c.image.path))],{encoding:'utf8'});
   if (decoded.status!==0) throw new Error(`Image decode failed: ${decoded.error?.message ?? decoded.stderr}`);
   console.log(decoded.stdout.trim());
-  console.log(`Verified ${manifest.cards.length} cards, 192 translations, ${manifest.cards.flatMap(c=>c.audio).length} audio files (${process.argv.includes('--release')?'release':'development'}).`);
+  console.log(`Verified ${manifest.cards.length} cards, 256 translations, ${manifest.cards.flatMap(c=>c.audio).length} audio files (${process.argv.includes('--release')?'release':'development'}).`);
 }

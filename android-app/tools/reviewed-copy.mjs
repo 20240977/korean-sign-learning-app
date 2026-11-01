@@ -1,12 +1,12 @@
 // AI self-review requested by the user. This is not native-speaker or asset-rights approval.
 export const contentReview = {
   status: 'SELF_REVIEWED', reviewer: 'AI assistant', reviewedOn: '2026-10-29',
-  contentVersion: 4, cardCount: 64, translationCount: 192,
+  contentVersion: 5, cardCount: 64, translationCount: 256,
   scope: ['meaning', 'explanation', 'terminology', 'UI copy', 'placeholders', 'language labels'],
   limitations: ['No native-speaker review', 'No audio pronunciation listening review', 'No commercial asset-rights approval'],
 };
 
-// Only corrections are stored here. All 192 existing translations were read and compared with Korean.
+// Only corrections are stored here. The original 192 translations were read and compared with Korean.
 export const cardCorrections = {
   'jontong-market': { en: { explanation: 'A local market selling food and everyday goods.' } },
   emergency: { en: { explanation: 'Marks an exit intended for emergency evacuation.' } },
@@ -42,7 +42,7 @@ export const reviewedUiCopy = [
   ['{n} signs available', '学習できる看板：{n}枚', '可学习的标识：{n}个'],
   ['This set: {n} signs', '今回のセット：{n}枚', '本组：{n}个标识'],
   ['Korean sign to recognize', '読み取り練習用の韓国の看板', '请辨认这个韩文招牌'],
-  ['EN', 'EN', 'EN'], ['日本語', '日本語', '日本語'], ['中文', '中文', '中文'],
+  ['EN', 'EN', 'EN'], ['日本語', '日本語', '日本語'], ['中文', '中文', '中文'], ['한국어', '한국어', '한국어'],
   ['Left for “I know” · Right for “Not yet”', '左：知っている · 右：まだ', '向左：认识 · 向右：还不认识'],
   ['✕ You marked: Not yet', '✕「まだ」を選択しました', '✕ 你选择了：还不认识'],
   ['{n} travel signs', '旅行で見かける看板{n}枚', '{n}个旅行中常见的标识'],

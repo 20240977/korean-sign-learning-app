@@ -16,7 +16,7 @@ const adapted = new Set(['I18N-001', 'I18N-002', 'I18N-003', 'I18N-013', 'I18N-0
 const device = {
   'ANS-010': 'ExceptionRegressionTest: transaction rollback on injected write failure; same question, retry writes once',
   'DB-010': 'ExceptionRegressionTest: reset retry clears progress and retains 64 content cards',
-  'DB-001': 'ContentPackImporterTest: initial seed contains exactly 64 cards, 192 translations and 76 audio sources',
+  'DB-001': 'ContentPackImporterTest: initial seed contains exactly 64 cards, 256 translations and 76 audio sources',
   'DB-003': 'ContentPackImporterTest: repeated same-version seed returns false without duplication',
   'DB-004': 'DatabaseMigrationTest: v1 to v2 retains seen count and favorite',
   'ANS-001': 'physicalSwipesPersistTheCorrectDirections: left swipe records I_KNOW',
@@ -146,7 +146,7 @@ const output = rows.map(row => {
     status = 'BUILD VERIFIED'; evidence = 'verify-content.test.mjs rejects a hash mismatch and LearningPoliciesTest excludes an unverified source.';
   }
   if (id === 'I18N-011') {
-    status = 'DEVICE PARTIAL'; evidence = 'DeviceRegressionTest switches en, ja and zh-Hans in Settings without losing stored data; switching during an active question is not directly asserted.';
+    status = 'DEVICE PARTIAL'; evidence = 'DeviceRegressionTest switches en, ko, ja and zh-Hans in Settings without losing stored data; switching during an active question is not directly asserted.';
   }
   if (id === 'DB-009') {
     status = 'DEVICE PARTIAL'; evidence = 'ExceptionRegressionTest and AnalyticsIntegrationTest inject an SQLite write abort, show error, retain the question and retry once; actual full-disk exhaustion was not induced.';

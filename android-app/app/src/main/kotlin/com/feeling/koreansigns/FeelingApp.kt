@@ -233,7 +233,7 @@ fun LanguageChoices(
     model: FeelingViewModel,
 ) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        listOf("en" to "EN", "ja" to "日本語", "zh-Hans" to "中文").forEach { (tag, label) ->
+        listOf("en" to "EN", "ko" to "한국어", "ja" to "日本語", "zh-Hans" to "中文").forEach { (tag, label) ->
             TextButton(onClick = { model.settings { it.copy(locale = LocaleTag(tag)) } }) {
                 Text(if (state.library.settings.locale.value == tag) "✓ $label" else label)
             }

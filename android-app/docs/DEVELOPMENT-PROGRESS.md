@@ -1,5 +1,11 @@
 # Local development scope and evidence
 
+## 2026-11-02 Korean UI follow-up
+
+- Content v5 adds Korean to the language selector, all 125 interface entries and all 64 card meaning/explanation pairs. The pack now contains 256 translations across en/ko/ja/zh-Hans.
+- Content verification has 18 passing tests and rejects missing Korean UI, placeholder drift and accidental English fallback. Full `qualityGate`, debug APK assembly and instrumentation compilation passed in the stable API 36 English-path mirror.
+- Galaxy S25+ checks passed 2/2 for immediate Korean switching and welcome/settings reachability at 200% font. This is AI self-review for local development, not native-speaker or distribution approval.
+
 ## Current checkpoint — 2026-10-30
 
 Exception follow-up: airplane-mode learning/review/audio (3 tests), four device fault/interruption tests, interrupted-reset process recovery (2 stages), and background-process record recovery passed. See EXCEPTION-VALIDATION-2026-10-30.md for exact injection methods and limitations. No production UI or swipe changes were made in this follow-up. Real disk exhaustion, cellular calls and actual low-memory pressure remain unverified.

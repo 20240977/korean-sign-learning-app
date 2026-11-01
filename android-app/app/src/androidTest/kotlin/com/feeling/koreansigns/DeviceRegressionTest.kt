@@ -96,6 +96,9 @@ class DeviceRegressionTest {
     @Test
     fun settingsLanguageAboutAndResetButtonsWork() {
         click("Settings")
+        click("한국어")
+        await { model.state.value.library.settings.locale.value == "ko" && !model.state.value.busy }
+        compose.onNodeWithText("발음 자동 재생").assertExists()
         click("日本語")
         await { model.state.value.library.settings.locale.value == "ja" && !model.state.value.busy }
         click("中文")
@@ -322,7 +325,7 @@ class DeviceRegressionTest {
     }
 
     @Test
-    fun largeFontThreeLanguagesKeepOnboardingAndSettingsReachable() {
+    fun largeFontFourLanguagesKeepOnboardingAndSettingsReachable() {
         compose.runOnUiThread {
             compose.activity.setContent {
                 val density = LocalDensity.current.density
@@ -331,7 +334,7 @@ class DeviceRegressionTest {
                 }
             }
         }
-        listOf("en", "ja", "zh-Hans").forEach { locale ->
+        listOf("en", "ko", "ja", "zh-Hans").forEach { locale ->
             compose.runOnUiThread { model.settings { it.copy(locale = LocaleTag(locale)) } }
             await { !model.state.value.busy && model.state.value.library.settings.locale.value == locale }
             val start = model.state.value.library.interfaceCopy["Get started"] ?: "Get started"

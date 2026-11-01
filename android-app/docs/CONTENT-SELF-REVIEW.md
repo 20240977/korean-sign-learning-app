@@ -2,9 +2,9 @@
 
 ## Scope and decision
 
-The user requested AI self-review instead of a separate native-speaker review. This is the local-development content gate only. Content version 2 records `SELF_REVIEWED`, not `APPROVED`; distribution rights remain `UNVERIFIED`. No external reviewer, pronunciation listening approval, or commercial permission is implied.
+The user requested AI self-review instead of a separate native-speaker review. This is the local-development content gate only. Content version 5 records `SELF_REVIEWED`, not `APPROVED`; distribution rights remain `UNVERIFIED`. No external reviewer, pronunciation listening approval, or commercial permission is implied.
 
-Reviewed all 64 cards in English, Japanese and Simplified Chinese (192 meaning/explanation pairs), plus all three UI dictionaries. Checks covered meaning, misleading generalizations, natural wording, terminology, language-selection labels, interpolation placeholders, and internal implementation notes leaking into copy.
+Reviewed all 64 cards in English, Korean, Japanese and Simplified Chinese (256 meaning/explanation pairs), plus all four UI dictionaries. Checks covered meaning, misleading generalizations, natural wording, terminology, language-selection labels, interpolation placeholders, English fallback in Korean, and internal implementation notes leaking into copy.
 
 ## Corrections
 
@@ -19,7 +19,7 @@ Reviewed all 64 cards in English, Japanese and Simplified Chinese (192 meaning/e
 - Translated dynamic category values in UI templates and added image/audio failure messages.
 - Replaced draft/native-review messaging with an accurate AI-self-review notice. App/content versions now come from build/manifest metadata.
 
-The reproducible corrections are in `tools/reviewed-copy.mjs`; generated evidence is `core/data/src/main/assets/content/review.json`. Export preserves source card IDs and commercial-rights restrictions.
+The reproducible corrections are in `tools/reviewed-copy.mjs` and `tools/korean-copy.mjs`; generated evidence is `core/data/src/main/assets/content/review.json`. Export preserves source card IDs and commercial-rights restrictions.
 
 ## Limits
 

@@ -72,7 +72,7 @@ class ViewportRegressionTest {
         listOf(360 to 640, 390 to 844, 412 to 915, 800 to 1280).forEach { (width, height) ->
             listOf(1f, 2f).forEach { font ->
                 viewport(width, height, font)
-                listOf("en", "ja", "zh-Hans").forEach { locale ->
+                listOf("en", "ko", "ja", "zh-Hans").forEach { locale ->
                     compose.runOnUiThread { model.settings { it.copy(locale = LocaleTag(locale)) } }
                     compose.waitUntil(30_000) {
                         !model.state.value.busy &&

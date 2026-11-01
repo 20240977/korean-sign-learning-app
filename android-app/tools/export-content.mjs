@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { additionalCards } from './additional-cards.mjs';
+import { koreanCardExplanations, koreanUiCopy } from './korean-copy.mjs';
 import { uiCopy } from './ui-copy.mjs';
 import { cardCorrections, contentReview, reviewedUiCopy } from './reviewed-copy.mjs';
 
@@ -18,7 +19,7 @@ if (start < 0 || end < 0) throw new Error('Unsupported prototype layout');
 const source = vm.runInNewContext(html.slice(start, end) +
   ';({cards,CARD_TEXT,OFFLINE_AUDIO,FOOD_AUDIO,TRANSPORT_AUDIO,I18N})', Object.create(null), { timeout: 3000 });
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
-const locales = { en: {}, ja: {}, 'zh-Hans': {} };
+const locales = { en: {}, ja: {}, 'zh-Hans': {}, ko: {} };
 const rights = [];
 function saveAsset(relative, bytes, origin) {
   const target = path.join(destination, relative);
@@ -43,6 +44,7 @@ const cards = source.cards.map((card, sortOrder) => {
   if (!audio) throw new Error(`Missing legacy audio: ${card.id}`);
   const extension = audio.startsWith('data:audio/wav;') ? 'wav' : 'mp3';
   translation(card.id, 'en', card.en, card.note);
+  translation(card.id, 'ko', card.ko, koreanCardExplanations[card.id]);
   for (const [locale, key] of [['ja','ja'],['zh-Hans','zh']]) {
     const copy = source.CARD_TEXT[card.id]?.[key];
     translation(card.id, locale, copy?.[0], copy?.[1]);
@@ -67,6 +69,7 @@ for (const [id,korean,romanization,en,note,ja,jaNote,zh,zhNote] of additionalCar
       ...saveAsset(`audio/${provider.toLowerCase()}/${id}.${extension}`, fs.readFileSync(path.join(root, origin)), origin) });
   }
   translation(id,'en',en,note); translation(id,'ja',ja,jaNote); translation(id,'zh-Hans',zh,zhNote);
+  translation(id,'ko',korean, koreanCardExplanations[id]);
   cards.push({ id,korean,romanization,categoryId: ['cafe','jontong-market','luggage-storage'].includes(id) ? 'DAILY' : 'STAY',
     sortOrder: cards.length,image,audio });
 }
@@ -86,6 +89,19 @@ for (const [locale,sourceLocale,index] of [['en','en',0],['ja','ja',1],['zh-Hans
   delete entries['Translations and commercial asset rights are awaiting review. Not for distribution.'];
   json(`ui/${locale}.json`,entries);
 }
+const koreanUiSources = [
+  ...Object.values(source.I18N.en),
+  ...uiCopy.map(row => row[0]),
+  ...reviewedUiCopy.map(row => row[0]),
+];
+const koreanUi = {};
+for (const english of koreanUiSources) {
+  if (!Object.hasOwn(koreanUiCopy, english)) throw new Error(`Missing Korean UI translation: ${english}`);
+  koreanUi[english] = koreanUiCopy[english];
+}
+delete koreanUi['Development preview · translations not yet reviewed'];
+delete koreanUi['Translations and commercial asset rights are awaiting review. Not for distribution.'];
+json('ui/ko.json', koreanUi);
 json('rights/manifest.json',{status:'UNVERIFIED',assets:rights});
 json('review.json', contentReview);
 json('source-map.json',cards.map(card=>({id:card.id,source:source.cards.some(c=>c.id===card.id)?'HTML':'SRS section 5.2',categoryId:card.categoryId})));

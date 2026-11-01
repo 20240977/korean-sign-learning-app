@@ -1,0 +1,326 @@
+{
+  "locale": "ko",
+  "reviewStatus": "SELF_REVIEWED",
+  "cards": {
+    "pharmacy": {
+      "meaning": "약국",
+      "explanation": "약이나 일상적인 건강용품이 필요할 때 찾을 수 있는 간판입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "subway": {
+      "meaning": "지하철",
+      "explanation": "지하철 출입구나 방향 안내에서 볼 수 있는 교통 표지입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "station": {
+      "meaning": "서울역",
+      "explanation": "서울의 주요 역 이름이며, 지명 뒤의 ‘역’이 기차나 지하철 정거장을 뜻합니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "platform": {
+      "meaning": "승강장",
+      "explanation": "기차나 지하철을 타는 승강장으로 안내하는 표지입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "exit": {
+      "meaning": "출구",
+      "explanation": "역이나 건물 밖으로 나가는 길을 알려 주는 표지입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "transfer": {
+      "meaning": "환승",
+      "explanation": "다른 지하철 노선이나 교통수단으로 갈아타는 길을 안내합니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "train-station": {
+      "meaning": "기차역",
+      "explanation": "철도역을 뜻합니다. 타기 전에 열차 종류와 목적지를 확인하세요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "bus-stop": {
+      "meaning": "버스 정류장",
+      "explanation": "시내버스나 지역버스가 승객을 태우는 정류장을 뜻합니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "express-bus": {
+      "meaning": "고속버스",
+      "explanation": "다른 도시로 이동하는 고속버스와 관련된 표지입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "terminal": {
+      "meaning": "터미널",
+      "explanation": "버스 등 여러 교통편이 출발하고 도착하는 큰 시설을 뜻합니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "airport-bus": {
+      "meaning": "공항버스",
+      "explanation": "공항을 오가는 버스나 정류장을 나타냅니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "taxi-stand": {
+      "meaning": "택시 승강장",
+      "explanation": "공항, 역, 번화가 등에서 택시를 기다리는 지정 장소입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "vacant-taxi": {
+      "meaning": "빈차",
+      "explanation": "택시의 ‘빈차’ 표시는 손님을 태울 수 있다는 뜻입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "reserved-taxi": {
+      "meaning": "예약",
+      "explanation": "택시가 이미 예약되었다는 뜻이며, ‘휴무’는 운행하지 않는다는 뜻입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "bike-rental": {
+      "meaning": "자전거 대여소",
+      "explanation": "자전거를 빌리고 반납할 수 있는 공공 또는 민간 대여소입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "transit-card": {
+      "meaning": "교통카드",
+      "explanation": "버스와 지하철에서 쓰는 충전식 교통카드를 판매하거나 사용할 수 있는 곳입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "card-topup": {
+      "meaning": "카드 충전",
+      "explanation": "교통카드에 금액을 충전할 수 있는 기계나 창구를 뜻합니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "ticket-machine": {
+      "meaning": "무인 발권기",
+      "explanation": "교통편이나 입장권을 직접 구매하거나 출력하는 기계입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "tourist-info": {
+      "meaning": "관광안내소",
+      "explanation": "길, 지도, 여행 정보가 필요할 때 도움을 받을 수 있는 안내소입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "ticket-office": {
+      "meaning": "매표소",
+      "explanation": "역, 터미널, 관광지에서 직원이 표를 판매하는 곳입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "restroom": {
+      "meaning": "화장실",
+      "explanation": "역, 터미널, 공공시설에서 화장실을 찾을 때 사용하는 표지입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "dakgalbi": {
+      "meaning": "닭갈비",
+      "explanation": "닭고기를 양배추, 떡 등과 매콤하게 볶아 먹는 음식입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "donkatsu": {
+      "meaning": "돈까스",
+      "explanation": "돼지고기에 빵가루를 입혀 튀긴 뒤 소스, 밥, 양배추 등과 먹는 음식입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "budae-jjigae": {
+      "meaning": "부대찌개",
+      "explanation": "소시지, 햄, 콩, 두부, 라면 등을 넣어 끓이는 매콤한 찌개입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "gamjatang": {
+      "meaning": "감자탕",
+      "explanation": "돼지 등뼈를 감자, 채소, 들깨 등과 함께 끓이는 음식입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "samgyeopsal": {
+      "meaning": "삼겹살",
+      "explanation": "두툼한 돼지고기 삼겹살을 불판에 구워 쌈과 반찬에 곁들여 먹습니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "jokbal": {
+      "meaning": "족발",
+      "explanation": "돼지 족을 간장 양념에 삶아 썰어 먹는 음식입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "bunsikjip": {
+      "meaning": "분식집",
+      "explanation": "떡볶이, 김밥, 어묵, 튀김 같은 간편한 음식을 파는 곳입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "gopchang": {
+      "meaning": "곱창",
+      "explanation": "소나 돼지의 내장을 채소와 함께 굽고 볶음밥을 곁들이기도 하는 음식입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "gukbap": {
+      "meaning": "국밥",
+      "explanation": "고기나 채소를 넣은 뜨거운 국에 밥을 말거나 곁들여 먹는 음식입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "bibimbap": {
+      "meaning": "비빔밥",
+      "explanation": "밥에 나물, 달걀, 고기, 고추장 등을 넣고 비벼 먹는 음식입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "gimbap": {
+      "meaning": "김밥",
+      "explanation": "밥과 여러 재료를 김에 말아 썬 음식입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "samgyetang": {
+      "meaning": "삼계탕",
+      "explanation": "어린 닭에 쌀, 인삼, 마늘, 대추 등을 넣고 푹 끓인 국물 음식입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "bulgogi": {
+      "meaning": "불고기",
+      "explanation": "얇게 썬 소고기를 달고 짭짤한 양념에 재워 굽거나 볶는 음식입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "hanwoo": {
+      "meaning": "한우",
+      "explanation": "한국에서 사육한 소고기를 뜻하며 구이나 여러 부위 요리로 판매합니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "pojangmacha": {
+      "meaning": "포장마차",
+      "explanation": "어묵, 전, 구이, 소주 같은 음식과 술을 편하게 즐기는 노점형 가게입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "naengmyeon": {
+      "meaning": "냉면",
+      "explanation": "차가운 육수나 매콤한 양념에 질긴 면을 곁들여 먹는 음식입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "hoetjip": {
+      "meaning": "횟집",
+      "explanation": "생선회, 조개류 등 신선한 해산물을 주로 파는 식당입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "kalguksu": {
+      "meaning": "칼국수",
+      "explanation": "밀가루 반죽을 칼로 썬 면을 멸치, 조개, 닭 등의 뜨거운 국물에 끓인 음식입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "gisa-sikdang": {
+      "meaning": "기사식당",
+      "explanation": "푸짐하고 저렴한 가정식 백반 등을 파는 식당으로 누구나 이용할 수 있습니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "sundae-gukbap": {
+      "meaning": "순대국밥",
+      "explanation": "순대와 돼지고기 등을 넣은 뜨거운 국에 밥을 곁들여 먹는 음식입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "open": {
+      "meaning": "영업중",
+      "explanation": "가게나 식당이 현재 영업 중이라는 뜻입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "store": {
+      "meaning": "편의점",
+      "explanation": "음료, 간식, 교통카드, 생활용품 등을 살 수 있는 편의점입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "emergency": {
+      "meaning": "비상구",
+      "explanation": "비상 상황에서 대피할 때 사용하는 출구를 나타냅니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "myeongdong": {
+      "meaning": "명동",
+      "explanation": "서울 중심부의 쇼핑 지역으로 역과 거리 안내에서 자주 볼 수 있는 이름입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "hongdae": {
+      "meaning": "홍대입구",
+      "explanation": "상점, 카페, 공연으로 알려진 홍익대학교 주변 지역의 역 이름입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "seongsu": {
+      "meaning": "성수동",
+      "explanation": "옛 산업 건물을 활용한 카페와 상점이 많은 서울의 지역입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "ikseondong": {
+      "meaning": "익선동",
+      "explanation": "좁은 골목과 한옥을 활용한 카페와 식당이 모여 있는 지역입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "bukchon": {
+      "meaning": "북촌한옥마을",
+      "explanation": "주민이 거주하는 전통 한옥 지역입니다. 조용히 방문하고 관람 시간을 지켜 주세요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "gyeongbokgung": {
+      "meaning": "경복궁",
+      "explanation": "서울에 있는 조선 시대 궁궐입니다. 매표소와 입구 안내를 확인하세요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "gwangjang-market": {
+      "meaning": "광장시장",
+      "explanation": "먹거리 노점과 직물 가게 등이 모여 있는 서울의 전통시장입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "namsan-tower": {
+      "meaning": "남산서울타워",
+      "explanation": "남산에 있는 전망 타워로, 표지판이 전망대와 교통편을 안내합니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "hangang-park": {
+      "meaning": "한강공원",
+      "explanation": "한강을 따라 조성된 공원입니다. 이동 전에 정확한 공원 이름을 확인하세요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "dongdaemun": {
+      "meaning": "동대문",
+      "explanation": "성문과 주변 쇼핑 지역을 가리키는 서울의 지명입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "insadong": {
+      "meaning": "인사동",
+      "explanation": "공예품점, 갤러리, 전통 찻집이 모여 있는 서울의 지역입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "haeundae": {
+      "meaning": "해운대",
+      "explanation": "부산의 지역명과 해수욕장 이름입니다. 해변과 역 중 어디를 가리키는지 확인하세요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "gamcheon": {
+      "meaning": "감천문화마을",
+      "explanation": "부산 산비탈의 주거 지역이자 예술 관광지입니다. 주민의 생활 공간을 존중하세요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "jeonju-hanok": {
+      "meaning": "전주한옥마을",
+      "explanation": "문화시설, 상점, 숙소가 모여 있는 전주의 전통 한옥 지역입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "jeju-olle": {
+      "meaning": "제주올레길",
+      "explanation": "제주 곳곳을 걷는 길입니다. 출발 전에 코스 번호, 거리, 날씨를 확인하세요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "cafe": {
+      "meaning": "카페",
+      "explanation": "커피와 여러 음료, 디저트 등을 파는 곳입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "photo-zone": {
+      "meaning": "포토존",
+      "explanation": "사진 촬영을 위해 마련된 장소입니다. 출입이나 촬영 제한을 확인하세요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "jontong-market": {
+      "meaning": "전통시장",
+      "explanation": "음식과 생활용품 등을 판매하는 지역 전통시장입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "tourist-info-new": {
+      "meaning": "관광안내소",
+      "explanation": "지도, 길 안내, 지역 여행 정보를 받을 수 있는 관광 안내소입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "luggage-storage": {
+      "meaning": "짐보관",
+      "explanation": "짐을 잠시 맡기는 곳입니다. 요금, 운영 시간, 찾는 방법을 확인하세요.",
+      "reviewStatus": "SELF_REVIEWED"
+    }
+  }
+}

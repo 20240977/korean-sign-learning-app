@@ -36,6 +36,7 @@ class ContentPackImporter
                 val language =
                     when {
                         locale.startsWith("ja") -> "ja"
+                        locale.startsWith("ko") -> "ko"
                         locale.startsWith("zh") -> "zh-Hans"
                         else -> "en"
                     }
@@ -56,7 +57,7 @@ class ContentPackImporter
                 val manifest = Json.parseToJsonElement(bytes.decodeToString()).jsonObject
                 val version = manifest.text("contentVersion").toLong()
                 val localeHashes =
-                    listOf("en", "ja", "zh-Hans").joinToString("") { locale ->
+                    listOf("en", "ko", "ja", "zh-Hans").joinToString("") { locale ->
                         context.assets.open("content/locales/$locale.json").use { hash(it.readBytes()) }
                     }
                 val digest = hash(bytes + localeHashes.encodeToByteArray())
@@ -90,7 +91,7 @@ class ContentPackImporter
             require(cards.size == CARD_COUNT)
             require(cards.map { it.jsonObject.text("id") }.distinct().size == CARD_COUNT)
             val translations =
-                listOf("en", "ja", "zh-Hans").associateWith { locale ->
+                listOf("en", "ko", "ja", "zh-Hans").associateWith { locale ->
                     context.assets.open("content/locales/$locale.json").bufferedReader().use {
                         Json
                             .parseToJsonElement(it.readText())

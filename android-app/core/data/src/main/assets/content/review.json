@@ -2,9 +2,9 @@
   "status": "SELF_REVIEWED",
   "reviewer": "AI assistant",
   "reviewedOn": "2026-10-29",
-  "contentVersion": 4,
+  "contentVersion": 5,
   "cardCount": 64,
-  "translationCount": 192,
+  "translationCount": 256,
   "scope": [
     "meaning",
     "explanation",
