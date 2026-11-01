@@ -45,15 +45,37 @@ class OfflinePronunciationPlayer
                                 object : Player.Listener {
                                     override fun onIsPlayingChanged(isPlaying: Boolean) {
                                         if (requestGeneration != generation) return
-                                        val status =
-                                            if (isPlaying) {
-                                                AudioPlaybackStatus.PLAYING
-                                            } else if (playback.value.status == AudioPlaybackStatus.PLAYING) {
-                                                AudioPlaybackStatus.IDLE
-                                            } else {
-                                                playback.value.status
-                                            }
-                                        playback.value = playback.value.copy(status = status)
+                                        if (isPlaying) {
+                                            playback.value = playback.value.copy(status = AudioPlaybackStatus.PLAYING)
+                                        }
+                                    }
+
+                                    override fun onPlaybackStateChanged(playbackState: Int) {
+                                        if (requestGeneration == generation && playbackState == Player.STATE_ENDED) {
+                                            playback.value = playback.value.copy(status = AudioPlaybackStatus.IDLE)
+                                        }
+                                    }
+
+                                    override fun onPlayWhenReadyChanged(
+                                        playWhenReady: Boolean,
+                                        reason: Int,
+                                    ) {
+                                        if (
+                                            requestGeneration == generation &&
+                                            !playWhenReady &&
+                                            reason == Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_FOCUS_LOSS
+                                        ) {
+                                            playback.value = playback.value.copy(status = AudioPlaybackStatus.IDLE)
+                                        }
+                                    }
+
+                                    override fun onPlaybackSuppressionReasonChanged(playbackSuppressionReason: Int) {
+                                        if (
+                                            requestGeneration == generation &&
+                                            playbackSuppressionReason != Player.PLAYBACK_SUPPRESSION_REASON_NONE
+                                        ) {
+                                            playback.value = playback.value.copy(status = AudioPlaybackStatus.IDLE)
+                                        }
                                     }
 
                                     override fun onPlayerError(error: PlaybackException) {

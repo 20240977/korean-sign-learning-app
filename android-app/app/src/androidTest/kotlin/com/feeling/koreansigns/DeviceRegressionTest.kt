@@ -46,7 +46,7 @@ class DeviceRegressionTest {
     @Before
     fun prepareIsolatedApp() {
         check(BuildConfig.APPLICATION_ID.endsWith(".uitest")) { "Use -PdeviceTest for destructive test fixtures" }
-        await { model.state.value.ready }
+        await { model.state.value.ready && !model.state.value.busy }
         compose.runOnUiThread { model.reset() }
         await {
             !model.state.value.busy &&

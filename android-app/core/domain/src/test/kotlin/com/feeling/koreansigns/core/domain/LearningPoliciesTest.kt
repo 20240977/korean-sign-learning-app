@@ -97,17 +97,19 @@ class LearningPoliciesTest {
     @Test
     fun `audio fallback excludes missing unsupported and corrupt sources`() {
         val typecast = AudioSource(VoiceProvider.TYPECAST, "audio/t.mp3", "audio/mpeg", verified = false)
+        val badMime = AudioSource(VoiceProvider.TYPECAST, "audio/t.ogg", "audio/ogg", verified = true)
         val gemini = AudioSource(VoiceProvider.GEMINI, "audio/g.wav", "audio/wav", verified = true)
         val legacy = AudioSource(VoiceProvider.LEGACY, "audio/l.mp3", "audio/mpeg", verified = true)
         assertEquals(
             gemini,
             AudioSourceResolutionPolicy.resolve(
                 VoiceProvider.TYPECAST,
-                listOf(typecast, legacy, gemini),
+                listOf(typecast, badMime, legacy, gemini),
             ),
         )
         assertEquals(legacy, AudioSourceResolutionPolicy.resolve(VoiceProvider.LEGACY, listOf(legacy, gemini)))
         assertNull(AudioSourceResolutionPolicy.resolve(VoiceProvider.TYPECAST, listOf(typecast)))
+        assertNull(AudioSourceResolutionPolicy.resolve(VoiceProvider.TYPECAST, listOf(badMime)))
     }
 
     private fun card(

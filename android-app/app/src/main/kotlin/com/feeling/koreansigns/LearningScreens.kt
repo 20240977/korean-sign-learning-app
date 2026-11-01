@@ -38,6 +38,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -265,6 +266,7 @@ private fun CardStack(state: AppState) {
                 "file:///android_asset/${preview?.content?.imagePath}",
                 null,
                 Modifier
+                    .testTag("stack-card-$depth")
                     .fillMaxWidth()
                     .aspectRatio(CARD_ASPECT)
                     .offset(y = (depth * STACK_OFFSET).dp)

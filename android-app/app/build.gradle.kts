@@ -42,6 +42,16 @@ android {
                 "proguard-rules.pro",
             )
         }
+        if (providers.gradleProperty("performanceTests").isPresent) {
+            create("benchmark") {
+                initWith(getByName("debug"))
+                applicationIdSuffix = ".benchmark"
+                isDebuggable = false
+                signingConfig = signingConfigs.getByName("debug")
+                matchingFallbacks += listOf("debug")
+                resValue("string", "app_name", "Feeling benchmark")
+            }
+        }
     }
 
     compileOptions {
@@ -72,6 +82,14 @@ kapt {
 }
 
 dependencies {
+    constraints {
+        implementation("com.google.guava:guava:33.7.2-android") {
+            because("Fix CVE-2026-102554 in the transitive Media3 dependency")
+        }
+    }
+    if (providers.gradleProperty("performanceTests").isPresent) {
+        add("benchmarkImplementation", "androidx.profileinstaller:profileinstaller:1.4.1")
+    }
     implementation(project(":core:domain"))
     implementation(project(":core:data"))
     implementation(project(":core:ui"))
@@ -99,4 +117,26 @@ dependencies {
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.test.espresso.core)
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+}
+
+tasks.register("exportRuntimeDependencies") {
+    group = "verification"
+    val output = layout.buildDirectory.file("reports/runtime-dependencies.tsv")
+    outputs.file(output)
+    outputs.upToDateWhen { false }
+    doLast {
+        val graph = configurations.getByName("debugRuntimeClasspath").incoming.resolutionResult
+        check(graph.allDependencies.none { it is org.gradle.api.artifacts.result.UnresolvedDependencyResult }) {
+            "Cannot audit an incomplete dependency graph"
+        }
+        val modules =
+            graph.allComponents
+                .mapNotNull { it.id as? org.gradle.api.artifacts.component.ModuleComponentIdentifier }
+                .distinctBy { "${it.group}:${it.module}:${it.version}" }
+                .sortedBy { "${it.group}:${it.module}" }
+        output.get().asFile.apply {
+            parentFile.mkdirs()
+            writeText(modules.joinToString("\n") { "${it.group}:${it.module}\t${it.version}" } + "\n")
+        }
+    }
 }

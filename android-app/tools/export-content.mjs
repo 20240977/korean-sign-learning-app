@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { additionalCards } from './additional-cards.mjs';
 import { uiCopy } from './ui-copy.mjs';
 import { cardCorrections, contentReview, reviewedUiCopy } from './reviewed-copy.mjs';
+import { padPronunciationWav } from './pronunciation-wav.mjs';
 
 const android = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const root = path.resolve(android, '..');
@@ -30,7 +31,9 @@ function saveAsset(relative, bytes, origin) {
 function dataAsset(relative, uri, origin) {
   const match = /^data:([^;]+);base64,([A-Za-z0-9+/=\r\n]+)$/.exec(uri);
   if (!match) throw new Error(`Not an embedded asset: ${relative}`);
-  return { ...saveAsset(relative, Buffer.from(match[2], 'base64'), origin), mimeType: match[1] };
+  const original = Buffer.from(match[2], 'base64');
+  const bytes = relative === 'audio/legacy/pharmacy.wav' ? padPronunciationWav(original) : original;
+  return { ...saveAsset(relative, bytes, origin), mimeType: match[1] };
 }
 function translation(id, locale, meaning, explanation) {
   if (!meaning || !explanation) throw new Error(`Missing ${locale} translation: ${id}`);

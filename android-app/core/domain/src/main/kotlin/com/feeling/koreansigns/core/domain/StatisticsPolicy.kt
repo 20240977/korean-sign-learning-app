@@ -20,6 +20,21 @@ data class ActivitySummary(
 object StatisticsPolicy {
     private const val WEEK = 7
 
+    fun categories(
+        cards: List<ContentCard>,
+        progress: List<CardProgress>,
+    ): List<CategoryProgress> =
+        CategoryId.entries.map { category ->
+            val ids = cards.filter { it.published && it.category == category }.map { it.id }.toSet()
+            val mastered =
+                progress
+                    .filter { it.mastered && it.cardId in ids }
+                    .map { it.cardId }
+                    .toSet()
+                    .size
+            CategoryProgress(category, ids.size, mastered)
+        }
+
     fun summarize(
         sessions: List<StudySession>,
         nowMillis: Long,
@@ -60,4 +75,12 @@ object StatisticsPolicy {
         millis: Long,
         zone: ZoneId,
     ): LocalDate = Instant.ofEpochMilli(millis).atZone(zone).toLocalDate()
+}
+
+data class CategoryProgress(
+    val category: CategoryId,
+    val total: Int,
+    val mastered: Int,
+) {
+    val fraction: Float get() = if (total == 0) 0f else mastered.toFloat() / total
 }

@@ -2,6 +2,7 @@ package com.feeling.koreansigns.core.data
 
 import android.content.Context
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.feeling.koreansigns.core.domain.CategoryId
@@ -18,6 +19,32 @@ import java.io.File
 
 @RunWith(AndroidJUnit4::class)
 class PreferencesUserSettingsAdapterTest {
+    @Test
+    fun corruptedPreferencesAreReplacedAndRemainWritable() =
+        runTest {
+            val context = ApplicationProvider.getApplicationContext<Context>()
+            val file = context.preferencesDataStoreFile("user_settings")
+            file.parentFile?.mkdirs()
+            file.writeBytes(byteArrayOf(-1, -1, -1, -1))
+            val store =
+                com.feeling.koreansigns.core.data.di.StorageModule
+                    .providePreferencesDataStore(context)
+            val adapter = PreferencesUserSettingsAdapter(store)
+            assertEquals(
+                "en",
+                adapter.settings
+                    .first()
+                    .locale.value,
+            )
+            adapter.update { it.copy(locale = LocaleTag("ja")) }
+            assertEquals(
+                "ja",
+                adapter.settings
+                    .first()
+                    .locale.value,
+            )
+        }
+
     @Test
     fun settingsRoundTripAndResetUseSafeDefaults() =
         runTest {

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
@@ -20,8 +21,10 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
 import com.feeling.koreansigns.core.domain.LocaleResolutionPolicy
 import com.feeling.koreansigns.core.domain.ReviewFilter
 import com.feeling.koreansigns.core.domain.StatisticsPolicy
@@ -51,9 +54,19 @@ fun ReviewScreen(
         Button(onClick = { model.start(review = true) }) { Text("Review a set (${cards.size} available)") }
         cards.forEach { card ->
             OutlinedButton(onClick = { model.selectCard(card.content.id) }, modifier = Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(8.dp)) {
+                AsyncImage(
+                    model = "file:///android_asset/${card.content.imagePath}",
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.size(56.dp),
+                )
+                Column(Modifier.weight(1f).padding(8.dp)) {
                     Text(card.content.korean, style = MaterialTheme.typography.titleLarge)
                     Text(LocaleResolutionPolicy.resolve(state.library.settings.locale, card.translations).meaning)
+                    Text(card.content.category.name, style = MaterialTheme.typography.labelLarge)
+                    if (state.library.progress.any { it.cardId == card.content.id && it.favorite }) {
+                        Text("★ Saved favorite")
+                    }
                 }
             }
         }
@@ -71,6 +84,11 @@ fun ProgressScreen(state: AppState) {
     summary.days.forEach { day ->
         Text("${day.date}: ${day.answers} answers")
         LinearProgressIndicator(progress = { day.answers.toFloat() / maximum }, modifier = Modifier.fillMaxWidth())
+    }
+    StatisticsPolicy.categories(state.library.cards.map { it.content }, state.library.progress).forEach { category ->
+        Text(category.category.name, style = MaterialTheme.typography.titleLarge)
+        Text("${category.total} signs · ${category.mastered} mastered")
+        LinearProgressIndicator(progress = { category.fraction }, modifier = Modifier.fillMaxWidth())
     }
 }
 

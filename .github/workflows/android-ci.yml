@@ -46,3 +46,8 @@ jobs:
 
       - name: Assemble debug APK
         run: ./gradlew assembleDebug --stacktrace
+
+      - name: Audit resolved runtime dependencies
+        run: |
+          ./gradlew :app:exportRuntimeDependencies
+          node tools/audit-dependencies.mjs app/build/reports/runtime-dependencies.tsv app/build/reports/dependency-audit.json

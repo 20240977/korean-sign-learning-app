@@ -24,7 +24,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.key
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -50,6 +50,7 @@ private fun FeelingAppContent(
     model: FeelingViewModel,
 ) {
     val screen = state.navigation.screen
+    val scrollStates = rememberSaveableStateHolder()
     BackHandler(screen != Screen.WELCOME) {
         if (screen in setOf(Screen.STUDY, Screen.REVEAL) && state.study.selectedCard == null) {
             model.dialog(Dialog.LEAVE)
@@ -69,7 +70,7 @@ private fun FeelingAppContent(
         },
     ) { inset ->
         Column(Modifier.fillMaxSize().padding(inset), horizontalAlignment = Alignment.CenterHorizontally) {
-            key(screen) {
+            scrollStates.SaveableStateProvider(screen.name) {
                 Column(
                     Modifier
                         .widthIn(max = 600.dp)

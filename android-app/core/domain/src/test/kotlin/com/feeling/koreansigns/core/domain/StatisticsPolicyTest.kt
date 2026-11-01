@@ -7,6 +7,18 @@ import java.time.ZoneId
 
 class StatisticsPolicyTest {
     @Test
+    fun `category totals exclude unpublished and orphan progress and avoid division by zero`() {
+        val first = ContentCard(CardId("exit"), "출구", "chul-gu", CategoryId.TRANSPORT, 0, "exit.jpg")
+        val hidden = first.copy(id = CardId("hidden"), published = false)
+        val progress = listOf(first.id, hidden.id, CardId("deleted")).map { CardProgress(it, mastered = true) }
+        val counts = StatisticsPolicy.categories(listOf(first, hidden), progress)
+        assertEquals(1, counts.single { it.category == CategoryId.TRANSPORT }.total)
+        assertEquals(1, counts.single { it.category == CategoryId.TRANSPORT }.mastered)
+        assertEquals(1f, counts.single { it.category == CategoryId.TRANSPORT }.fraction)
+        assertEquals(0f, counts.single { it.category == CategoryId.FOOD }.fraction)
+    }
+
+    @Test
     fun `empty history has seven zero days and no fabricated streak`() {
         val result = StatisticsPolicy.summarize(emptyList(), 0, ZoneId.of("UTC"))
         assertEquals(0, result.streakDays)

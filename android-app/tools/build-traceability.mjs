@@ -30,6 +30,40 @@ const device = {
   'AUD-008': 'verifiedAudioPlaysAndStopsOnBackground: playback reaches IDLE on background',
   'UI-010': 'buttonsCompleteFiveCardsAndRecreationPreservesSummary: five cards completed using buttons',
 };
+const latestDevice = {
+  'SES-001': 'PackSelectionTest: real 64-card pack returns the first five in stable order without duplicates',
+  'SES-002': 'PackSelectionTest: Food 10 returns ten distinct Food cards',
+  'SES-003': 'PackSelectionTest: Safety 20 request returns its single available card',
+  'SES-005': 'PackSelectionTest: first-session Food and Transport interests restrict every candidate',
+  'SES-006': 'PackSelectionTest: no interests uses the complete pack',
+  'SES-007': 'PackSelectionTest: equal sortOrder is deterministically resolved by cardId',
+  'SES-010': 'AnalyticsIntegrationTest: ten rapid start commands retain one QUESTION or REVEAL session',
+  'ANS-007': 'AnalyticsIntegrationTest: three repeated answer commands create one answer row and one event',
+  'ANS-008': 'AnalyticsIntegrationTest: same-loop swipe and button commands persist only the first input',
+  'ANS-011': 'AnalyticsIntegrationTest: a NOT_YET answer appears in the observed Review filter immediately',
+  'ANS-012': 'AnalyticsIntegrationTest: three corrections retain one answer row and the final value',
+  'REV-005': 'AnalyticsIntegrationTest: favorite remains selected through three answer corrections',
+  'STA-005': 'DeviceRegressionTest: Keep learning cancellation dismisses the dialog without leaving Study',
+  'STA-009': 'AnalyticsIntegrationTest: three final advance commands produce one completion event',
+  'AUD-006': 'AudioBehaviorTest: selecting and playing card B after card A leaves only B active',
+  'AUD-007': 'AudioBehaviorTest: navigating away from the playing detail returns playback to IDLE',
+  'AUD-009': 'AudioBehaviorTest: autoplay off produces no pronunciation event or playback',
+  'AUD-010': 'AudioBehaviorTest: autoplay on produces exactly one pronunciation event',
+  'AUD-011': 'AudioBehaviorTest: Activity recreation on Reveal does not restart playback',
+  'SET-001': 'PreferencesUserSettingsAdapterTest: clean settings use safe defaults',
+  'SET-002': 'PreferencesUserSettingsAdapterTest and StorageDurabilityTest: locale survives store recreation',
+  'SET-006': 'DeviceRegressionTest: reset cancellation preserves settings and dismisses the dialog',
+  'SET-007': 'DeviceRegressionTest and ExceptionRegressionTest: confirmed reset clears user state and retains 64 content cards',
+  'SET-009': 'AnalyticsIntegrationTest: consent off records no learning events and revocation clears prior events',
+  'SET-010': 'AnalyticsIntegrationTest: consent on records allowed events in committed order only',
+  'DB-002': 'ContentPackImporterTest: injected seed failure rolls back all rows and retry succeeds',
+  'DB-006': 'FeelingDatabaseTest and AnalyticsIntegrationTest: repeated answer writes retain one row',
+  'UI-001': 'CardStackTest: sessions with three or more remaining cards render two back cards',
+  'UI-002': 'CardStackTest: two remaining cards render one back card',
+  'UI-003': 'CardStackTest: last card renders no back card and keeps the study root',
+  'UI-008': 'TalkBackIntegrationTest: real touch exploration exposes a question label without the answer',
+  'NFR-003': 'LifecycleStressTest and ExtendedSessionTest: 640 card-detail displays, ten recreations and three 20-card sessions complete without OOM',
+};
 const categories = {
   SES: 'LearningPoliciesTest / LearningServiceTest; full content-fixture coverage pending',
   ANS: 'StudySessionTest / DeviceRegressionTest; UI and persistence evidence pending',
@@ -60,12 +94,58 @@ const output = rows.map(row => {
   if (excluded.has(id)) { status = 'OUT OF SCOPE'; evidence = 'User excludes Play/release distribution; debug checks are not release evidence'; }
   if (adapted.has(id)) { status = 'SCOPE ADAPTED'; evidence = 'CONTENT-SELF-REVIEW.md; AI self-review replaces human approval for local development'; }
   if (device[id]) { status = 'DEVICE VERIFIED'; evidence = device[id] + '; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md'; }
+  if (latestDevice[id]) { status = 'DEVICE VERIFIED'; evidence = latestDevice[id] + '; Galaxy S25+ and API 26 emulator, 2026-11-01'; }
   const exceptions = {
     'SET-008': 'Pending reset recovered after actual force-stop; kill exactly between Room/DataStore commits still untested',
     'NFR-004': 'Background am kill followed by record recovery passed; actual RAM-pressure kill not reproduced',
     'NFR-005': 'Airplane mode with Wi-Fi off: five-card session, review/favorites and 76 recording starts passed; not every screen/state',
   };
   if (exceptions[id]) { status = 'DEVICE PARTIAL'; evidence = exceptions[id] + '; EXCEPTION-VALIDATION-2026-10-30.md'; }
+  if (['ANS-003', 'ANS-004'].includes(id)) {
+    status = 'SCOPE ADAPTED'; evidence = 'User explicitly reversed button positions: left NOT YET, right I KNOW. Physical swipe directions unchanged; button-only flow verified.';
+  }
+  if (id === 'DB-008') {
+    status = 'DEVICE VERIFIED'; evidence = 'PreferencesUserSettingsAdapterTest.corruptedPreferencesAreReplacedAndRemainWritable; actual malformed preferences, defaults and subsequent write; Galaxy S25+, 2026-10-31';
+  }
+  if (['UI-006', 'UI-007', 'UI-014', 'UI-015'].includes(id)) {
+    status = 'DEVICE PARTIAL'; evidence = 'ViewportRegressionTest: 4 logical sizes x 3 locales x 2 font scales plus 360x640 long pseudo RTL; Welcome/Settings/Study/Reveal controls reachable. Not all screens or physical tablet hardware.';
+  }
+  if (['I18N-010', 'I18N-012'].includes(id)) {
+    status = 'DEVICE PARTIAL'; evidence = 'ViewportRegressionTest: 360x640, 200% long pseudo copy in RTL keeps Welcome/Settings/Study/Reveal controls reachable; not a shipped RTL locale or every screen.';
+  }
+  if (['AUD-012', 'UI-009'].includes(id)) {
+    status = 'DEVICE PARTIAL'; evidence = 'TalkBackIntegrationTest with real touch exploration: autoplay suppressed and Korean plus named pronunciation control exposed; full manual speech order traversal remains subjective.';
+  }
+  if (id === 'STA-007') {
+    status = 'DEVICE PARTIAL'; evidence = 'DeviceRegressionTest: summary and selected review card survive Activity recreation; active-question event de-duplication is not directly counted.';
+  }
+  if (id === 'AUD-004') {
+    status = 'DEVICE PARTIAL'; evidence = 'ExceptionRegressionTest: missing preferred asset errors, retry advances to the valid fallback and plays; exact Gemini-to-Typecast corrupt fixture is not packaged.';
+  }
+  if (id === 'AUD-013') {
+    status = 'POLICY COVERED'; evidence = 'LearningPoliciesTest: a verified source with audio/ogg MIME is excluded and no candidate is returned.';
+  }
+  if (id === 'AUD-014') {
+    status = 'BUILD VERIFIED'; evidence = 'verify-content.test.mjs rejects a hash mismatch and LearningPoliciesTest excludes an unverified source.';
+  }
+  if (id === 'I18N-011') {
+    status = 'DEVICE PARTIAL'; evidence = 'DeviceRegressionTest switches en, ja and zh-Hans in Settings without losing stored data; switching during an active question is not directly asserted.';
+  }
+  if (id === 'DB-009') {
+    status = 'DEVICE PARTIAL'; evidence = 'ExceptionRegressionTest and AnalyticsIntegrationTest inject an SQLite write abort, show error, retain the question and retry once; actual full-disk exhaustion was not induced.';
+  }
+  if (id === 'UI-013') {
+    status = 'DEVICE PARTIAL'; evidence = 'Galaxy S25+ gesture-navigation runs reached and pressed bottom CTAs across onboarding, learning and settings; inset geometry was not numerically measured.';
+  }
+  if (['I18N-006', 'I18N-007', 'I18N-008', 'I18N-009'].includes(id)) {
+    status = 'BUILD VERIFIED'; evidence = 'verify-content.test.mjs negative fixture fails the content/release gate for this condition; qualityGate passed 2026-11-01.';
+  }
+  if (id === 'NFR-001') {
+    status = 'DEVICE VERIFIED'; evidence = 'Macrobenchmark coldStartup: 5 iterations, full display median 236.7 ms, max 768.1 ms; Galaxy S25+, non-debuggable unminified local benchmark variant, 2026-10-31';
+  }
+  if (id === 'NFR-010') {
+    status = 'SCAN VERIFIED'; evidence = 'dependency-audit-2026-10-31.json: 186 Maven components, zero OSV matches after Guava 33.7.2-android update; CI audit step added (remote CI execution not claimed)';
+  }
   return `| ${parts.join(' | ')} | ${status} | ${evidence} |`;
 });
 const header = `# Acceptance traceability — 115 design cases\n\nGenerated by tools/build-traceability.mjs from the user-owned implementation design.\n\nThis is a coverage inventory, not a 115-test pass report. POLICY COVERED means a narrower JVM rule is tested; storage/UI/OS acceptance still requires its own evidence. DEVICE VERIFIED refers only to the named scenario on Galaxy S25+, not all devices or manual accessibility acceptance. PENDING includes missing automated coverage and unexecuted acceptance scenarios; see DEVICE-VALIDATION-2026-10-30.md for broader partial evidence. The user excludes Play publication, external native review and matching the draft HTML layout.\n\n| ID | Given | When | Then | Status | Evidence / remaining work |\n|---|---|---|---|---|---|\n`;

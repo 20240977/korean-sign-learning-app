@@ -124,6 +124,9 @@ class FeelingViewModel
         val playback = dependencies.player.state
         private val pronunciation = PronunciationController(dependencies.player)
         private val analytics = LocalAnalytics(dependencies.settings, viewModelScope)
+
+        internal fun analyticsSnapshot() = analytics.snapshot()
+
         private var presentedAtMillis = 0L
         private var pendingPronunciation: Pair<CardId, String>? = null
         private val service =
@@ -169,6 +172,7 @@ class FeelingViewModel
                         )
                     }.collect { library ->
                         mutable.update { old ->
+                            // Restore only when there is no command result; history emissions may lag behind writes.
                             val restored =
                                 savedState.get<String>("session")?.let { id ->
                                     library.history.find {
@@ -182,7 +186,7 @@ class FeelingViewModel
                                 study =
                                     old.study.copy(
                                         session =
-                                            restored ?: old.study.session,
+                                            old.study.session ?: restored,
                                         selectedCard =
                                             savedState.get<String>("selectedCard")?.let { id ->
                                                 library.cards
@@ -249,11 +253,7 @@ class FeelingViewModel
             review: Boolean = false,
         ) = command {
             val current = state.value
-            val active =
-                current.library.history.firstOrNull {
-                    it.stage in
-                        setOf(SessionStage.QUESTION, SessionStage.REVEAL)
-                }
+            val active = dependencies.sessions.observeActive().first()
             if (active != null) {
                 showSession(active)
             } else {
@@ -268,7 +268,6 @@ class FeelingViewModel
                         ),
                         selected,
                     )
-                showSession(session)
                 analytics.track(
                     "session_started",
                     "set_size" to session.cardIds.size.toString(),
@@ -282,6 +281,7 @@ class FeelingViewModel
                         "card_count" to session.cardIds.size.toString(),
                     )
                 }
+                showSession(session)
             }
         }
 
@@ -298,6 +298,7 @@ class FeelingViewModel
                     service.answer(
                         AnswerCardCommand(session.id, session.currentCard, answer, input, System.currentTimeMillis()),
                     )
+                if (!result.inserted) return@command
                 showSession(result.session)
                 analytics.track(
                     "card_answered",
@@ -336,6 +337,11 @@ class FeelingViewModel
 
         fun advance() =
             command {
+                if (state.value.study.session
+                        ?.stage == SessionStage.COMPLETED
+                ) {
+                    return@command
+                }
                 val session = service.advance(requireNotNull(state.value.study.session).id)
                 showSession(session)
                 if (session.stage == SessionStage.COMPLETED) {
@@ -359,7 +365,10 @@ class FeelingViewModel
         fun leave() =
             command {
                 state.value.study.session
-                    ?.let { service.leave(it.id) }
+                    ?.let { session ->
+                        val abandoned = service.leave(session.id)
+                        mutable.update { it.copy(study = it.study.copy(session = abandoned)) }
+                    }
                 savedState.remove<String>("session")
                 navigate(Screen.HOME)
             }

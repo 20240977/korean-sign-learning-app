@@ -2,6 +2,7 @@ import io.gitlab.arturbosch.detekt.Detekt
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.android.library) apply false
+    id("com.android.test") version "8.10.1" apply false
     alias(libs.plugins.kotlin.android) apply false
     alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.kotlin.compose) apply false
@@ -39,12 +40,13 @@ tasks.register<Exec>("verifyReleaseContentPack") {
 
 tasks.register<Exec>("testContentVerifier") {
     group = "verification"
-    commandLine("node", "--test", "tools/verify-content.test.mjs")
+    commandLine("node", "--test", "tools/verify-content.test.mjs", "tools/pronunciation-wav.test.mjs")
 }
 
 subprojects {
     tasks.configureEach {
         if (name == "preDebugBuild") dependsOn(rootProject.tasks.named("verifyContentPack"))
+        if (name == "preBenchmarkBuild") dependsOn(rootProject.tasks.named("verifyContentPack"))
         if (name == "preReleaseBuild") dependsOn(rootProject.tasks.named("verifyReleaseContentPack"))
     }
 }

@@ -1,7 +1,7 @@
 // AI self-review requested by the user. This is not native-speaker or asset-rights approval.
 export const contentReview = {
   status: 'SELF_REVIEWED', reviewer: 'AI assistant', reviewedOn: '2026-10-29',
-  contentVersion: 2, cardCount: 64, translationCount: 192,
+  contentVersion: 3, cardCount: 64, translationCount: 192,
   scope: ['meaning', 'explanation', 'terminology', 'UI copy', 'placeholders', 'language labels'],
   limitations: ['No native-speaker review', 'No audio pronunciation listening review', 'No commercial asset-rights approval'],
 };

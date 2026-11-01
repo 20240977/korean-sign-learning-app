@@ -6,33 +6,33 @@ This is a coverage inventory, not a 115-test pass report. POLICY COVERED means a
 
 | ID | Given | When | Then | Status | Evidence / remaining work |
 |---|---|---|---|---|---|
-| TC-SES-001 | 게시 카드 64장 | 전체 5장 시작 | sortOrder 앞 5장, 중복 없음 | PENDING | LearningPoliciesTest / LearningServiceTest; full content-fixture coverage pending |
-| TC-SES-002 | Food 20장 | Food 10장 시작 | Food 카드만 10장 | PENDING | LearningPoliciesTest / LearningServiceTest; full content-fixture coverage pending |
-| TC-SES-003 | Safety 1장 | 20장 요청 | 1장 세션 | PENDING | LearningPoliciesTest / LearningServiceTest; full content-fixture coverage pending |
+| TC-SES-001 | 게시 카드 64장 | 전체 5장 시작 | sortOrder 앞 5장, 중복 없음 | DEVICE VERIFIED | PackSelectionTest: real 64-card pack returns the first five in stable order without duplicates; Galaxy S25+ and API 26 emulator, 2026-11-01 |
+| TC-SES-002 | Food 20장 | Food 10장 시작 | Food 카드만 10장 | DEVICE VERIFIED | PackSelectionTest: Food 10 returns ten distinct Food cards; Galaxy S25+ and API 26 emulator, 2026-11-01 |
+| TC-SES-003 | Safety 1장 | 20장 요청 | 1장 세션 | DEVICE VERIFIED | PackSelectionTest: Safety 20 request returns its single available card; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-SES-004 | 가용 카드 0장 | 시작 | `NoCardsAvailable` | POLICY COVERED | LearningPoliciesTest (JVM; not end-to-end acceptance) |
-| TC-SES-005 | 관심사 Food+Transport | 첫 세션 | 두 카테고리만 후보 | POLICY COVERED | LearningPoliciesTest (JVM; not end-to-end acceptance) |
-| TC-SES-006 | 관심사 없음 | 첫 세션 | 전체 카드 후보 | PENDING | LearningPoliciesTest / LearningServiceTest; full content-fixture coverage pending |
-| TC-SES-007 | 중복 sortOrder | 시작 | cardId 보조 정렬로 결정적 순서 | PENDING | LearningPoliciesTest / LearningServiceTest; full content-fixture coverage pending |
+| TC-SES-005 | 관심사 Food+Transport | 첫 세션 | 두 카테고리만 후보 | DEVICE VERIFIED | PackSelectionTest: first-session Food and Transport interests restrict every candidate; Galaxy S25+ and API 26 emulator, 2026-11-01 |
+| TC-SES-006 | 관심사 없음 | 첫 세션 | 전체 카드 후보 | DEVICE VERIFIED | PackSelectionTest: no interests uses the complete pack; Galaxy S25+ and API 26 emulator, 2026-11-01 |
+| TC-SES-007 | 중복 sortOrder | 시작 | cardId 보조 정렬로 결정적 순서 | DEVICE VERIFIED | PackSelectionTest: equal sortOrder is deterministically resolved by cardId; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-SES-008 | 비게시 카드 포함 | 시작 | 비게시 카드 제외 | POLICY COVERED | LearningPoliciesTest (JVM; not end-to-end acceptance) |
 | TC-SES-009 | 요청 크기 7 | 명령 검증 | InvalidSetSize | POLICY COVERED | LearningPoliciesTest (JVM; not end-to-end acceptance) |
-| TC-SES-010 | 동일 시작 명령 연속 탭 | 처리 | 활성 세션 하나만 생성 | PENDING | LearningPoliciesTest / LearningServiceTest; full content-fixture coverage pending |
+| TC-SES-010 | 동일 시작 명령 연속 탭 | 처리 | 활성 세션 하나만 생성 | DEVICE VERIFIED | AnalyticsIntegrationTest: ten rapid start commands retain one QUESTION or REVEAL session; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-ANS-001 | 현재 카드 | 왼쪽 임계 통과 | I_KNOW 저장 | DEVICE VERIFIED | physicalSwipesPersistTheCorrectDirections: left swipe records I_KNOW; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md |
 | TC-ANS-002 | 현재 카드 | 오른쪽 임계 통과 | NOT_YET 저장 | DEVICE VERIFIED | physicalSwipesPersistTheCorrectDirections: right swipe records NOT_YET and SWIPE; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md |
-| TC-ANS-003 | 현재 카드 | 왼쪽 버튼 | I_KNOW 저장, input=BUTTON | PENDING | StudySessionTest / DeviceRegressionTest; UI and persistence evidence pending |
-| TC-ANS-004 | 현재 카드 | 오른쪽 버튼 | NOT_YET 저장, input=BUTTON | PENDING | StudySessionTest / DeviceRegressionTest; UI and persistence evidence pending |
+| TC-ANS-003 | 현재 카드 | 왼쪽 버튼 | I_KNOW 저장, input=BUTTON | SCOPE ADAPTED | User explicitly reversed button positions: left NOT YET, right I KNOW. Physical swipe directions unchanged; button-only flow verified. |
+| TC-ANS-004 | 현재 카드 | 오른쪽 버튼 | NOT_YET 저장, input=BUTTON | SCOPE ADAPTED | User explicitly reversed button positions: left NOT YET, right I KNOW. Physical swipe directions unchanged; button-only flow verified. |
 | TC-ANS-005 | 35% 드래그 | 놓기 | 저장 없이 원위치 | POLICY COVERED | SwipeDecisionPolicyTest; physical gestures and persistence pending |
 | TC-ANS-006 | 36% 드래그 | 놓기 | 정확히 한 번 저장 | POLICY COVERED | SwipeDecisionPolicyTest; physical gestures and persistence pending |
-| TC-ANS-007 | 버튼 빠른 더블 탭 | 처리 | seenCount 1 증가 | PENDING | StudySessionTest / DeviceRegressionTest; UI and persistence evidence pending |
-| TC-ANS-008 | 스와이프 중 버튼 탭 | 처리 | 최초 유효 입력 하나만 반영 | PENDING | StudySessionTest / DeviceRegressionTest; UI and persistence evidence pending |
+| TC-ANS-007 | 버튼 빠른 더블 탭 | 처리 | seenCount 1 증가 | DEVICE VERIFIED | AnalyticsIntegrationTest: three repeated answer commands create one answer row and one event; Galaxy S25+ and API 26 emulator, 2026-11-01 |
+| TC-ANS-008 | 스와이프 중 버튼 탭 | 처리 | 최초 유효 입력 하나만 반영 | DEVICE VERIFIED | AnalyticsIntegrationTest: same-loop swipe and button commands persist only the first input; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-ANS-009 | 이전 카드 지연 명령 | 다음 카드 상태에서 도착 | StaleCommand, 현재 카드 변경 없음 | POLICY COVERED | StudySessionTest (JVM; not persistence/UI acceptance) |
 | TC-ANS-010 | 답변 저장 후 DB 예외 | 처리 | UI 오류, 카드 advance 안 함 | DEVICE VERIFIED | ExceptionRegressionTest: transaction rollback on injected write failure; same question, retry writes once; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md |
-| TC-ANS-011 | NOT_YET 저장 | Review 관찰 | 즉시 목록에 표시 | PENDING | StudySessionTest / DeviceRegressionTest; UI and persistence evidence pending |
-| TC-ANS-012 | Change answer 반복 | 3회 전환 | 최종 값 하나만 집계 | PENDING | StudySessionTest / DeviceRegressionTest; UI and persistence evidence pending |
+| TC-ANS-011 | NOT_YET 저장 | Review 관찰 | 즉시 목록에 표시 | DEVICE VERIFIED | AnalyticsIntegrationTest: a NOT_YET answer appears in the observed Review filter immediately; Galaxy S25+ and API 26 emulator, 2026-11-01 |
+| TC-ANS-012 | Change answer 반복 | 3회 전환 | 최종 값 하나만 집계 | DEVICE VERIFIED | AnalyticsIntegrationTest: three corrections retain one answer row and the final value; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-REV-001 | 한 세션 Know 1회 | 완료 | mastered=false | POLICY COVERED | LearningPoliciesTest (JVM; not end-to-end acceptance) |
 | TC-REV-002 | 서로 다른 완료 세션 Know 2회 | 완료 | mastered=true | POLICY COVERED | LearningPoliciesTest (JVM; not end-to-end acceptance) |
 | TC-REV-003 | 같은 세션 answer 변경 반복 | 완료 | distinct session 1회만 계산 | POLICY COVERED | LearningPoliciesTest (JVM; not end-to-end acceptance) |
 | TC-REV-004 | mastered 카드 | 다음 세션 Not yet | mastered=false, Review에 표시 | POLICY COVERED | LearningPoliciesTest (JVM; not end-to-end acceptance) |
-| TC-REV-005 | favorite true | answer 변경 | favorite 유지 | PENDING | LearningPoliciesTest / LearningServiceTest; UI evidence pending |
+| TC-REV-005 | favorite true | answer 변경 | favorite 유지 | DEVICE VERIFIED | AnalyticsIntegrationTest: favorite remains selected through three answer corrections; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-REV-006 | 같은 카드 재학습 | Recent 관찰 | 한 항목이 맨 앞으로 이동 | POLICY COVERED | LearningPoliciesTest (JVM; not end-to-end acceptance) |
 | TC-REV-007 | Recent 101개 | 새 카드 추가 | 가장 오래된 1개 제거 | POLICY COVERED | LearningPoliciesTest (JVM; not end-to-end acceptance) |
 | TC-REV-008 | 삭제된 카드 진행 기록 | Review 관찰 | UI 목록에서 제외, crash 없음 | PENDING | LearningPoliciesTest / LearningServiceTest; UI evidence pending |
@@ -42,82 +42,82 @@ This is a coverage inventory, not a 115-test pass report. POLICY COVERED means a
 | TC-STA-002 | REVEAL, 다음 카드 있음 | Next | 다음 STUDY | DEVICE VERIFIED | buttonsCompleteFiveCardsAndRecreationPreservesSummary: Next to question; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md |
 | TC-STA-003 | REVEAL, 마지막 카드 | See results | COMPLETED/SUMMARY | DEVICE VERIFIED | buttonsCompleteFiveCardsAndRecreationPreservesSummary: final result is COMPLETED; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md |
 | TC-STA-004 | STUDY | Leave confirm | ABANDONED, 완료 답변 유지 | POLICY COVERED | StudySessionTest (JVM; not persistence/UI acceptance) |
-| TC-STA-005 | STUDY | Keep learning | 상태 변경 없음 | PENDING | StudySessionTest / DeviceRegressionTest; OS lifecycle evidence pending |
+| TC-STA-005 | STUDY | Keep learning | 상태 변경 없음 | DEVICE VERIFIED | DeviceRegressionTest: Keep learning cancellation dismisses the dialog without leaving Study; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-STA-006 | COMPLETED | Answer 명령 | InvalidTransition | POLICY COVERED | StudySessionTest (JVM; not persistence/UI acceptance) |
-| TC-STA-007 | 앱 회전 | 복원 | 동일 카드·인덱스, 중복 이벤트 없음 | PENDING | StudySessionTest / DeviceRegressionTest; OS lifecycle evidence pending |
+| TC-STA-007 | 앱 회전 | 복원 | 동일 카드·인덱스, 중복 이벤트 없음 | DEVICE PARTIAL | DeviceRegressionTest: summary and selected review card survive Activity recreation; active-question event de-duplication is not directly counted. |
 | TC-STA-008 | 프로세스 종료 | 재생성 | 저장된 답변 유지 | DEVICE VERIFIED | ProcessRestartTest: separate runs around actual force-stop preserve committed answer/favorite/session; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md |
-| TC-STA-009 | 마지막 Next 더블 탭 | 처리 | summary 한 번, 완료 이벤트 한 번 | PENDING | StudySessionTest / DeviceRegressionTest; OS lifecycle evidence pending |
+| TC-STA-009 | 마지막 Next 더블 탭 | 처리 | summary 한 번, 완료 이벤트 한 번 | DEVICE VERIFIED | AnalyticsIntegrationTest: three final advance commands produce one completion event; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-STA-010 | 빈/손상 session 카드 목록 | 로드 | 복구 오류 화면, crash 없음 | PENDING | StudySessionTest / DeviceRegressionTest; OS lifecycle evidence pending |
 | TC-AUD-001 | Typecast/Gemini 모두 있음, Typecast 선택 | 재생 | Typecast | DEVICE VERIFIED | everyPackagedRecordingStartsWithoutFallback: all 76 sources start with requested provider; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md |
 | TC-AUD-002 | Typecast 없음, Gemini 있음, Typecast 선택 | 재생 | Gemini fallback | POLICY COVERED | LearningPoliciesTest (JVM; not end-to-end acceptance) |
 | TC-AUD-003 | Gemini 있음, Gemini 선택 | 재생 | Gemini | DEVICE VERIFIED | everyPackagedRecordingStartsWithoutFallback: Gemini sources start as Gemini; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md |
-| TC-AUD-004 | Gemini 손상, Typecast 정상 | 재생 | Typecast fallback | PENDING | PronunciationControllerTest / DeviceRegressionTest; actual audio evidence pending |
+| TC-AUD-004 | Gemini 손상, Typecast 정상 | 재생 | Typecast fallback | DEVICE PARTIAL | ExceptionRegressionTest: missing preferred asset errors, retry advances to the valid fallback and plays; exact Gemini-to-Typecast corrupt fixture is not packaged. |
 | TC-AUD-005 | 모든 파일 없음 | 재생 | AudioUnavailable, 세션 유지 | POLICY COVERED | LearningPoliciesTest (JVM; not end-to-end acceptance) |
-| TC-AUD-006 | 카드 A 재생 중 | 카드 B 재생 | A 중지 후 B 재생 | PENDING | PronunciationControllerTest / DeviceRegressionTest; actual audio evidence pending |
-| TC-AUD-007 | 재생 중 | 화면 이탈 | 중지 | PENDING | PronunciationControllerTest / DeviceRegressionTest; actual audio evidence pending |
+| TC-AUD-006 | 카드 A 재생 중 | 카드 B 재생 | A 중지 후 B 재생 | DEVICE VERIFIED | AudioBehaviorTest: selecting and playing card B after card A leaves only B active; Galaxy S25+ and API 26 emulator, 2026-11-01 |
+| TC-AUD-007 | 재생 중 | 화면 이탈 | 중지 | DEVICE VERIFIED | AudioBehaviorTest: navigating away from the playing detail returns playback to IDLE; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-AUD-008 | 재생 중 | 앱 background | 중지 | DEVICE VERIFIED | verifiedAudioPlaysAndStopsOnBackground: playback reaches IDLE on background; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md |
-| TC-AUD-009 | 자동 재생 Off | Reveal 진입 | 재생 호출 없음 | PENDING | PronunciationControllerTest / DeviceRegressionTest; actual audio evidence pending |
-| TC-AUD-010 | 자동 재생 On | Reveal 진입 | 한 번 재생 | PENDING | PronunciationControllerTest / DeviceRegressionTest; actual audio evidence pending |
-| TC-AUD-011 | 자동 재생 On | 화면 회전 | 중복 재생 없음 | PENDING | PronunciationControllerTest / DeviceRegressionTest; actual audio evidence pending |
-| TC-AUD-012 | TalkBack 활성 | Reveal 진입 | 접근성 발화와 겹치지 않음 | PENDING | PronunciationControllerTest / DeviceRegressionTest; actual audio evidence pending |
-| TC-AUD-013 | 잘못된 MIME | resolve | 후보 제외 | PENDING | PronunciationControllerTest / DeviceRegressionTest; actual audio evidence pending |
-| TC-AUD-014 | 해시 불일치 | resolve | 후보 제외, fallback | PENDING | PronunciationControllerTest / DeviceRegressionTest; actual audio evidence pending |
-| TC-SET-001 | 기본 설치 | 읽기 | en, 5, haptic on, autoplay off, Typecast | PENDING | PreferencesUserSettingsAdapterTest / LearningResetCoordinatorTest; device evidence pending |
-| TC-SET-002 | 일본어 선택 | 재실행 | ja 유지 | PENDING | PreferencesUserSettingsAdapterTest / LearningResetCoordinatorTest; device evidence pending |
+| TC-AUD-009 | 자동 재생 Off | Reveal 진입 | 재생 호출 없음 | DEVICE VERIFIED | AudioBehaviorTest: autoplay off produces no pronunciation event or playback; Galaxy S25+ and API 26 emulator, 2026-11-01 |
+| TC-AUD-010 | 자동 재생 On | Reveal 진입 | 한 번 재생 | DEVICE VERIFIED | AudioBehaviorTest: autoplay on produces exactly one pronunciation event; Galaxy S25+ and API 26 emulator, 2026-11-01 |
+| TC-AUD-011 | 자동 재생 On | 화면 회전 | 중복 재생 없음 | DEVICE VERIFIED | AudioBehaviorTest: Activity recreation on Reveal does not restart playback; Galaxy S25+ and API 26 emulator, 2026-11-01 |
+| TC-AUD-012 | TalkBack 활성 | Reveal 진입 | 접근성 발화와 겹치지 않음 | DEVICE PARTIAL | TalkBackIntegrationTest with real touch exploration: autoplay suppressed and Korean plus named pronunciation control exposed; full manual speech order traversal remains subjective. |
+| TC-AUD-013 | 잘못된 MIME | resolve | 후보 제외 | POLICY COVERED | LearningPoliciesTest: a verified source with audio/ogg MIME is excluded and no candidate is returned. |
+| TC-AUD-014 | 해시 불일치 | resolve | 후보 제외, fallback | BUILD VERIFIED | verify-content.test.mjs rejects a hash mismatch and LearningPoliciesTest excludes an unverified source. |
+| TC-SET-001 | 기본 설치 | 읽기 | en, 5, haptic on, autoplay off, Typecast | DEVICE VERIFIED | PreferencesUserSettingsAdapterTest: clean settings use safe defaults; Galaxy S25+ and API 26 emulator, 2026-11-01 |
+| TC-SET-002 | 일본어 선택 | 재실행 | ja 유지 | DEVICE VERIFIED | PreferencesUserSettingsAdapterTest and StorageDurabilityTest: locale survives store recreation; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-SET-003 | Gemini 파일 0개 | Settings | Gemini 비활성 | PENDING | PreferencesUserSettingsAdapterTest / LearningResetCoordinatorTest; device evidence pending |
 | TC-SET-004 | Gemini 파일 12개 | Settings | 선택 가능, 12 표시 | PENDING | PreferencesUserSettingsAdapterTest / LearningResetCoordinatorTest; device evidence pending |
 | TC-SET-005 | 알 수 없는 provider 저장 | 읽기 | Typecast로 복구 | PENDING | PreferencesUserSettingsAdapterTest / LearningResetCoordinatorTest; device evidence pending |
-| TC-SET-006 | Reset 취소 | 처리 | 데이터 유지 | PENDING | PreferencesUserSettingsAdapterTest / LearningResetCoordinatorTest; device evidence pending |
-| TC-SET-007 | Reset 확인 | 처리 | 사용자 DB·설정 삭제, 콘텐츠 유지 | PENDING | PreferencesUserSettingsAdapterTest / LearningResetCoordinatorTest; device evidence pending |
+| TC-SET-006 | Reset 취소 | 처리 | 데이터 유지 | DEVICE VERIFIED | DeviceRegressionTest: reset cancellation preserves settings and dismisses the dialog; Galaxy S25+ and API 26 emulator, 2026-11-01 |
+| TC-SET-007 | Reset 확인 | 처리 | 사용자 DB·설정 삭제, 콘텐츠 유지 | DEVICE VERIFIED | DeviceRegressionTest and ExceptionRegressionTest: confirmed reset clears user state and retains 64 content cards; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-SET-008 | Reset 중 앱 종료 | 재실행 | 원자적 완료 또는 이전 상태, 반쪽 삭제 없음 | DEVICE PARTIAL | Pending reset recovered after actual force-stop; kill exactly between Room/DataStore commits still untested; EXCEPTION-VALIDATION-2026-10-30.md |
-| TC-SET-009 | 분석 Off | 이벤트 발생 | AnalyticsPort 전송 없음 | POLICY COVERED | ConsentAnalyticsTest; full UI event integration not asserted |
-| TC-SET-010 | 분석 On | 이벤트 발생 | 허용 이벤트만 기록 | POLICY COVERED | ConsentAnalyticsTest; full UI event integration not asserted |
+| TC-SET-009 | 분석 Off | 이벤트 발생 | AnalyticsPort 전송 없음 | DEVICE VERIFIED | AnalyticsIntegrationTest: consent off records no learning events and revocation clears prior events; Galaxy S25+ and API 26 emulator, 2026-11-01 |
+| TC-SET-010 | 분석 On | 이벤트 발생 | 허용 이벤트만 기록 | DEVICE VERIFIED | AnalyticsIntegrationTest: consent on records allowed events in committed order only; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-I18N-001 | en | 카드 로드 | 승인된 영어 의미·설명 | SCOPE ADAPTED | CONTENT-SELF-REVIEW.md; AI self-review replaces human approval for local development |
 | TC-I18N-002 | ja | 카드 로드 | 승인된 일본어 현지화 | SCOPE ADAPTED | CONTENT-SELF-REVIEW.md; AI self-review replaces human approval for local development |
 | TC-I18N-003 | zh-CN | 카드 로드 | 승인된 중국어 간체 현지화 | SCOPE ADAPTED | CONTENT-SELF-REVIEW.md; AI self-review replaces human approval for local development |
 | TC-I18N-004 | ja-JP 요청 | resolve | ja 콘텐츠 사용 | POLICY COVERED | LearningPoliciesTest (JVM; not end-to-end acceptance) |
 | TC-I18N-005 | 미지원 fr-FR | resolve | 영어 fallback, fr 선택에는 미노출 | POLICY COVERED | LearningPoliciesTest (JVM; not end-to-end acceptance) |
-| TC-I18N-006 | 광고 locale 카드 1개 누락 | CI | 빌드 실패 | PENDING | InterfaceLocalizationTest / verify-content.test.mjs; rendering evidence pending |
-| TC-I18N-007 | placeholder 불일치 | lint | 실패 | PENDING | InterfaceLocalizationTest / verify-content.test.mjs; rendering evidence pending |
-| TC-I18N-008 | 빈 explanation | content verify | 실패 | PENDING | InterfaceLocalizationTest / verify-content.test.mjs; rendering evidence pending |
-| TC-I18N-009 | DRAFT 번역 | release verify | 실패 | PENDING | InterfaceLocalizationTest / verify-content.test.mjs; rendering evidence pending |
-| TC-I18N-010 | 긴 pseudo-locale | 핵심 화면 | CTA·원문 잘림 없음 | PENDING | InterfaceLocalizationTest / verify-content.test.mjs; rendering evidence pending |
-| TC-I18N-011 | 언어 전환 | 현재 화면 재구성 | 새 언어, 학습 상태 유지 | PENDING | InterfaceLocalizationTest / verify-content.test.mjs; rendering evidence pending |
-| TC-I18N-012 | RTL 신규 언어 시험 | pseudo RTL | 방향 의존 아이콘 외 레이아웃 대응 | PENDING | InterfaceLocalizationTest / verify-content.test.mjs; rendering evidence pending |
+| TC-I18N-006 | 광고 locale 카드 1개 누락 | CI | 빌드 실패 | BUILD VERIFIED | verify-content.test.mjs negative fixture fails the content/release gate for this condition; qualityGate passed 2026-11-01. |
+| TC-I18N-007 | placeholder 불일치 | lint | 실패 | BUILD VERIFIED | verify-content.test.mjs negative fixture fails the content/release gate for this condition; qualityGate passed 2026-11-01. |
+| TC-I18N-008 | 빈 explanation | content verify | 실패 | BUILD VERIFIED | verify-content.test.mjs negative fixture fails the content/release gate for this condition; qualityGate passed 2026-11-01. |
+| TC-I18N-009 | DRAFT 번역 | release verify | 실패 | BUILD VERIFIED | verify-content.test.mjs negative fixture fails the content/release gate for this condition; qualityGate passed 2026-11-01. |
+| TC-I18N-010 | 긴 pseudo-locale | 핵심 화면 | CTA·원문 잘림 없음 | DEVICE PARTIAL | ViewportRegressionTest: 360x640, 200% long pseudo copy in RTL keeps Welcome/Settings/Study/Reveal controls reachable; not a shipped RTL locale or every screen. |
+| TC-I18N-011 | 언어 전환 | 현재 화면 재구성 | 새 언어, 학습 상태 유지 | DEVICE PARTIAL | DeviceRegressionTest switches en, ja and zh-Hans in Settings without losing stored data; switching during an active question is not directly asserted. |
+| TC-I18N-012 | RTL 신규 언어 시험 | pseudo RTL | 방향 의존 아이콘 외 레이아웃 대응 | DEVICE PARTIAL | ViewportRegressionTest: 360x640, 200% long pseudo copy in RTL keeps Welcome/Settings/Study/Reveal controls reachable; not a shipped RTL locale or every screen. |
 | TC-I18N-013 | 일본어·중국어 번역이 영문과 동일 | 콘텐츠 검수 | 경고 및 사람 검수 요구 | SCOPE ADAPTED | CONTENT-SELF-REVIEW.md; AI self-review replaces human approval for local development |
 | TC-I18N-014 | 문화 검수 미완료 | 언어 등록 | 선택 목록에 미노출 | SCOPE ADAPTED | CONTENT-SELF-REVIEW.md; AI self-review replaces human approval for local development |
 | TC-DB-001 | 새 설치 | seed | 64장 정확히 1회 삽입 | DEVICE VERIFIED | ContentPackImporterTest: initial seed contains exactly 64 cards, 192 translations and 76 audio sources; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md |
-| TC-DB-002 | seed 중 종료 | 재실행 | 트랜잭션 롤백 후 재시도 | PENDING | core/data/src/androidTest; latest content-v2 run pending |
+| TC-DB-002 | seed 중 종료 | 재실행 | 트랜잭션 롤백 후 재시도 | DEVICE VERIFIED | ContentPackImporterTest: injected seed failure rolls back all rows and retry succeeds; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-DB-003 | 같은 contentVersion | 실행 | 중복 seed 없음 | DEVICE VERIFIED | ContentPackImporterTest: repeated same-version seed returns false without duplication; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md |
 | TC-DB-004 | v1 DB | v2 migration | 진행 데이터 유지 | DEVICE VERIFIED | DatabaseMigrationTest: v1 to v2 retains seen count and favorite; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md |
 | TC-DB-005 | migration 실패 | 실행 | 데이터 파괴 없이 오류 보고 | PENDING | core/data/src/androidTest; latest content-v2 run pending |
-| TC-DB-006 | answer 동시 요청 | 저장 | unique key로 한 행 | PENDING | core/data/src/androidTest; latest content-v2 run pending |
+| TC-DB-006 | answer 동시 요청 | 저장 | unique key로 한 행 | DEVICE VERIFIED | FeelingDatabaseTest and AnalyticsIntegrationTest: repeated answer writes retain one row; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-DB-007 | Flow 관찰 중 transaction | commit | 완료 상태만 한 번 방출 | PENDING | core/data/src/androidTest; latest content-v2 run pending |
-| TC-DB-008 | DataStore 손상 | 읽기 | 안전 기본값과 복구 경로 | PENDING | core/data/src/androidTest; latest content-v2 run pending |
-| TC-DB-009 | 디스크 부족 | 답변 저장 | 실패 표시, advance 안 함 | PENDING | core/data/src/androidTest; latest content-v2 run pending |
+| TC-DB-008 | DataStore 손상 | 읽기 | 안전 기본값과 복구 경로 | DEVICE VERIFIED | PreferencesUserSettingsAdapterTest.corruptedPreferencesAreReplacedAndRemainWritable; actual malformed preferences, defaults and subsequent write; Galaxy S25+, 2026-10-31 |
+| TC-DB-009 | 디스크 부족 | 답변 저장 | 실패 표시, advance 안 함 | DEVICE PARTIAL | ExceptionRegressionTest and AnalyticsIntegrationTest inject an SQLite write abort, show error, retain the question and retry once; actual full-disk exhaustion was not induced. |
 | TC-DB-010 | 사용자 초기화 | 콘텐츠 조회 | 64장 유지 | DEVICE VERIFIED | ExceptionRegressionTest: reset retry clears progress and retains 64 content cards; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md |
-| TC-UI-001 | 카드 3장 이상 | Study | 뒤 카드 2장 | PENDING | DeviceRegressionTest; screenshot and TalkBack execution pending |
-| TC-UI-002 | 카드 2장 | Study | 뒤 카드 1장 | PENDING | DeviceRegressionTest; screenshot and TalkBack execution pending |
-| TC-UI-003 | 카드 1장 | Study | 뒤 카드 0장, 크기 유지 | PENDING | DeviceRegressionTest; screenshot and TalkBack execution pending |
+| TC-UI-001 | 카드 3장 이상 | Study | 뒤 카드 2장 | DEVICE VERIFIED | CardStackTest: sessions with three or more remaining cards render two back cards; Galaxy S25+ and API 26 emulator, 2026-11-01 |
+| TC-UI-002 | 카드 2장 | Study | 뒤 카드 1장 | DEVICE VERIFIED | CardStackTest: two remaining cards render one back card; Galaxy S25+ and API 26 emulator, 2026-11-01 |
+| TC-UI-003 | 카드 1장 | Study | 뒤 카드 0장, 크기 유지 | DEVICE VERIFIED | CardStackTest: last card renders no back card and keeps the study root; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-UI-004 | 세로형 이미지 | 표시 | 전체 보임, 좌우 여백 허용 | PENDING | DeviceRegressionTest; screenshot and TalkBack execution pending |
 | TC-UI-005 | 가로형 이미지 | 표시 | 전체 보임, 상하 여백 허용 | PENDING | DeviceRegressionTest; screenshot and TalkBack execution pending |
-| TC-UI-006 | 360×640dp | 핵심 흐름 | CTA 접근 가능 | PENDING | DeviceRegressionTest; screenshot and TalkBack execution pending |
-| TC-UI-007 | 글자 200% | Reveal | 원문·Next 잘림 없음 | PENDING | DeviceRegressionTest; screenshot and TalkBack execution pending |
-| TC-UI-008 | TalkBack | Study | 이미지가 정답을 읽지 않음 | PENDING | DeviceRegressionTest; screenshot and TalkBack execution pending |
-| TC-UI-009 | TalkBack | Reveal | 한국어·의미·버튼 순서 정확 | PENDING | DeviceRegressionTest; screenshot and TalkBack execution pending |
+| TC-UI-006 | 360×640dp | 핵심 흐름 | CTA 접근 가능 | DEVICE PARTIAL | ViewportRegressionTest: 4 logical sizes x 3 locales x 2 font scales plus 360x640 long pseudo RTL; Welcome/Settings/Study/Reveal controls reachable. Not all screens or physical tablet hardware. |
+| TC-UI-007 | 글자 200% | Reveal | 원문·Next 잘림 없음 | DEVICE PARTIAL | ViewportRegressionTest: 4 logical sizes x 3 locales x 2 font scales plus 360x640 long pseudo RTL; Welcome/Settings/Study/Reveal controls reachable. Not all screens or physical tablet hardware. |
+| TC-UI-008 | TalkBack | Study | 이미지가 정답을 읽지 않음 | DEVICE VERIFIED | TalkBackIntegrationTest: real touch exploration exposes a question label without the answer; Galaxy S25+ and API 26 emulator, 2026-11-01 |
+| TC-UI-009 | TalkBack | Reveal | 한국어·의미·버튼 순서 정확 | DEVICE PARTIAL | TalkBackIntegrationTest with real touch exploration: autoplay suppressed and Korean plus named pronunciation control exposed; full manual speech order traversal remains subjective. |
 | TC-UI-010 | 스와이프 불가 | 버튼만 사용 | 세션 완료 | DEVICE VERIFIED | buttonsCompleteFiveCardsAndRecreationPreservesSummary: five cards completed using buttons; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md |
 | TC-UI-011 | 색각 이상 | 판정 상태 | 텍스트·아이콘으로 구분 | PENDING | DeviceRegressionTest; screenshot and TalkBack execution pending |
 | TC-UI-012 | 모션 감소 | 카드 판정 | 회전 없이 짧은 전환 | PENDING | DeviceRegressionTest; screenshot and TalkBack execution pending |
-| TC-UI-013 | 시스템 gesture nav | 하단 CTA | inset과 겹치지 않음 | PENDING | DeviceRegressionTest; screenshot and TalkBack execution pending |
-| TC-UI-014 | 태블릿 | 화면 | 최대 폭 중앙 정렬 | PENDING | DeviceRegressionTest; screenshot and TalkBack execution pending |
-| TC-UI-015 | ja/zh 긴 문구 | Settings | 겹침 없음 | PENDING | DeviceRegressionTest; screenshot and TalkBack execution pending |
-| TC-NFR-001 | 기준 기기 cold start | 측정 | 3초 내 상호작용 | PENDING | DeviceRegressionTest / startup diagnostics; measured acceptance pending |
+| TC-UI-013 | 시스템 gesture nav | 하단 CTA | inset과 겹치지 않음 | DEVICE PARTIAL | Galaxy S25+ gesture-navigation runs reached and pressed bottom CTAs across onboarding, learning and settings; inset geometry was not numerically measured. |
+| TC-UI-014 | 태블릿 | 화면 | 최대 폭 중앙 정렬 | DEVICE PARTIAL | ViewportRegressionTest: 4 logical sizes x 3 locales x 2 font scales plus 360x640 long pseudo RTL; Welcome/Settings/Study/Reveal controls reachable. Not all screens or physical tablet hardware. |
+| TC-UI-015 | ja/zh 긴 문구 | Settings | 겹침 없음 | DEVICE PARTIAL | ViewportRegressionTest: 4 logical sizes x 3 locales x 2 font scales plus 360x640 long pseudo RTL; Welcome/Settings/Study/Reveal controls reachable. Not all screens or physical tablet hardware. |
+| TC-NFR-001 | 기준 기기 cold start | 측정 | 3초 내 상호작용 | DEVICE VERIFIED | Macrobenchmark coldStartup: 5 iterations, full display median 236.7 ms, max 768.1 ms; Galaxy S25+, non-debuggable unminified local benchmark variant, 2026-10-31 |
 | TC-NFR-002 | 카드 전환 | Macrobenchmark | 300ms 내 완료, 심각한 jank 없음 | PENDING | DeviceRegressionTest / startup diagnostics; measured acceptance pending |
-| TC-NFR-003 | 20장 세션 | 반복 | OOM 없음 | PENDING | DeviceRegressionTest / startup diagnostics; measured acceptance pending |
+| TC-NFR-003 | 20장 세션 | 반복 | OOM 없음 | DEVICE VERIFIED | LifecycleStressTest and ExtendedSessionTest: 640 card-detail displays, ten recreations and three 20-card sessions complete without OOM; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-NFR-004 | 저메모리 kill | 복원 | 기록 손실 없음 | DEVICE PARTIAL | Background am kill followed by record recovery passed; actual RAM-pressure kill not reproduced; EXCEPTION-VALIDATION-2026-10-30.md |
 | TC-NFR-005 | 비행기 모드 | 전체 흐름 | 성공 | DEVICE PARTIAL | Airplane mode with Wi-Fi off: five-card session, review/favorites and 76 recording starts passed; not every screen/state; EXCEPTION-VALIDATION-2026-10-30.md |
 | TC-NFR-006 | release AAB | secret scan | API 키 0건 | OUT OF SCOPE | User excludes Play/release distribution; debug checks are not release evidence |
 | TC-NFR-007 | release manifest | 권한 검사 | 금지 권한 0건 | OUT OF SCOPE | User excludes Play/release distribution; debug checks are not release evidence |
 | TC-NFR-008 | 난독화 release | 실행 | 직렬화·Room 정상 | OUT OF SCOPE | User excludes Play/release distribution; debug checks are not release evidence |
 | TC-NFR-009 | Play pre-launch | 주요 기기 | P0/P1 0건 | OUT OF SCOPE | User excludes Play/release distribution; debug checks are not release evidence |
-| TC-NFR-010 | dependency scan | CI | 알려진 critical 취약점 0건 | PENDING | DeviceRegressionTest / startup diagnostics; measured acceptance pending |
+| TC-NFR-010 | dependency scan | CI | 알려진 critical 취약점 0건 | SCAN VERIFIED | dependency-audit-2026-10-31.json: 186 Maven components, zero OSV matches after Guava 33.7.2-android update; CI audit step added (remote CI execution not claimed) |
