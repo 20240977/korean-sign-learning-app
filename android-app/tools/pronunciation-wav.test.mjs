@@ -23,6 +23,13 @@ test('padding preserves every original speech sample and adds exact silent frame
 test('packaged pharmacy has output-device lead-in and a silent tail', () => {
   const wav = readFileSync(new URL('../core/data/src/main/assets/content/audio/legacy/pharmacy.wav', import.meta.url));
   const data = wav.indexOf(Buffer.from('data')) + 8;
-  assert.deepEqual(wav.subarray(data, data + 8000), Buffer.alloc(8000));
-  assert.deepEqual(wav.subarray(-4800), Buffer.alloc(4800));
+  assert.equal(wav.toString('ascii', 0, 4), 'RIFF');
+  assert.equal(wav.toString('ascii', 8, 12), 'WAVE');
+  assert.ok(wav.length > 50_000, 'new Korean pronunciation should contain the full utterance and pauses');
+  assert.deepEqual(wav.subarray(data, data + 25_600), Buffer.alloc(25_600));
+  let tailPeak = 0;
+  for (let offset = wav.length - 16_000; offset < wav.length; offset += 2) {
+    tailPeak = Math.max(tailPeak, Math.abs(wav.readInt16LE(offset)));
+  }
+  assert.ok(tailPeak <= 100, `trailing pause is too loud: ${tailPeak}`);
 });

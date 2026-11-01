@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 3,
+  "contentVersion": 4,
   "developmentOnly": true,
   "sourceHash": "cb18320c5d2b5fc95f3275b9d572733f7443be00a99ec662369c19863ac4d61a",
   "locales": [
@@ -25,8 +25,8 @@
         {
           "provider": "LEGACY",
           "path": "audio/legacy/pharmacy.wav",
-          "sha256": "ef3b149ac352bbba4b1893c4527cc2f4643188c6ccebc54a1978a77fb5fcff72",
-          "bytes": 37164,
+          "sha256": "51bd7aac2faeda53224d77a7fd15bbf5a700edebc21ae90863d6acd5230f35b1",
+          "bytes": 62338,
           "mimeType": "audio/wav"
         }
       ]

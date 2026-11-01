@@ -6,7 +6,6 @@ import { fileURLToPath } from 'node:url';
 import { additionalCards } from './additional-cards.mjs';
 import { uiCopy } from './ui-copy.mjs';
 import { cardCorrections, contentReview, reviewedUiCopy } from './reviewed-copy.mjs';
-import { padPronunciationWav } from './pronunciation-wav.mjs';
 
 const android = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const root = path.resolve(android, '..');
@@ -32,8 +31,7 @@ function dataAsset(relative, uri, origin) {
   const match = /^data:([^;]+);base64,([A-Za-z0-9+/=\r\n]+)$/.exec(uri);
   if (!match) throw new Error(`Not an embedded asset: ${relative}`);
   const original = Buffer.from(match[2], 'base64');
-  const bytes = relative === 'audio/legacy/pharmacy.wav' ? padPronunciationWav(original) : original;
-  return { ...saveAsset(relative, bytes, origin), mimeType: match[1] };
+  return { ...saveAsset(relative, original, origin), mimeType: match[1] };
 }
 function translation(id, locale, meaning, explanation) {
   if (!meaning || !explanation) throw new Error(`Missing ${locale} translation: ${id}`);
@@ -49,9 +47,14 @@ const cards = source.cards.map((card, sortOrder) => {
     const copy = source.CARD_TEXT[card.id]?.[key];
     translation(card.id, locale, copy?.[0], copy?.[1]);
   }
+  const image = dataAsset(`images/${card.id}.jpg`, card.image, `prototype:${card.id}`);
+  const replacement = card.id === 'pharmacy' ? path.join(root, 'assets/audio/korean/pharmacy.wav') : null;
+  const pronunciation = replacement
+    ? { ...saveAsset(`audio/legacy/${card.id}.wav`, fs.readFileSync(replacement), 'assets/audio/korean/pharmacy.wav'), mimeType: 'audio/wav' }
+    : dataAsset(`audio/legacy/${card.id}.${extension}`, audio, `prototype:${card.id}`);
   return { id: card.id, korean: card.ko, romanization: card.roman, categoryId: card.catId.toUpperCase(), sortOrder,
-    image: dataAsset(`images/${card.id}.jpg`, card.image, `prototype:${card.id}`),
-    audio: [{ provider: 'LEGACY', ...dataAsset(`audio/legacy/${card.id}.${extension}`, audio, `prototype:${card.id}`) }] };
+    image,
+    audio: [{ provider: 'LEGACY', ...pronunciation }] };
 });
 for (const [id,korean,romanization,en,note,ja,jaNote,zh,zhNote] of additionalCards) {
   const imageId = id === 'tourist-info-new' ? 'tourist-info' : id;

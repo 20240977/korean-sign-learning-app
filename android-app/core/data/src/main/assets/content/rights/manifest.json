@@ -9,7 +9,7 @@
     },
     {
       "path": "audio/legacy/pharmacy.wav",
-      "source": "prototype:pharmacy",
+      "source": "assets/audio/korean/pharmacy.wav",
       "status": "UNVERIFIED",
       "evidence": null
     },
