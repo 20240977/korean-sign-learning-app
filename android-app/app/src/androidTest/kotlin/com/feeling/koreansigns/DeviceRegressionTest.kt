@@ -13,6 +13,7 @@ import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -31,6 +32,7 @@ import com.feeling.koreansigns.core.domain.RecallAnswer
 import com.feeling.koreansigns.core.domain.SessionStage
 import com.feeling.koreansigns.core.ui.FeelingTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -196,6 +198,26 @@ class DeviceRegressionTest {
         assertEquals(RecallAnswer.NOT_YET, answer?.answer)
         assertEquals(AnswerInput.SWIPE, answer?.input)
         screenshot("swipe-right-reveal")
+    }
+
+    @Test
+    fun reducedMotionDisablesCardRotationAndStillAnswers() {
+        assertFalse(android.animation.ValueAnimator.areAnimatorsEnabled())
+        compose.runOnUiThread { model.start() }
+        await { model.state.value.navigation.screen == Screen.STUDY }
+        compose.onNodeWithTag("study-photo-reduced-motion").assertIsDisplayed()
+
+        compose.onNodeWithContentDescription("Korean sign to recognize").performTouchInput { swipeLeft() }
+
+        await { model.state.value.navigation.screen == Screen.REVEAL }
+        assertEquals(
+            RecallAnswer.I_KNOW,
+            model.state.value.study.session
+                ?.answers
+                ?.values
+                ?.single()
+                ?.answer,
+        )
     }
 
     @Test

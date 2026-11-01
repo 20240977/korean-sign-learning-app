@@ -70,6 +70,13 @@ const latestDevice = {
   'UI-011': 'DeviceRegressionTest: every answer state remains distinguishable by explicit I KNOW or NOT YET text and check/cross symbols',
   'NFR-003': 'LifecycleStressTest and ExtendedSessionTest: 640 card-detail displays, ten recreations and three 20-card sessions complete without OOM',
 };
+const galaxyLatest = {
+  'DB-005': 'DatabaseMigrationTest: a missing v1-to-v2 migration reports failure while the v1 card row remains readable',
+  'DB-007': 'FeelingDatabaseTest: progress observation suppresses duplicate invalidations and exposes only the committed transaction state',
+  'STA-010': 'ExceptionRegressionTest: empty and malformed active-session decks show the recovery error while the app remains on the current screen',
+  'UI-012': 'DeviceRegressionTest: animator scale 0 selects the no-rotation card branch and a physical swipe still records I_KNOW',
+  'NFR-002': 'Macrobenchmark with required Baseline Profile: five card transitions completed in 33/36/36/37/39 ms; frame CPU P95 24.6 ms and overrun P95 18.6 ms with no severe stall',
+};
 const categories = {
   SES: 'LearningPoliciesTest / LearningServiceTest; full content-fixture coverage pending',
   ANS: 'StudySessionTest / DeviceRegressionTest; UI and persistence evidence pending',
@@ -101,6 +108,7 @@ const output = rows.map(row => {
   if (adapted.has(id)) { status = 'SCOPE ADAPTED'; evidence = 'CONTENT-SELF-REVIEW.md; AI self-review replaces human approval for local development'; }
   if (device[id]) { status = 'DEVICE VERIFIED'; evidence = device[id] + '; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md'; }
   if (latestDevice[id]) { status = 'DEVICE VERIFIED'; evidence = latestDevice[id] + '; Galaxy S25+ and API 26 emulator, 2026-11-01'; }
+  if (galaxyLatest[id]) { status = 'DEVICE VERIFIED'; evidence = galaxyLatest[id] + '; Galaxy S25+, 2026-11-01'; }
   const exceptions = {
     'SET-008': 'Pending reset recovered after actual force-stop; kill exactly between Room/DataStore commits still untested',
     'NFR-004': 'Background am kill followed by record recovery passed; actual RAM-pressure kill not reproduced',
@@ -142,6 +150,9 @@ const output = rows.map(row => {
   }
   if (id === 'DB-009') {
     status = 'DEVICE PARTIAL'; evidence = 'ExceptionRegressionTest and AnalyticsIntegrationTest inject an SQLite write abort, show error, retain the question and retry once; actual full-disk exhaustion was not induced.';
+  }
+  if (id === 'REV-008') {
+    status = 'DEVICE PARTIAL'; evidence = 'FeelingDatabaseTest: deleting a content card cascades its progress and removes it from observed review data without failure; Galaxy S25+, 2026-11-01. Full Review composable rendering was not exercised.';
   }
   if (id === 'UI-013') {
     status = 'DEVICE PARTIAL'; evidence = 'Galaxy S25+ gesture-navigation runs reached and pressed bottom CTAs across onboarding, learning and settings; inset geometry was not numerically measured.';

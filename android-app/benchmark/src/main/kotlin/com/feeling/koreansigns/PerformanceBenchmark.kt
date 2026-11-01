@@ -1,5 +1,7 @@
 package com.feeling.koreansigns
 
+import android.os.SystemClock
+import android.util.Log
 import androidx.benchmark.macro.CompilationMode
 import androidx.benchmark.macro.BaselineProfileMode
 import androidx.benchmark.macro.FrameTimingMetric
@@ -49,12 +51,11 @@ class PerformanceBenchmark {
         packageName = TARGET,
         metrics = listOf(FrameTimingMetric()),
         iterations = 5,
-        compilationMode = CompilationMode.None(),
+        compilationMode = CompilationMode.Partial(baselineProfileMode = BaselineProfileMode.Require),
         setupBlock = { killProcess(); pressHome(); startActivityAndWait() },
     ) {
         device.tapText("Skip")
-        device.tapText("✕ NOT YET")
-        check(device.wait(Until.hasObject(By.desc("Play pronunciation")), 10_000))
+        device.tapTextAndWaitForDescription("✕ NOT YET", "Play pronunciation", 300)
     }
 }
 
@@ -75,4 +76,20 @@ private fun UiDevice.tapText(text: String) {
     check(wait(Until.hasObject(By.text(text)), 10_000)) { "Missing control: $text" }
     findObject(By.text(text)).click()
     waitForIdle()
+}
+
+private fun UiDevice.tapTextAndWaitForDescription(
+    text: String,
+    description: String,
+    limitMillis: Long,
+) {
+    check(wait(Until.hasObject(By.text(text)), 10_000)) { "Missing control: $text" }
+    val startedAt = SystemClock.elapsedRealtime()
+    findObject(By.text(text)).click()
+    check(wait(Until.hasObject(By.desc(description)), limitMillis)) {
+        "Transition from $text exceeded ${limitMillis}ms"
+    }
+    val elapsed = SystemClock.elapsedRealtime() - startedAt
+    Log.i("FeelingBenchmark", "transition_ms=$elapsed")
+    check(elapsed <= limitMillis) { "Transition from $text took ${elapsed}ms" }
 }

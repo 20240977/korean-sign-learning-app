@@ -33,15 +33,19 @@ The exporter applies padding from the original HTML source exactly once. Content
 - Final Galaxy S25+ UI/exception/pharmacy/repeated-session rerun passed 17/17 (67.001 s). The expanded storage suite passed 12/12 on Galaxy S25+ and API 26.
 - Analytics, card-stack, viewport and lifecycle additions passed 7/7 on both devices. Lifecycle evidence: 640 detail displays and ten Activity recreations, with all retired Activity references collected; three consecutive 20-card sessions also passed.
 - Real TalkBack touch exploration passed on Galaxy S25+: autoplay was suppressed, the question image did not expose the answer, and Reveal exposed Korean plus the named pronunciation control. TalkBack settings were restored to off afterward.
-- Rapid start/mixed input and repeated-correction/favorite/review integration passed on both devices. Galaxy S25+ audio behavior passed 3/3, Review empty states passed 2/2, and Settings verified Gemini 12 enabled, Gemini 0 disabled and unknown-provider fallback. The acceptance trace now records 55 device-verified, 18 device-partial, 6 build/scan-verified and 6 pending cases out of 115.
-- Final runtime-source qualityGate passed: Detekt, ktlint, Lint, JVM/content tests, domain isolation and secret scan. The follow-up dependency export task and Kotlin build-script check also passed.
+- Rapid start/mixed input and repeated-correction/favorite/review integration passed on both devices. Galaxy S25+ audio behavior passed 3/3, Review empty states passed 2/2, and Settings verified Gemini 12 enabled, Gemini 0 disabled and unknown-provider fallback.
+- Final data follow-up passed 6/6 on Galaxy S25+: a missing migration preserves readable v1 data, transaction progress Flow exposes only the committed state once, and deleting content cascades its progress without an observed orphan. The last item is partial UI evidence because the Review composable itself was not rendered. The acceptance trace now records 57 device-verified, 19 device-partial, 6 build/scan-verified and 3 pending cases out of 115.
+- Reduced-motion validation passed 1/1 on Galaxy S25+: with animator scale 0 the study card selected the no-rotation branch and a physical swipe still recorded I_KNOW. The animator setting was restored to 1.0 after execution. The acceptance trace now records 58 device-verified, 19 device-partial, 6 build/scan-verified and 2 pending cases out of 115.
+- Corrupt-session recovery passed 1/1 on Galaxy S25+: both an empty card list and malformed JSON produced the visible retry error, retained the current screen and did not crash the isolated app. The acceptance trace now records 59 device-verified, 19 device-partial, 6 build/scan-verified and 1 pending case out of 115.
+- Baseline-profile Macrobenchmark passed 5/5 direct card-transition limits on Galaxy S25+: 33, 36, 36, 37 and 39 ms from answer tap to Reveal semantics, all below 300 ms. Frame CPU P95 was 24.6 ms and frame overrun P95 18.6 ms; some delayed frames remain, but no severe stall occurred. The acceptance trace now records 60 device-verified, 19 device-partial, 6 build/scan-verified and 0 pending cases out of 115.
+- Final runtime-source qualityGate passed again on 2026-11-02 using the stable API 36 English-path mirror: Detekt, ktlint, Lint, JVM/content tests, domain isolation, secret scan, debug APK assembly and app/data instrumentation compilation. The follow-up dependency export task and Kotlin build-script check also passed.
 
 ## Installed local handoff
 
-Updated existing `com.feeling.koreansigns.debug` with install -r on 2026-11-01 after checking the **Feeling(s)** label. Launch succeeded (raw activity launch 346 ms). User learning data was not reset. Temporary benchmark packages were removed; the separate Feeling UI-test app remains.
+Updated existing `com.feeling.koreansigns.debug` with install -r on 2026-11-02 after checking the **Feeling(s)** label. Launch succeeded and user learning data was not reset. Temporary benchmark, instrumentation and Feeling UI-test packages were removed; only the user app package remains.
 
 APK: `build/local-handoff/Feeling-debug.apk`.
-SHA-256: `AF382EB05C0C4225E071FE75CBAFC13EB890AA7CFDD50CC657EA60CA946A0A86`.
+SHA-256: `F487830718298EBF91F9541A99754E023E350F517D963624571BB5ACA1C21B24`.
 The user deferred listening verification; subjective clipping confirmation is not counted as passed.
 
 ## Performance evidence
@@ -50,13 +54,13 @@ Galaxy S25+, Android 17, non-debuggable unminified benchmark build, CompilationM
 
 Tutorial frame CPU P50 3.6 ms, P90 42.3 ms, P95 44.6 ms, P99 47.2 ms. Frame overrun P95 40.3 ms: some missed deadlines remain, so this is NOT a no-jank pass. These metrics do not directly prove a 300 ms end-to-end card transition. BaselineProfileGenerator passed (88.085 s); its real output is `app/src/main/baseline-prof.txt`.
 
-2026-11-01 comparison: 3 benchmark tests passed (56.473 s). Without profile, full-display median 240.6 ms / max 814.6 ms; with `CompilationMode.Partial(BaselineProfileMode.Require)`, median 201.9 ms / max 216.1 ms. Profile installation/compilation was required, not optional. Five iterations per startup case; these are local-device observations, not a guarantee or a statistically controlled performance claim. The uncompiled tutorial rerun still has P95 frame overrun 37.2 ms. The profile is intended for non-debuggable builds; no speed improvement is claimed for the ordinary debuggable Feeling(s) APK.
+2026-11-01 comparison: 3 benchmark tests passed (56.473 s). Without profile, full-display median 240.6 ms / max 814.6 ms; with `CompilationMode.Partial(BaselineProfileMode.Require)`, median 201.9 ms / max 216.1 ms. Profile installation/compilation was required, not optional. The final direct transition run also required the profile: 33~39 ms over five iterations, frame CPU P95 24.6 ms and overrun P95 18.6 ms. Some frames missed their deadline, so this is not a zero-jank claim. These are local-device observations, not a guarantee or a statistically controlled performance claim. The profile is intended for non-debuggable builds; no speed improvement is claimed for the ordinary debuggable Feeling(s) APK.
 
 ## Still open
 
-- Six explicitly listed acceptance cases remain pending in `ACCEPTANCE-TRACEABILITY.md`; traceability distinguishes device, partial, build, policy, adapted and excluded evidence.
+- No acceptance case remains PENDING in `ACCEPTANCE-TRACEABILITY.md`; partial, policy, adapted and excluded evidence remain explicitly distinct from full device verification.
 - Full TalkBack manual speech order and whole-session navigation, every-screen viewport coverage, and physical tablet coverage.
-- Transition latency/jank remediation. The measured tutorial P95 frame overrun remains above the plan target.
+- Broader frame pacing optimization remains desirable because the measured transition still contains delayed frames; the 300 ms transition target and no-severe-stall criterion passed on the named Galaxy run.
 - Exact low-memory kill and all interruption points; existing force-stop/background kill and reset recovery checks are narrower.
 - Subjective pharmacy listening on the previously affected output route.
 

@@ -1,20 +1,22 @@
 # Feeling Android 구현 계획서
 
-## 현재 실행 범위와 검증 현황 — 2026-11-01
+## 현재 실행 범위와 검증 현황 — 2026-11-02
 
 아래 원안보다 이후 사용자 지시가 우선한다. OneDrive 저장과 Play 배포는 하지 않는다. 원어민 검수는 AI 자체 검수로 대체하며, 초안 HTML 화면을 Android에 그대로 적용하지 않는다. 현재 파란색 Android 화면을 유지한다. 버튼은 왼쪽 NOT YET / 오른쪽 I KNOW이며, 스와이프 방향은 사용자 확인대로 기존 규칙을 유지한다. 사용자 앱 이름은 **Feeling(s)**, 별도 검사 앱은 **Feeling**이다.
 
 - Phase 1~18: 도메인·저장소·콘텐츠·주요 화면 구현 및 회귀 검사가 존재한다. 추가로 카테고리별 숙련 통계, 복습 썸네일/카테고리/즐겨찾기, 화면별 스크롤 복원, 손상된 설정 복구를 보완했다. 전체 수용 기준 통과와 동의어는 아니다.
 - Phase 19: 런타임 의존성 186개를 OSV에 대조하고 Guava 취약점을 수정했다. 재검사에서 일치 항목 0건. CI 검사 단계와 186개 라이선스 선언 목록을 추가했고, 실제 학습 명령의 동의·철회·커밋 순서·중복 이벤트도 기기에서 검증했다.
 - Phase 20: 4개 논리적 화면 크기 × 3개 언어 × 2개 글자 크기에서 주요 화면 접근 검사를 통과했다. 360×640, 200%의 긴 pseudo 문구·RTL과 실제 TalkBack 자동재생 억제도 검사했다. 물리적 태블릿과 TalkBack 전체 수동 발화 순서 검수를 의미하지 않는다.
-- Phase 21: 실제 Galaxy S25+ Macrobenchmark와 Baseline Profile 생성·적용 비교를 완료했다. 적용 후 준비 완료 중앙값 201.9ms, 최대 216.1ms. 640회 상세 표시·10회 Activity 재생성과 3×20장 세션에서 OOM/잔존 Activity가 없음을 확인했다. 다만 프레임 지연 기준은 아직 미달이다.
-- Phase 22: [115개 추적표](android-app/docs/ACCEPTANCE-TRACEABILITY.md)를 유지한다. 현재 DEVICE VERIFIED 55, DEVICE PARTIAL 18, BUILD/SCAN VERIFIED 6, POLICY COVERED 19, SCOPE ADAPTED 7, OUT OF SCOPE 4, PENDING 6이다. 부분·정책 검사를 전체 통과로 취급하지 않는다.
+- Phase 21: 실제 Galaxy S25+ Macrobenchmark와 Baseline Profile 생성·적용 비교를 완료했다. 적용 후 준비 완료 중앙값 201.9ms, 최대 216.1ms. 카드 전환 5회는 33~39ms였고 심각한 정지는 없었다. 프레임 overrun P95 18.6ms로 일부 지연 프레임은 남는다. 640회 상세 표시·10회 Activity 재생성과 3×20장 세션에서 OOM/잔존 Activity가 없음을 확인했다.
+- Phase 22: [115개 추적표](android-app/docs/ACCEPTANCE-TRACEABILITY.md)를 유지한다. 현재 DEVICE VERIFIED 60, DEVICE PARTIAL 19, BUILD/SCAN VERIFIED 6, POLICY COVERED 19, SCOPE ADAPTED 7, OUT OF SCOPE 4, PENDING 0이다. 부분·정책 검사를 전체 통과로 취급하지 않는다.
 - Phase 23: 사용자 결정으로 Play 배포·서명·내부 테스트 제외.
 - Phase 24: 출시 승인이 아닌 로컬 APK·개발 인수인계로 범위 변경.
 
-2026-11-01 추가 완료: 약국 음성 앞뒤 잘림 방지를 위한 무음 여유 및 콘텐츠 v3 업데이트, 재생의 일시 정지를 완료로 오인하던 판정 수정, API 26에서 발견한 상태 역행·카테고리 버튼 가림 수정. 양쪽 저장소 검사는 확장된 12개가 통과했고, 분석·경합·카드 스택·RTL·장시간·TalkBack 검사를 추가했다. 직접 청취 확인은 사용자 사정으로 보류.
+2026-11-01 추가 완료: 약국 음성 앞뒤 잘림 방지를 위한 무음 여유 및 콘텐츠 v3 업데이트, 재생의 일시 정지를 완료로 오인하던 판정 수정, API 26에서 발견한 상태 역행·카테고리 버튼 가림 수정. 양쪽 저장소 검사는 확장된 12개가 통과했고, 분석·경합·카드 스택·RTL·장시간·TalkBack 검사를 추가했다. Galaxy에서 실패 migration의 원본 보존과 transaction Flow의 커밋 상태 단일 방출을 추가 검증했다. 직접 청취 확인은 사용자 사정으로 보류.
 
-**현재 모든 Phase 완료로 판정하지 않는다.** 최신 상세 결과와 미완료 검증은 [후속 검증 기록](android-app/docs/FOLLOWUP-VALIDATION-2026-11-01.md)을 기준으로 한다. 기존 일정을 줄이거나 미검증 항목을 통과 처리하지 않는다.
+2026-11-02 마감 검증: 빈/손상 세션 복구 오류, 모션 감소 분기, 33~39ms 카드 전환을 Galaxy에서 확인했다. 안정 API 36 영문 경로에서 최종 qualityGate와 debug APK·instrumentation 컴파일이 통과했으며 추적표 PENDING은 0개다.
+
+**현재 사용자가 정한 로컬 개발 범위의 PENDING 항목은 0개다.** 다만 DEVICE PARTIAL·POLICY COVERED를 완전한 기기 수용 통과로 바꾸지 않으며, 출시·외부 검수 제외 범위도 완료로 가장하지 않는다. 최신 상세 결과는 [후속 검증 기록](android-app/docs/FOLLOWUP-VALIDATION-2026-11-01.md)을 기준으로 한다.
 
 ---
 

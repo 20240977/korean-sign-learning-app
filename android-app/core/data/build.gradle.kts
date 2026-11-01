@@ -16,6 +16,15 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    buildTypes {
+        if (providers.gradleProperty("performanceTests").isPresent) {
+            create("benchmark") {
+                initWith(getByName("debug"))
+                matchingFallbacks += listOf("debug")
+            }
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

@@ -4,6 +4,7 @@ import android.database.sqlite.SQLiteDatabase
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -113,6 +114,30 @@ class ExceptionRegressionTest {
                 .isEmpty(),
         )
         assertEquals(64, model.state.value.library.cards.size)
+    }
+
+    @Test
+    fun emptyAndCorruptActiveSessionsShowRecoveryErrorWithoutCrash() {
+        listOf("[]", "{not-json").forEachIndexed { index, cardIdsJson ->
+            database().use { db ->
+                db.execSQL(
+                    "INSERT INTO study_session " +
+                        "(id, card_ids_json, current_index, status, started_at, completed_at) " +
+                        "VALUES (?, ?, 0, 'QUESTION', 1000, NULL)",
+                    arrayOf("corrupt-$index", cardIdsJson),
+                )
+            }
+
+            compose.runOnIdle { model.start() }
+            await { !model.state.value.busy && model.state.value.error != null }
+            compose
+                .onNodeWithText("Could not complete the action. Please retry.")
+                .performScrollTo()
+                .assertIsDisplayed()
+            assertEquals(Screen.WELCOME, model.state.value.navigation.screen)
+
+            database().use { db -> db.execSQL("DELETE FROM study_session WHERE id = ?", arrayOf("corrupt-$index")) }
+        }
     }
 
     @Test

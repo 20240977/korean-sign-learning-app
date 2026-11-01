@@ -236,7 +236,10 @@ private fun StudyPhoto(
         ActivePhoto(
             card,
             reveal,
-            Modifier.offset { IntOffset(visualDrag.roundToInt(), 0) }.then(rotated),
+            Modifier
+                .testTag(if (motionEnabled) "study-photo-motion" else "study-photo-reduced-motion")
+                .offset { IntOffset(visualDrag.roundToInt(), 0) }
+                .then(rotated),
             { width = it },
             answer,
         )

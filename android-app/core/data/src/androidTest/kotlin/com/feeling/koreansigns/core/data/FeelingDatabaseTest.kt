@@ -2,8 +2,10 @@ package com.feeling.koreansigns.core.data
 
 import android.content.Context
 import androidx.room.Room
+import androidx.room.withTransaction
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.feeling.koreansigns.core.data.db.CardProgressEntity
 import com.feeling.koreansigns.core.data.db.ContentCardEntity
 import com.feeling.koreansigns.core.data.db.FeelingDatabase
 import com.feeling.koreansigns.core.data.db.toDomain
@@ -15,9 +17,13 @@ import com.feeling.koreansigns.core.domain.SessionAnswer
 import com.feeling.koreansigns.core.domain.SessionId
 import com.feeling.koreansigns.core.domain.SessionStage
 import com.feeling.koreansigns.core.domain.StudySession
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.take
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -98,6 +104,57 @@ class FeelingDatabaseTest {
             assertEquals(1, progressDao.get("exit")?.seenCount)
         }
 
+    @Test
+    fun deletingCardRemovesOrphanProgressFromObservedReviewData() =
+        runTest {
+            database.contentDao().upsertCards(listOf(card("exit")))
+            database.progressDao().upsert(progress("exit", seenCount = 2))
+            assertEquals(
+                listOf("exit"),
+                database
+                    .progressDao()
+                    .observeAll()
+                    .first()
+                    .map { it.cardId },
+            )
+
+            database.contentDao().deleteAll()
+
+            assertEquals(emptyList<CardProgressEntity>(), database.progressDao().observeAll().first())
+        }
+
+    @Test
+    fun progressFlowEmitsOnlyTheCommittedTransactionState() =
+        runTest {
+            database.contentDao().upsertCards(listOf(card("exit")))
+            database.progressDao().upsert(progress("exit", seenCount = 0))
+            val initialEmission = CompletableDeferred<Unit>()
+            val adapter =
+                RoomLearningProgressAdapter(
+                    database = database,
+                    progressDao = database.progressDao(),
+                    sessionDao = database.sessionDao(),
+                    clock = { 2_000L },
+                )
+            val emissions =
+                async {
+                    adapter
+                        .observeProgress()
+                        .onEach { initialEmission.complete(Unit) }
+                        .take(2)
+                        .toList()
+                }
+            initialEmission.await()
+
+            database.withTransaction {
+                database.progressDao().upsert(progress("exit", seenCount = 1))
+                database.progressDao().upsert(progress("exit", seenCount = 2))
+            }
+
+            val observed = emissions.await()
+            assertEquals(listOf(0, 2), observed.map { rows -> rows.sumOf { it.seenCount } })
+        }
+
     private fun card(id: String) =
         ContentCardEntity(
             id = id,
@@ -109,4 +166,17 @@ class FeelingDatabaseTest {
             contentVersion = 1,
             published = true,
         )
+
+    private fun progress(
+        id: String,
+        seenCount: Int,
+    ) = CardProgressEntity(
+        cardId = id,
+        lastAnswer = RecallAnswer.NOT_YET.name,
+        seenCount = seenCount,
+        mastered = false,
+        favorite = false,
+        lastSeenAtMillis = 1_000L,
+        favoritedAtMillis = null,
+    )
 }

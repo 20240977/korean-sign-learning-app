@@ -18,6 +18,7 @@ import com.feeling.koreansigns.core.domain.PersistAnswerResult
 import com.feeling.koreansigns.core.domain.RecallAnswer
 import com.feeling.koreansigns.core.domain.StudyConflict
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -32,9 +33,11 @@ class RoomLearningProgressAdapter
         private val clock: ClockPort,
     ) : LearningProgressPort {
         override fun observeProgress(): Flow<List<CardProgress>> =
-            progressDao.observeAll().map { rows ->
-                rows.map { it.toDomain() }
-            }
+            progressDao
+                .observeAll()
+                .map { rows ->
+                    rows.map { it.toDomain() }
+                }.distinctUntilChanged()
 
         override suspend fun recordAnswer(command: PersistAnswerCommand): PersistAnswerResult =
             database.withTransaction {

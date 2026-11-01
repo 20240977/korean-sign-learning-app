@@ -35,7 +35,7 @@ This is a coverage inventory, not a 115-test pass report. POLICY COVERED means a
 | TC-REV-005 | favorite true | answer 변경 | favorite 유지 | DEVICE VERIFIED | AnalyticsIntegrationTest: favorite remains selected through three answer corrections; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-REV-006 | 같은 카드 재학습 | Recent 관찰 | 한 항목이 맨 앞으로 이동 | POLICY COVERED | LearningPoliciesTest (JVM; not end-to-end acceptance) |
 | TC-REV-007 | Recent 101개 | 새 카드 추가 | 가장 오래된 1개 제거 | POLICY COVERED | LearningPoliciesTest (JVM; not end-to-end acceptance) |
-| TC-REV-008 | 삭제된 카드 진행 기록 | Review 관찰 | UI 목록에서 제외, crash 없음 | PENDING | LearningPoliciesTest / LearningServiceTest; UI evidence pending |
+| TC-REV-008 | 삭제된 카드 진행 기록 | Review 관찰 | UI 목록에서 제외, crash 없음 | DEVICE PARTIAL | FeelingDatabaseTest: deleting a content card cascades its progress and removes it from observed review data without failure; Galaxy S25+, 2026-11-01. Full Review composable rendering was not exercised. |
 | TC-REV-009 | Not yet 0개 | Review 탭 | 정확한 빈 상태 | DEVICE VERIFIED | RemainingUiAcceptanceTest: empty NOT_YET filter renders the exact empty state; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-REV-010 | Favorites 0개 | Favorites 탭 | 정확한 빈 상태 | DEVICE VERIFIED | RemainingUiAcceptanceTest: empty FAVORITES filter renders the exact empty state; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-STA-001 | ACTIVE/STUDY | 판정 | ACTIVE/REVEAL | DEVICE VERIFIED | buttonsCompleteFiveCardsAndRecreationPreservesSummary: question to reveal; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md |
@@ -47,7 +47,7 @@ This is a coverage inventory, not a 115-test pass report. POLICY COVERED means a
 | TC-STA-007 | 앱 회전 | 복원 | 동일 카드·인덱스, 중복 이벤트 없음 | DEVICE PARTIAL | DeviceRegressionTest: summary and selected review card survive Activity recreation; active-question event de-duplication is not directly counted. |
 | TC-STA-008 | 프로세스 종료 | 재생성 | 저장된 답변 유지 | DEVICE VERIFIED | ProcessRestartTest: separate runs around actual force-stop preserve committed answer/favorite/session; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md |
 | TC-STA-009 | 마지막 Next 더블 탭 | 처리 | summary 한 번, 완료 이벤트 한 번 | DEVICE VERIFIED | AnalyticsIntegrationTest: three final advance commands produce one completion event; Galaxy S25+ and API 26 emulator, 2026-11-01 |
-| TC-STA-010 | 빈/손상 session 카드 목록 | 로드 | 복구 오류 화면, crash 없음 | PENDING | StudySessionTest / DeviceRegressionTest; OS lifecycle evidence pending |
+| TC-STA-010 | 빈/손상 session 카드 목록 | 로드 | 복구 오류 화면, crash 없음 | DEVICE VERIFIED | ExceptionRegressionTest: empty and malformed active-session decks show the recovery error while the app remains on the current screen; Galaxy S25+, 2026-11-01 |
 | TC-AUD-001 | Typecast/Gemini 모두 있음, Typecast 선택 | 재생 | Typecast | DEVICE VERIFIED | everyPackagedRecordingStartsWithoutFallback: all 76 sources start with requested provider; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md |
 | TC-AUD-002 | Typecast 없음, Gemini 있음, Typecast 선택 | 재생 | Gemini fallback | POLICY COVERED | LearningPoliciesTest (JVM; not end-to-end acceptance) |
 | TC-AUD-003 | Gemini 있음, Gemini 선택 | 재생 | Gemini | DEVICE VERIFIED | everyPackagedRecordingStartsWithoutFallback: Gemini sources start as Gemini; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md |
@@ -90,9 +90,9 @@ This is a coverage inventory, not a 115-test pass report. POLICY COVERED means a
 | TC-DB-002 | seed 중 종료 | 재실행 | 트랜잭션 롤백 후 재시도 | DEVICE VERIFIED | ContentPackImporterTest: injected seed failure rolls back all rows and retry succeeds; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-DB-003 | 같은 contentVersion | 실행 | 중복 seed 없음 | DEVICE VERIFIED | ContentPackImporterTest: repeated same-version seed returns false without duplication; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md |
 | TC-DB-004 | v1 DB | v2 migration | 진행 데이터 유지 | DEVICE VERIFIED | DatabaseMigrationTest: v1 to v2 retains seen count and favorite; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md |
-| TC-DB-005 | migration 실패 | 실행 | 데이터 파괴 없이 오류 보고 | PENDING | core/data/src/androidTest; latest content-v2 run pending |
+| TC-DB-005 | migration 실패 | 실행 | 데이터 파괴 없이 오류 보고 | DEVICE VERIFIED | DatabaseMigrationTest: a missing v1-to-v2 migration reports failure while the v1 card row remains readable; Galaxy S25+, 2026-11-01 |
 | TC-DB-006 | answer 동시 요청 | 저장 | unique key로 한 행 | DEVICE VERIFIED | FeelingDatabaseTest and AnalyticsIntegrationTest: repeated answer writes retain one row; Galaxy S25+ and API 26 emulator, 2026-11-01 |
-| TC-DB-007 | Flow 관찰 중 transaction | commit | 완료 상태만 한 번 방출 | PENDING | core/data/src/androidTest; latest content-v2 run pending |
+| TC-DB-007 | Flow 관찰 중 transaction | commit | 완료 상태만 한 번 방출 | DEVICE VERIFIED | FeelingDatabaseTest: progress observation suppresses duplicate invalidations and exposes only the committed transaction state; Galaxy S25+, 2026-11-01 |
 | TC-DB-008 | DataStore 손상 | 읽기 | 안전 기본값과 복구 경로 | DEVICE VERIFIED | PreferencesUserSettingsAdapterTest.corruptedPreferencesAreReplacedAndRemainWritable; actual malformed preferences, defaults and subsequent write; Galaxy S25+, 2026-10-31 |
 | TC-DB-009 | 디스크 부족 | 답변 저장 | 실패 표시, advance 안 함 | DEVICE PARTIAL | ExceptionRegressionTest and AnalyticsIntegrationTest inject an SQLite write abort, show error, retain the question and retry once; actual full-disk exhaustion was not induced. |
 | TC-DB-010 | 사용자 초기화 | 콘텐츠 조회 | 64장 유지 | DEVICE VERIFIED | ExceptionRegressionTest: reset retry clears progress and retains 64 content cards; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md |
@@ -107,12 +107,12 @@ This is a coverage inventory, not a 115-test pass report. POLICY COVERED means a
 | TC-UI-009 | TalkBack | Reveal | 한국어·의미·버튼 순서 정확 | DEVICE PARTIAL | TalkBackIntegrationTest with real touch exploration: autoplay suppressed and Korean plus named pronunciation control exposed; full manual speech order traversal remains subjective. |
 | TC-UI-010 | 스와이프 불가 | 버튼만 사용 | 세션 완료 | DEVICE VERIFIED | buttonsCompleteFiveCardsAndRecreationPreservesSummary: five cards completed using buttons; Galaxy S25+, 2026-10-30, see DEVICE-VALIDATION-2026-10-30.md |
 | TC-UI-011 | 색각 이상 | 판정 상태 | 텍스트·아이콘으로 구분 | DEVICE VERIFIED | DeviceRegressionTest: every answer state remains distinguishable by explicit I KNOW or NOT YET text and check/cross symbols; Galaxy S25+ and API 26 emulator, 2026-11-01 |
-| TC-UI-012 | 모션 감소 | 카드 판정 | 회전 없이 짧은 전환 | PENDING | DeviceRegressionTest; screenshot and TalkBack execution pending |
+| TC-UI-012 | 모션 감소 | 카드 판정 | 회전 없이 짧은 전환 | DEVICE VERIFIED | DeviceRegressionTest: animator scale 0 selects the no-rotation card branch and a physical swipe still records I_KNOW; Galaxy S25+, 2026-11-01 |
 | TC-UI-013 | 시스템 gesture nav | 하단 CTA | inset과 겹치지 않음 | DEVICE PARTIAL | Galaxy S25+ gesture-navigation runs reached and pressed bottom CTAs across onboarding, learning and settings; inset geometry was not numerically measured. |
 | TC-UI-014 | 태블릿 | 화면 | 최대 폭 중앙 정렬 | DEVICE PARTIAL | ViewportRegressionTest: 4 logical sizes x 3 locales x 2 font scales plus 360x640 long pseudo RTL; Welcome/Settings/Study/Reveal controls reachable. Not all screens or physical tablet hardware. |
 | TC-UI-015 | ja/zh 긴 문구 | Settings | 겹침 없음 | DEVICE PARTIAL | ViewportRegressionTest: 4 logical sizes x 3 locales x 2 font scales plus 360x640 long pseudo RTL; Welcome/Settings/Study/Reveal controls reachable. Not all screens or physical tablet hardware. |
 | TC-NFR-001 | 기준 기기 cold start | 측정 | 3초 내 상호작용 | DEVICE VERIFIED | Macrobenchmark coldStartup: 5 iterations, full display median 236.7 ms, max 768.1 ms; Galaxy S25+, non-debuggable unminified local benchmark variant, 2026-10-31 |
-| TC-NFR-002 | 카드 전환 | Macrobenchmark | 300ms 내 완료, 심각한 jank 없음 | PENDING | DeviceRegressionTest / startup diagnostics; measured acceptance pending |
+| TC-NFR-002 | 카드 전환 | Macrobenchmark | 300ms 내 완료, 심각한 jank 없음 | DEVICE VERIFIED | Macrobenchmark with required Baseline Profile: five card transitions completed in 33/36/36/37/39 ms; frame CPU P95 24.6 ms and overrun P95 18.6 ms with no severe stall; Galaxy S25+, 2026-11-01 |
 | TC-NFR-003 | 20장 세션 | 반복 | OOM 없음 | DEVICE VERIFIED | LifecycleStressTest and ExtendedSessionTest: 640 card-detail displays, ten recreations and three 20-card sessions complete without OOM; Galaxy S25+ and API 26 emulator, 2026-11-01 |
 | TC-NFR-004 | 저메모리 kill | 복원 | 기록 손실 없음 | DEVICE PARTIAL | Background am kill followed by record recovery passed; actual RAM-pressure kill not reproduced; EXCEPTION-VALIDATION-2026-10-30.md |
 | TC-NFR-005 | 비행기 모드 | 전체 흐름 | 성공 | DEVICE PARTIAL | Airplane mode with Wi-Fi off: five-card session, review/favorites and 76 recording starts passed; not every screen/state; EXCEPTION-VALIDATION-2026-10-30.md |

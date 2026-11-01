@@ -14,6 +14,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -69,5 +70,40 @@ class DatabaseMigrationTest {
                 migrated.close()
                 context.deleteDatabase(name)
             }
+        }
+
+    @Test
+    fun missingMigrationReportsFailureWithoutDestroyingVersionOneData() =
+        runTest {
+            val context = ApplicationProvider.getApplicationContext<Context>()
+            val name = "failed-migration-${System.nanoTime()}.db"
+            val file = context.getDatabasePath(name)
+            file.parentFile?.mkdirs()
+            SQLiteDatabase.openOrCreateDatabase(file, null).use { old ->
+                old.execSQL(
+                    "CREATE TABLE IF NOT EXISTS content_card " +
+                        "(id TEXT NOT NULL PRIMARY KEY, korean TEXT NOT NULL, romanization TEXT NOT NULL, " +
+                        "category_id TEXT NOT NULL, sort_order INTEGER NOT NULL, image_asset TEXT NOT NULL, " +
+                        "content_version INTEGER NOT NULL, published INTEGER NOT NULL)",
+                )
+                old.execSQL(
+                    "INSERT INTO content_card VALUES " +
+                        "('exit', '출구', 'chul-gu', 'TRANSPORT', 0, 'exit.jpg', 1, 1)",
+                )
+                old.version = 1
+            }
+
+            val incompatible = Room.databaseBuilder(context, FeelingDatabase::class.java, name).build()
+            val failure = runCatching { incompatible.openHelper.writableDatabase }.exceptionOrNull()
+            incompatible.close()
+
+            assertTrue(failure is IllegalStateException)
+            SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READONLY).use { preserved ->
+                preserved.rawQuery("SELECT korean FROM content_card WHERE id = 'exit'", null).use { cursor ->
+                    assertTrue(cursor.moveToFirst())
+                    assertEquals("출구", cursor.getString(0))
+                }
+            }
+            context.deleteDatabase(name)
         }
 }
