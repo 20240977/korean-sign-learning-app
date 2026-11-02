@@ -27,7 +27,7 @@ class LifecycleStressTest {
         val started = SystemClock.elapsedRealtime()
         repeat(10) {
             val cards = model.state.value.library.cards
-            assertEquals(64, cards.size)
+            assertEquals(100, cards.size)
             cards.forEach { card ->
                 compose.runOnUiThread { model.selectCard(card.content.id) }
                 compose.waitForIdle()

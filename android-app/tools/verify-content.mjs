@@ -26,7 +26,7 @@ export function validatePack(manifest, locales, rights, read, release = false) {
   demand(manifest.schemaVersion === 1, 'unsupported schema');
   demand(Number.isSafeInteger(manifest.contentVersion) && manifest.contentVersion > 0, 'invalid version');
   demand(JSON.stringify([...(manifest.locales ?? [])].sort())===JSON.stringify(['en','ja','ko','zh-Hans']), 'invalid locale registry');
-  demand(Array.isArray(manifest.cards) && manifest.cards.length === 64, 'expected 64 cards');
+  demand(Array.isArray(manifest.cards) && manifest.cards.length === 100, 'expected 100 cards');
   const ids = new Set(), orders = new Set(), counts = {}, files = [];
   for (const card of manifest.cards ?? []) {
     demand(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(card.id) && !ids.has(card.id), `duplicate/invalid ID: ${card.id}`);
@@ -68,12 +68,12 @@ export function validatePack(manifest, locales, rights, read, release = false) {
       if (release) demand(copy?.reviewStatus==='APPROVED', `unapproved translation ${locale}:${card.id}`);
     }
   }
-  for (const [category,count] of Object.entries({TRANSPORT:20,FOOD:20,STAY:17,DAILY:6,SAFETY:1})) {
+  for (const [category,count] of Object.entries({TRANSPORT:20,FOOD:20,STAY:20,DAILY:20,SAFETY:20})) {
     demand(counts[category]===count, `category count: ${category}`);
   }
   demand(Object.keys(counts).length===5, 'unknown category');
   for (const locale of ['en','ko','ja','zh-Hans']) {
-    demand(Object.keys(locales[locale]?.cards ?? {}).length===64, `locale count: ${locale}`);
+    demand(Object.keys(locales[locale]?.cards ?? {}).length===100, `locale count: ${locale}`);
     if (release) demand(locales[locale]?.reviewStatus==='APPROVED', `unapproved locale: ${locale}`);
   }
   const byPath = new Map((rights.assets ?? []).map(a=>[a.path,a]));
@@ -98,5 +98,5 @@ if (process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta
   const decoded = spawnSync(java,[path.join(tools,'DecodeImages.java'),...manifest.cards.map(c=>path.join(root,c.image.path))],{encoding:'utf8'});
   if (decoded.status!==0) throw new Error(`Image decode failed: ${decoded.error?.message ?? decoded.stderr}`);
   console.log(decoded.stdout.trim());
-  console.log(`Verified ${manifest.cards.length} cards, 256 translations, ${manifest.cards.flatMap(c=>c.audio).length} audio files (${process.argv.includes('--release')?'release':'development'}).`);
+  console.log(`Verified ${manifest.cards.length} cards, 400 translations, ${manifest.cards.flatMap(c=>c.audio).length} audio files (${process.argv.includes('--release')?'release':'development'}).`);
 }

@@ -186,6 +186,6 @@ class ContentPackImporter
         }
 
         private companion object {
-            const val CARD_COUNT = 64
+            const val CARD_COUNT = 100
         }
     }

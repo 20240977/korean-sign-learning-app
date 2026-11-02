@@ -840,6 +840,438 @@
       "source": "assets/audio/typecast/luggage-storage.mp3",
       "status": "UNVERIFIED",
       "evidence": null
+    },
+    {
+      "path": "images/guesthouse.jpg",
+      "source": "assets/generated/travel/guesthouse.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/guesthouse.wav",
+      "source": "assets/audio/korean/guesthouse.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/front-desk.jpg",
+      "source": "assets/generated/travel/front-desk.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/front-desk.wav",
+      "source": "assets/audio/korean/front-desk.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/museum.jpg",
+      "source": "assets/generated/travel/museum.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/museum.wav",
+      "source": "assets/audio/korean/museum.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/bank.jpg",
+      "source": "assets/generated/travel/bank.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/bank.wav",
+      "source": "assets/audio/korean/bank.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/currency-exchange.jpg",
+      "source": "assets/generated/travel/currency-exchange.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/currency-exchange.wav",
+      "source": "assets/audio/korean/currency-exchange.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/post-office.jpg",
+      "source": "assets/generated/travel/post-office.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/post-office.wav",
+      "source": "assets/audio/korean/post-office.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/supermarket.jpg",
+      "source": "assets/generated/travel/supermarket.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/supermarket.wav",
+      "source": "assets/audio/korean/supermarket.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/laundromat.jpg",
+      "source": "assets/generated/travel/laundromat.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/laundromat.wav",
+      "source": "assets/audio/korean/laundromat.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/hair-salon.jpg",
+      "source": "assets/generated/travel/hair-salon.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/hair-salon.wav",
+      "source": "assets/audio/korean/hair-salon.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/bakery.jpg",
+      "source": "assets/generated/travel/bakery.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/bakery.wav",
+      "source": "assets/audio/korean/bakery.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/bookstore.jpg",
+      "source": "assets/generated/travel/bookstore.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/bookstore.wav",
+      "source": "assets/audio/korean/bookstore.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/hospital.jpg",
+      "source": "assets/generated/travel/hospital.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/hospital.wav",
+      "source": "assets/audio/korean/hospital.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/dental-clinic.jpg",
+      "source": "assets/generated/travel/dental-clinic.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/dental-clinic.wav",
+      "source": "assets/audio/korean/dental-clinic.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/phone-store.jpg",
+      "source": "assets/generated/travel/phone-store.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/phone-store.wav",
+      "source": "assets/audio/korean/phone-store.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/duty-free.jpg",
+      "source": "assets/generated/travel/duty-free.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/duty-free.wav",
+      "source": "assets/audio/korean/duty-free.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/sale.jpg",
+      "source": "assets/generated/travel/sale.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/sale.wav",
+      "source": "assets/audio/korean/sale.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/closed-today.jpg",
+      "source": "assets/generated/travel/closed-today.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/closed-today.wav",
+      "source": "assets/audio/korean/closed-today.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/no-smoking.jpg",
+      "source": "assets/generated/travel/no-smoking.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/no-smoking.wav",
+      "source": "assets/audio/korean/no-smoking.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/no-entry.jpg",
+      "source": "assets/generated/travel/no-entry.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/no-entry.wav",
+      "source": "assets/audio/korean/no-entry.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/caution.jpg",
+      "source": "assets/generated/travel/caution.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/caution.wav",
+      "source": "assets/audio/korean/caution.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/danger.jpg",
+      "source": "assets/generated/travel/danger.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/danger.wav",
+      "source": "assets/audio/korean/danger.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/fire-extinguisher.jpg",
+      "source": "assets/generated/travel/fire-extinguisher.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/fire-extinguisher.wav",
+      "source": "assets/audio/korean/fire-extinguisher.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/evacuation-shelter.jpg",
+      "source": "assets/generated/travel/evacuation-shelter.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/evacuation-shelter.wav",
+      "source": "assets/audio/korean/evacuation-shelter.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/slippery.jpg",
+      "source": "assets/generated/travel/slippery.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/slippery.wav",
+      "source": "assets/audio/korean/slippery.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/watch-your-step.jpg",
+      "source": "assets/generated/travel/watch-your-step.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/watch-your-step.wav",
+      "source": "assets/audio/korean/watch-your-step.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/no-photos.jpg",
+      "source": "assets/generated/travel/no-photos.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/no-photos.wav",
+      "source": "assets/audio/korean/no-photos.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/no-parking.jpg",
+      "source": "assets/generated/travel/no-parking.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/no-parking.wav",
+      "source": "assets/audio/korean/no-parking.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/aed.jpg",
+      "source": "assets/generated/travel/aed.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/aed.wav",
+      "source": "assets/audio/korean/aed.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/police-box.jpg",
+      "source": "assets/generated/travel/police-box.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/police-box.wav",
+      "source": "assets/audio/korean/police-box.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/school-zone.jpg",
+      "source": "assets/generated/travel/school-zone.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/school-zone.wav",
+      "source": "assets/audio/korean/school-zone.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/crosswalk.jpg",
+      "source": "assets/generated/travel/crosswalk.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/crosswalk.wav",
+      "source": "assets/audio/korean/crosswalk.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/no-swimming.jpg",
+      "source": "assets/generated/travel/no-swimming.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/no-swimming.wav",
+      "source": "assets/audio/korean/no-swimming.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/under-construction.jpg",
+      "source": "assets/generated/travel/under-construction.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/under-construction.wav",
+      "source": "assets/audio/korean/under-construction.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/electric-shock.jpg",
+      "source": "assets/generated/travel/electric-shock.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/electric-shock.wav",
+      "source": "assets/audio/korean/electric-shock.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/push.jpg",
+      "source": "assets/generated/travel/push.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/push.wav",
+      "source": "assets/audio/korean/push.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "images/pull.jpg",
+      "source": "assets/generated/travel/pull.jpg",
+      "status": "UNVERIFIED",
+      "evidence": null
+    },
+    {
+      "path": "audio/legacy/pull.wav",
+      "source": "assets/audio/korean/pull.wav",
+      "status": "UNVERIFIED",
+      "evidence": null
     }
   ]
 }

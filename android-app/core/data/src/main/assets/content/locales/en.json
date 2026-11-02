@@ -321,6 +321,186 @@
       "meaning": "Luggage storage",
       "explanation": "A place to leave bags temporarily. Check the fee, opening hours and collection procedure.",
       "reviewStatus": "SELF_REVIEWED"
+    },
+    "guesthouse": {
+      "meaning": "Guesthouse",
+      "explanation": "Budget lodging, often with shared rooms or kitchens. Check in at the front desk or follow the posted instructions.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "front-desk": {
+      "meaning": "Front desk",
+      "explanation": "The reception counter of a hotel or lodging, used for check-in, check-out and questions.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "museum": {
+      "meaning": "Museum",
+      "explanation": "A museum entrance or direction sign. Check opening hours and closing days before visiting.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "bank": {
+      "meaning": "Bank",
+      "explanation": "A bank branch. Counters usually close in mid-afternoon on weekdays; ATMs may stay open longer.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "currency-exchange": {
+      "meaning": "Currency exchange",
+      "explanation": "A place to exchange foreign money for Korean won. Compare the posted rates before exchanging.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "post-office": {
+      "meaning": "Post office",
+      "explanation": "Send letters and parcels, including international mail. Look for the red post office sign.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "supermarket": {
+      "meaning": "Supermarket",
+      "explanation": "A grocery and household goods store, larger than a convenience store.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "laundromat": {
+      "meaning": "Laundromat",
+      "explanation": "A self-service laundry with coin or card machines; useful on longer trips.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "hair-salon": {
+      "meaning": "Hair salon",
+      "explanation": "A hair salon for cuts and styling. Some require a reservation.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "bakery": {
+      "meaning": "Bakery",
+      "explanation": "A shop selling bread and pastries, often with drinks for a quick breakfast.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "bookstore": {
+      "meaning": "Bookstore",
+      "explanation": "A shop selling books, maps and stationery.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "hospital": {
+      "meaning": "Hospital / clinic",
+      "explanation": "A hospital or clinic. In an emergency, call 119.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "dental-clinic": {
+      "meaning": "Dental clinic",
+      "explanation": "A dentist’s clinic for tooth pain or dental treatment.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "phone-store": {
+      "meaning": "Mobile phone shop",
+      "explanation": "A shop for phones, accessories, SIM cards and phone plans.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "duty-free": {
+      "meaning": "Duty-free shop",
+      "explanation": "A shop where eligible travellers buy goods without certain taxes. Bring your passport.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "sale": {
+      "meaning": "Sale",
+      "explanation": "Discounted prices. Check which items and dates the sale applies to.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "closed-today": {
+      "meaning": "Closed (day off)",
+      "explanation": "The shop is closed for the day or a regular holiday. Look for the reopening date.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "no-smoking": {
+      "meaning": "No smoking",
+      "explanation": "Smoking is not allowed here. Fines can apply, and many streets and building entrances are no-smoking areas.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "no-entry": {
+      "meaning": "No entry",
+      "explanation": "Do not enter. The area is restricted for safety or to staff only.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "caution": {
+      "meaning": "Caution",
+      "explanation": "A general warning: read the details below the word and proceed carefully.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "danger": {
+      "meaning": "Danger",
+      "explanation": "A strong warning about a serious hazard. Keep away from the marked area.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "fire-extinguisher": {
+      "meaning": "Fire extinguisher",
+      "explanation": "Shows where a fire extinguisher is kept. In a fire, call 119.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "evacuation-shelter": {
+      "meaning": "Evacuation shelter",
+      "explanation": "A designated shelter for emergencies such as air raids or disasters, often in a basement or subway station.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "slippery": {
+      "meaning": "Caution: slippery",
+      "explanation": "The floor or ground may be slippery, especially when wet or icy.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "watch-your-step": {
+      "meaning": "Watch your step",
+      "explanation": "There is a step, gap or uneven surface ahead. Look down as you walk.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "no-photos": {
+      "meaning": "No photography",
+      "explanation": "Taking photos or videos is not allowed here, common in museums, shops and secure areas.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "no-parking": {
+      "meaning": "No parking",
+      "explanation": "Vehicles must not park here; towing or fines may apply.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "aed": {
+      "meaning": "AED (defibrillator)",
+      "explanation": "An automated external defibrillator for cardiac emergencies. Call 119 and follow the voice instructions.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "police-box": {
+      "meaning": "Police box",
+      "explanation": "A small local police station where you can report a problem or ask for help. In an emergency, call 112.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "school-zone": {
+      "meaning": "Children’s protection zone",
+      "explanation": "A school zone with a lower speed limit, usually 30 km/h, and strict traffic enforcement.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "crosswalk": {
+      "meaning": "Pedestrian crossing",
+      "explanation": "A marked place to cross the road. Wait for the green signal and check for turning vehicles.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "no-swimming": {
+      "meaning": "No swimming",
+      "explanation": "Swimming is not allowed because of currents, depth or other hazards.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "under-construction": {
+      "meaning": "Under construction",
+      "explanation": "Construction work is in progress. Follow detours and keep out of the fenced area.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "electric-shock": {
+      "meaning": "Danger of electric shock",
+      "explanation": "Electrical equipment is nearby. Do not touch it or open the cover.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "push": {
+      "meaning": "Push",
+      "explanation": "Push the door to open it.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "pull": {
+      "meaning": "Pull",
+      "explanation": "Pull the door toward you to open it.",
+      "reviewStatus": "SELF_REVIEWED"
     }
   }
 }

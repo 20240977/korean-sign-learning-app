@@ -318,5 +318,185 @@
     "id": "luggage-storage",
     "source": "SRS section 5.2",
     "categoryId": "DAILY"
+  },
+  {
+    "id": "guesthouse",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "STAY"
+  },
+  {
+    "id": "front-desk",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "STAY"
+  },
+  {
+    "id": "museum",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "STAY"
+  },
+  {
+    "id": "bank",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "DAILY"
+  },
+  {
+    "id": "currency-exchange",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "DAILY"
+  },
+  {
+    "id": "post-office",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "DAILY"
+  },
+  {
+    "id": "supermarket",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "DAILY"
+  },
+  {
+    "id": "laundromat",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "DAILY"
+  },
+  {
+    "id": "hair-salon",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "DAILY"
+  },
+  {
+    "id": "bakery",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "DAILY"
+  },
+  {
+    "id": "bookstore",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "DAILY"
+  },
+  {
+    "id": "hospital",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "DAILY"
+  },
+  {
+    "id": "dental-clinic",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "DAILY"
+  },
+  {
+    "id": "phone-store",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "DAILY"
+  },
+  {
+    "id": "duty-free",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "DAILY"
+  },
+  {
+    "id": "sale",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "DAILY"
+  },
+  {
+    "id": "closed-today",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "DAILY"
+  },
+  {
+    "id": "no-smoking",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "SAFETY"
+  },
+  {
+    "id": "no-entry",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "SAFETY"
+  },
+  {
+    "id": "caution",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "SAFETY"
+  },
+  {
+    "id": "danger",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "SAFETY"
+  },
+  {
+    "id": "fire-extinguisher",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "SAFETY"
+  },
+  {
+    "id": "evacuation-shelter",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "SAFETY"
+  },
+  {
+    "id": "slippery",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "SAFETY"
+  },
+  {
+    "id": "watch-your-step",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "SAFETY"
+  },
+  {
+    "id": "no-photos",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "SAFETY"
+  },
+  {
+    "id": "no-parking",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "SAFETY"
+  },
+  {
+    "id": "aed",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "SAFETY"
+  },
+  {
+    "id": "police-box",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "SAFETY"
+  },
+  {
+    "id": "school-zone",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "SAFETY"
+  },
+  {
+    "id": "crosswalk",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "SAFETY"
+  },
+  {
+    "id": "no-swimming",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "SAFETY"
+  },
+  {
+    "id": "under-construction",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "SAFETY"
+  },
+  {
+    "id": "electric-shock",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "SAFETY"
+  },
+  {
+    "id": "push",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "SAFETY"
+  },
+  {
+    "id": "pull",
+    "source": "Expansion 2026-11-02",
+    "categoryId": "SAFETY"
   }
 ]

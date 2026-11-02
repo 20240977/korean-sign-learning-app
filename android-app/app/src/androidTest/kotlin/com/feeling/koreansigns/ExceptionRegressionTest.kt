@@ -113,7 +113,7 @@ class ExceptionRegressionTest {
             model.state.value.library.progress
                 .isEmpty(),
         )
-        assertEquals(64, model.state.value.library.cards.size)
+        assertEquals(100, model.state.value.library.cards.size)
     }
 
     @Test

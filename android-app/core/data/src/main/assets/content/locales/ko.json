@@ -321,6 +321,186 @@
       "meaning": "짐보관",
       "explanation": "짐을 잠시 맡기는 곳입니다. 요금, 운영 시간, 찾는 방법을 확인하세요.",
       "reviewStatus": "SELF_REVIEWED"
+    },
+    "guesthouse": {
+      "meaning": "게스트하우스",
+      "explanation": "공용 공간이 있는 경우가 많은 저렴한 숙소입니다. 안내에 따라 체크인하세요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "front-desk": {
+      "meaning": "프런트",
+      "explanation": "호텔이나 숙소의 접수 창구입니다. 체크인·체크아웃과 문의를 할 수 있어요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "museum": {
+      "meaning": "박물관",
+      "explanation": "박물관 입구나 방향을 알려 줍니다. 방문 전 관람 시간과 휴관일을 확인하세요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "bank": {
+      "meaning": "은행",
+      "explanation": "은행 지점입니다. 창구는 평일 오후 일찍 닫는 경우가 많아요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "currency-exchange": {
+      "meaning": "환전소",
+      "explanation": "외화를 원화로 바꿀 수 있는 곳입니다. 환율을 비교해 보세요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "post-office": {
+      "meaning": "우체국",
+      "explanation": "편지와 소포를 보낼 수 있고 국제우편도 가능합니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "supermarket": {
+      "meaning": "마트",
+      "explanation": "편의점보다 큰 식료품·생활용품 가게입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "laundromat": {
+      "meaning": "빨래방",
+      "explanation": "동전이나 카드로 쓰는 셀프 세탁소입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "hair-salon": {
+      "meaning": "미용실",
+      "explanation": "머리를 자르거나 손질하는 곳입니다. 예약이 필요한 곳도 있어요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "bakery": {
+      "meaning": "빵집",
+      "explanation": "빵과 과자를 파는 가게로, 간단한 아침 식사에도 좋아요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "bookstore": {
+      "meaning": "서점",
+      "explanation": "책과 지도, 문구를 파는 가게입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "hospital": {
+      "meaning": "병원",
+      "explanation": "병원이나 의원입니다. 응급 상황에는 119에 전화하세요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "dental-clinic": {
+      "meaning": "치과",
+      "explanation": "이가 아프거나 치료가 필요할 때 가는 곳입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "phone-store": {
+      "meaning": "휴대폰",
+      "explanation": "휴대폰과 액세서리, 유심, 요금제를 다루는 가게입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "duty-free": {
+      "meaning": "면세점",
+      "explanation": "여행객이 일부 세금 없이 살 수 있는 가게입니다. 여권을 챙기세요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "sale": {
+      "meaning": "세일",
+      "explanation": "할인 중이라는 뜻입니다. 대상 상품과 기간을 확인하세요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "closed-today": {
+      "meaning": "휴무",
+      "explanation": "오늘 쉬거나 정기 휴일이라는 뜻입니다. 다시 여는 날을 확인하세요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "no-smoking": {
+      "meaning": "금연",
+      "explanation": "이곳에서는 담배를 피울 수 없습니다. 과태료가 부과될 수 있어요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "no-entry": {
+      "meaning": "출입금지",
+      "explanation": "들어가면 안 되는 곳입니다. 안전이나 관계자 전용을 이유로 막아 둔 구역이에요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "caution": {
+      "meaning": "주의",
+      "explanation": "조심하라는 일반적인 경고입니다. 아래 설명을 확인하세요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "danger": {
+      "meaning": "위험",
+      "explanation": "심각한 위험을 알리는 강한 경고입니다. 가까이 가지 마세요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "fire-extinguisher": {
+      "meaning": "소화기",
+      "explanation": "소화기가 있는 곳을 알려 줍니다. 불이 나면 119에 전화하세요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "evacuation-shelter": {
+      "meaning": "대피소",
+      "explanation": "재난 같은 비상시에 피하는 지정 장소로, 지하나 지하철역에 많습니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "slippery": {
+      "meaning": "미끄럼 주의",
+      "explanation": "바닥이 미끄러울 수 있어요. 젖거나 얼었을 때 특히 조심하세요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "watch-your-step": {
+      "meaning": "발밑 주의",
+      "explanation": "계단이나 틈, 울퉁불퉁한 곳이 있으니 발밑을 보세요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "no-photos": {
+      "meaning": "촬영금지",
+      "explanation": "사진이나 영상을 찍으면 안 되는 곳입니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "no-parking": {
+      "meaning": "주차금지",
+      "explanation": "이곳에 차를 세우면 안 됩니다. 견인되거나 과태료를 낼 수 있어요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "aed": {
+      "meaning": "자동심장충격기",
+      "explanation": "심장이 멈춘 응급 상황에서 쓰는 기기입니다. 119에 전화하고 음성 안내를 따르세요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "police-box": {
+      "meaning": "파출소",
+      "explanation": "도움을 요청하거나 신고할 수 있는 작은 경찰 시설입니다. 긴급할 때는 112에 전화하세요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "school-zone": {
+      "meaning": "어린이 보호구역",
+      "explanation": "학교 주변 구역으로 제한 속도가 낮고(보통 30km/h) 단속이 엄격합니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "crosswalk": {
+      "meaning": "횡단보도",
+      "explanation": "길을 건너는 곳입니다. 초록불을 기다리고 회전하는 차를 조심하세요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "no-swimming": {
+      "meaning": "수영금지",
+      "explanation": "물살이나 깊이 때문에 위험하니 수영하면 안 됩니다.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "under-construction": {
+      "meaning": "공사중",
+      "explanation": "공사가 진행 중입니다. 우회로를 이용하고 울타리 안에 들어가지 마세요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "electric-shock": {
+      "meaning": "감전주의",
+      "explanation": "전기 설비가 있으니 만지거나 덮개를 열지 마세요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "push": {
+      "meaning": "미세요",
+      "explanation": "문을 밀어서 여세요.",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "pull": {
+      "meaning": "당기세요",
+      "explanation": "문을 몸 쪽으로 당겨서 여세요.",
+      "reviewStatus": "SELF_REVIEWED"
     }
   }
 }

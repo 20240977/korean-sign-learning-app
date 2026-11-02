@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { additionalCards } from './additional-cards.mjs';
+import { expansionCards } from './expansion-cards.mjs';
 import { koreanCardExplanations, koreanUiCopy } from './korean-copy.mjs';
 import { uiCopy } from './ui-copy.mjs';
 import { cardCorrections, contentReview, reviewedUiCopy } from './reviewed-copy.mjs';
@@ -73,6 +74,16 @@ for (const [id,korean,romanization,en,note,ja,jaNote,zh,zhNote] of additionalCar
   cards.push({ id,korean,romanization,categoryId: ['cafe','jontong-market','luggage-storage'].includes(id) ? 'DAILY' : 'STAY',
     sortOrder: cards.length,image,audio });
 }
+for (const [id,categoryId,korean,romanization,en,note,ja,jaNote,zh,zhNote,koNote] of expansionCards) {
+  const imageSource = `assets/generated/travel/${id}.jpg`;
+  const audioSource = `assets/audio/korean/${id}.wav`;
+  const image = { ...saveAsset(`images/${id}.jpg`, fs.readFileSync(path.join(root, imageSource)), imageSource), mimeType: 'image/jpeg' };
+  const legacy = { provider: 'LEGACY', mimeType: 'audio/wav',
+    ...saveAsset(`audio/legacy/${id}.wav`, fs.readFileSync(path.join(root, audioSource)), audioSource) };
+  translation(id,'en',en,note); translation(id,'ja',ja,jaNote); translation(id,'zh-Hans',zh,zhNote);
+  translation(id,'ko',korean,koNote);
+  cards.push({ id,korean,romanization,categoryId,sortOrder: cards.length,image,audio: [legacy] });
+}
 function json(relative, value) {
   const target = path.join(destination,relative);
   fs.mkdirSync(path.dirname(target),{recursive:true});
@@ -104,5 +115,5 @@ delete koreanUi['Translations and commercial asset rights are awaiting review. N
 json('ui/ko.json', koreanUi);
 json('rights/manifest.json',{status:'UNVERIFIED',assets:rights});
 json('review.json', contentReview);
-json('source-map.json',cards.map(card=>({id:card.id,source:source.cards.some(c=>c.id===card.id)?'HTML':'SRS section 5.2',categoryId:card.categoryId})));
+json('source-map.json',cards.map(card=>({id:card.id,source:source.cards.some(c=>c.id===card.id)?'HTML':expansionCards.some(c=>c[0]===card.id)?'Expansion 2026-11-02':'SRS section 5.2',categoryId:card.categoryId})));
 console.log(`Exported ${cards.length} AI self-reviewed development cards. Commercial rights remain unverified.`);

@@ -38,10 +38,10 @@ class PackSelectionTest {
                 assertEquals("dakgalbi", food.first().value)
                 assertEquals("bibimbap", food.last().value)
                 assertEquals(true, food.all { id -> cards.single { it.id == id }.category == CategoryId.FOOD })
-                assertEquals(
-                    listOf(CardId("emergency")),
-                    SessionSelectionPolicy.select(cards, SessionSize.EXTENDED, CategoryId.SAFETY),
-                )
+                val safety = SessionSelectionPolicy.select(cards, SessionSize.EXTENDED, CategoryId.SAFETY)
+                assertEquals(20, safety.size)
+                assertEquals(CardId("emergency"), safety.first())
+                assertEquals(true, safety.all { id -> cards.single { it.id == id }.category == CategoryId.SAFETY })
                 val interests = setOf(CategoryId.FOOD, CategoryId.TRANSPORT)
                 val first =
                     SessionSelectionPolicy.select(

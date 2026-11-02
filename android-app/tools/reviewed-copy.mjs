@@ -1,7 +1,7 @@
 // AI self-review requested by the user. This is not native-speaker or asset-rights approval.
 export const contentReview = {
   status: 'SELF_REVIEWED', reviewer: 'AI assistant', reviewedOn: '2026-11-02',
-  contentVersion: 7, cardCount: 64, translationCount: 256,
+  contentVersion: 8, cardCount: 100, translationCount: 400,
   scope: ['meaning', 'explanation', 'terminology', 'UI copy', 'placeholders', 'language labels'],
   limitations: ['No native-speaker review', 'No audio pronunciation listening review', 'No commercial asset-rights approval'],
 };
@@ -58,7 +58,7 @@ export const reviewedUiCopy = [
     '翻訳はAIによる自己検証済みです。素材の商用利用権は未確認のため、配布用ではありません。',
     '翻译已由AI自行校对。素材商业使用权尚未确认，不可分发。'],
   ['App {version} · Content pack {pack}', 'アプリ {version}・教材バージョン {pack}', '应用 {version} · 内容包 {pack}'],
-  ['64 signs · Offline pronunciation', '看板64枚・オフライン発音', '64个招牌 · 离线发音'],
+  ['100 signs · Offline pronunciation', '看板100枚・オフライン発音', '100个招牌 · 离线发音'],
   ["TODAY'S KOREA SET", '今日の韓国の看板', '今日韩国招牌'],
   ['You practiced {n} Korean signs.', '韓国の看板を{n}枚練習しました。', '你练习了{n}个韩国招牌。'],
   ['No accounts, ads or analytics transmission.', 'アカウント、広告、分析データの送信はありません。', '无需账号、无广告，不发送分析数据。'],

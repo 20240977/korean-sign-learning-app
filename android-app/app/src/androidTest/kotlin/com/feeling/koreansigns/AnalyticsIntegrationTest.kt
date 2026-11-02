@@ -55,6 +55,15 @@ class AnalyticsIntegrationTest {
                 assertEquals(1, it.getInt(0))
             }
         }
+        // SAFETY has 20 cards, so finish the 5-card set before repeating the final advance.
+        command { model.advance() }
+        while (model.state.value.study.session
+                ?.let { it.index < it.cardIds.lastIndex } == true
+        ) {
+            command { model.answer(RecallAnswer.NOT_YET) }
+            command { model.advance() }
+        }
+        command { model.answer(RecallAnswer.NOT_YET) }
         repeat(3) { command { model.advance() } }
         assertEquals(
             SessionStage.COMPLETED,

@@ -321,6 +321,186 @@
       "meaning": "行李寄存",
       "explanation": "临时存放行李的地方，请确认费用、营业时间和领取方式。",
       "reviewStatus": "SELF_REVIEWED"
+    },
+    "guesthouse": {
+      "meaning": "民宿",
+      "explanation": "经济型住宿，常有合住房间或共用厨房。请在前台或按照告示办理入住。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "front-desk": {
+      "meaning": "前台",
+      "explanation": "酒店或住宿处的接待台，可办理入住、退房和咨询。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "museum": {
+      "meaning": "博物馆",
+      "explanation": "博物馆入口或方向指示牌。参观前请确认开放时间和休馆日。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "bank": {
+      "meaning": "银行",
+      "explanation": "银行网点。柜台通常在工作日下午较早关闭，自动取款机可能开放更久。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "currency-exchange": {
+      "meaning": "货币兑换处",
+      "explanation": "可将外币兑换成韩元的地方。兑换前请比较公示汇率。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "post-office": {
+      "meaning": "邮局",
+      "explanation": "可寄送信件和包裹，包括国际邮件。红色邮局标志是识别要点。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "supermarket": {
+      "meaning": "超市",
+      "explanation": "比便利店更大的食品和日用品商店。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "laundromat": {
+      "meaning": "自助洗衣房",
+      "explanation": "投币或刷卡的自助洗衣店，适合较长的旅行。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "hair-salon": {
+      "meaning": "美发店",
+      "explanation": "提供剪发和造型的美发店，部分需要预约。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "bakery": {
+      "meaning": "面包店",
+      "explanation": "出售面包和糕点的店，常有饮品，适合简单早餐。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "bookstore": {
+      "meaning": "书店",
+      "explanation": "出售图书、地图和文具的商店。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "hospital": {
+      "meaning": "医院",
+      "explanation": "医院或诊所。紧急情况请拨打119。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "dental-clinic": {
+      "meaning": "牙科",
+      "explanation": "治疗牙痛或进行牙科治疗的诊所。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "phone-store": {
+      "meaning": "手机店",
+      "explanation": "销售手机、配件、SIM卡并办理套餐的商店。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "duty-free": {
+      "meaning": "免税店",
+      "explanation": "符合条件的旅客可免部分税款购物的商店，请携带护照。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "sale": {
+      "meaning": "打折",
+      "explanation": "商品正在打折，请确认适用的商品和日期。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "closed-today": {
+      "meaning": "休息",
+      "explanation": "店铺今天休息或为固定休息日，请留意恢复营业的日期。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "no-smoking": {
+      "meaning": "禁止吸烟",
+      "explanation": "此处禁止吸烟，违者可能被罚款。许多街道和建筑入口也禁止吸烟。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "no-entry": {
+      "meaning": "禁止入内",
+      "explanation": "请勿进入。该区域出于安全原因限制进入或仅限工作人员。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "caution": {
+      "meaning": "注意",
+      "explanation": "一般性警告，请阅读下方说明并小心通行。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "danger": {
+      "meaning": "危险",
+      "explanation": "提示严重危险的强烈警告，请远离标示区域。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "fire-extinguisher": {
+      "meaning": "灭火器",
+      "explanation": "指示灭火器的放置位置。发生火灾请拨打119。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "evacuation-shelter": {
+      "meaning": "避难所",
+      "explanation": "用于空袭或灾害等紧急情况的指定避难场所，常设在地下室或地铁站。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "slippery": {
+      "meaning": "小心地滑",
+      "explanation": "地面可能很滑，尤其是潮湿或结冰时。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "watch-your-step": {
+      "meaning": "小心脚下",
+      "explanation": "前方有台阶、缝隙或不平的地面，请注意脚下。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "no-photos": {
+      "meaning": "禁止拍照",
+      "explanation": "此处禁止拍照或录像，常见于博物馆、商店和安保区域。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "no-parking": {
+      "meaning": "禁止停车",
+      "explanation": "此处禁止停车，违者可能被拖车或罚款。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "aed": {
+      "meaning": "自动体外除颤器",
+      "explanation": "用于心脏骤停等紧急情况的设备。请拨打119并按照语音提示操作。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "police-box": {
+      "meaning": "派出所",
+      "explanation": "可以报案或求助的小型警察站。紧急情况请拨打112。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "school-zone": {
+      "meaning": "儿童保护区",
+      "explanation": "学校周边区域，限速较低（通常为30公里/小时），执法严格。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "crosswalk": {
+      "meaning": "人行横道",
+      "explanation": "用于过马路的标示位置。请等待绿灯，并注意转弯车辆。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "no-swimming": {
+      "meaning": "禁止游泳",
+      "explanation": "因水流、水深或其他危险，此处禁止游泳。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "under-construction": {
+      "meaning": "施工中",
+      "explanation": "正在施工，请按绕行路线通行，不要进入围挡区域。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "electric-shock": {
+      "meaning": "当心触电",
+      "explanation": "附近有电气设备，请勿触摸或打开盖子。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "push": {
+      "meaning": "推",
+      "explanation": "推门即可打开。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "pull": {
+      "meaning": "拉",
+      "explanation": "将门向自己方向拉开。",
+      "reviewStatus": "SELF_REVIEWED"
     }
   }
 }

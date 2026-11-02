@@ -67,7 +67,7 @@ class InterruptedResetTest {
                 .isEmpty(),
         )
         assertFalse(model.state.value.library.settings.analyticsConsent)
-        assertEquals(64, model.state.value.library.cards.size)
+        assertEquals(100, model.state.value.library.cards.size)
         compose.runOnIdle { model.start() }
         await { !model.state.value.busy && model.state.value.navigation.screen == Screen.STUDY }
     }

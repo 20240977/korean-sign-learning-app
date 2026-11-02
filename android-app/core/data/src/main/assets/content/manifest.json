@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 7,
+  "contentVersion": 8,
   "developmentOnly": true,
   "sourceHash": "cb18320c5d2b5fc95f3275b9d572733f7443be00a99ec662369c19863ac4d61a",
   "locales": [
@@ -1499,6 +1499,798 @@
           "path": "audio/typecast/luggage-storage.mp3",
           "sha256": "5c3ae796474dfbd5b15c8c1a2aec6f9e74902f19ebe550480ec4dcf741b8205a",
           "bytes": 54377
+        }
+      ]
+    },
+    {
+      "id": "guesthouse",
+      "korean": "게스트하우스",
+      "romanization": "ge-seu-teu-ha-u-seu",
+      "categoryId": "STAY",
+      "sortOrder": 64,
+      "image": {
+        "path": "images/guesthouse.jpg",
+        "sha256": "e3694cde5c86ce775dcc6824a4cf4f2b0fb070c5268a73e686a4d45cf360c29a",
+        "bytes": 58025,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/guesthouse.wav",
+          "sha256": "69bca800e60158c10be8594253fb1a4b20e442a6bb2fa206e893207f331f965d",
+          "bytes": 83396
+        }
+      ]
+    },
+    {
+      "id": "front-desk",
+      "korean": "프런트",
+      "romanization": "peu-reon-teu",
+      "categoryId": "STAY",
+      "sortOrder": 65,
+      "image": {
+        "path": "images/front-desk.jpg",
+        "sha256": "59408f22c1f8362ae3d9c2dbe2ec018e4d0bf228cd397180546f4b7ef70293a2",
+        "bytes": 34549,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/front-desk.wav",
+          "sha256": "f301ce41f6474e58fe57a6d7cc52f1dd02a7323a3550f9223ca2be95849e474f",
+          "bytes": 66640
+        }
+      ]
+    },
+    {
+      "id": "museum",
+      "korean": "박물관",
+      "romanization": "bak-mul-gwan",
+      "categoryId": "STAY",
+      "sortOrder": 66,
+      "image": {
+        "path": "images/museum.jpg",
+        "sha256": "2500b070d7ec11edc494fa4b17109b6298c6fc11ef286b408a23fbf7f02dc07a",
+        "bytes": 39640,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/museum.wav",
+          "sha256": "955ec7b34632bf67a344d69634e6cdf5b1ff5bed5ecaea99e10e1f9b3ad83615",
+          "bytes": 71422
+        }
+      ]
+    },
+    {
+      "id": "bank",
+      "korean": "은행",
+      "romanization": "eun-haeng",
+      "categoryId": "DAILY",
+      "sortOrder": 67,
+      "image": {
+        "path": "images/bank.jpg",
+        "sha256": "8f0505bd6f8708ed6e98aa10f191d8d21e3382e798c6e84327a01de94c873b1a",
+        "bytes": 59392,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/bank.wav",
+          "sha256": "19cd532413ba36084d40fcb7c18fb0ce949ff5b84e0b02cd0070b9f07956f107",
+          "bytes": 61480
+        }
+      ]
+    },
+    {
+      "id": "currency-exchange",
+      "korean": "환전소",
+      "romanization": "hwan-jeon-so",
+      "categoryId": "DAILY",
+      "sortOrder": 68,
+      "image": {
+        "path": "images/currency-exchange.jpg",
+        "sha256": "4bb006e548ac8b1769f16e39da559b288f19d1107bac9c88a1cff351c5649de5",
+        "bytes": 62307,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/currency-exchange.wav",
+          "sha256": "9d902d21feaa7c0d23ddcdf6ec924a0fdb39ffec7c74867d64d586f2977c933f",
+          "bytes": 69148
+        }
+      ]
+    },
+    {
+      "id": "post-office",
+      "korean": "우체국",
+      "romanization": "u-che-guk",
+      "categoryId": "DAILY",
+      "sortOrder": 69,
+      "image": {
+        "path": "images/post-office.jpg",
+        "sha256": "caf6908caf5ad3253d1d334b0ffbb301c945b5b0517d8c6aaba694f662be926a",
+        "bytes": 59871,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/post-office.wav",
+          "sha256": "bf3f976f4cff6cbd1f87a4b0c092fdd82e6ba19ae52a129ed2c4f7658c7c50f7",
+          "bytes": 67000
+        }
+      ]
+    },
+    {
+      "id": "supermarket",
+      "korean": "마트",
+      "romanization": "ma-teu",
+      "categoryId": "DAILY",
+      "sortOrder": 70,
+      "image": {
+        "path": "images/supermarket.jpg",
+        "sha256": "0755c1d64c25d14aaf07ae890ce3163c51ee05a27ace6e12edf435d090187106",
+        "bytes": 57439,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/supermarket.wav",
+          "sha256": "8d4c1509fc2ebc30e52217ad121ac4f11be33ebda4c55873c73b78d7ecf28e01",
+          "bytes": 62570
+        }
+      ]
+    },
+    {
+      "id": "laundromat",
+      "korean": "빨래방",
+      "romanization": "ppal-lae-bang",
+      "categoryId": "DAILY",
+      "sortOrder": 71,
+      "image": {
+        "path": "images/laundromat.jpg",
+        "sha256": "18d3c0800996dbca1e0777f8ce7cc29c8f8526f4293f188cd0da61f4a56379d7",
+        "bytes": 62493,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/laundromat.wav",
+          "sha256": "027d8b7e94facd825c8ab2f7be394cca087128e3c67a289fcb33ee9f6cbb580a",
+          "bytes": 68264
+        }
+      ]
+    },
+    {
+      "id": "hair-salon",
+      "korean": "미용실",
+      "romanization": "mi-yong-sil",
+      "categoryId": "DAILY",
+      "sortOrder": 72,
+      "image": {
+        "path": "images/hair-salon.jpg",
+        "sha256": "a4d0e200c45eeb065fad7f939fbece7f2e7848ed6c838d3694e821913392b5a4",
+        "bytes": 60628,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/hair-salon.wav",
+          "sha256": "ca35b53d88bf990edaae9c34c52849321fd39b03632b1f1b95dd8efaf356af20",
+          "bytes": 68884
+        }
+      ]
+    },
+    {
+      "id": "bakery",
+      "korean": "빵집",
+      "romanization": "ppang-jip",
+      "categoryId": "DAILY",
+      "sortOrder": 73,
+      "image": {
+        "path": "images/bakery.jpg",
+        "sha256": "5cb5008aa3da1a1ca499c32d76dde41d4da5f281188075e53e916de2037feb35",
+        "bytes": 58721,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/bakery.wav",
+          "sha256": "b7e63da306d345311286f871da0a43d8eff494d4a1269502444e8fcd2b0cef4b",
+          "bytes": 62008
+        }
+      ]
+    },
+    {
+      "id": "bookstore",
+      "korean": "서점",
+      "romanization": "seo-jeom",
+      "categoryId": "DAILY",
+      "sortOrder": 74,
+      "image": {
+        "path": "images/bookstore.jpg",
+        "sha256": "a9c510ed3dc739cae64867d451c57f2cf901d19b3226c48079c1718bbd60e9a7",
+        "bytes": 55811,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/bookstore.wav",
+          "sha256": "6b73fca030977aa2f827d1fb97c9d012a526e4d9fcb16e1f5d16a53c9007f346",
+          "bytes": 64336
+        }
+      ]
+    },
+    {
+      "id": "hospital",
+      "korean": "병원",
+      "romanization": "byeong-won",
+      "categoryId": "DAILY",
+      "sortOrder": 75,
+      "image": {
+        "path": "images/hospital.jpg",
+        "sha256": "e7c1e6deb0f86ff300e2357bf769e3f89e23e74243d6d95bc01de0b82be0c34c",
+        "bytes": 55692,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/hospital.wav",
+          "sha256": "50374a48aa5e9b58723724e56ff2d4ab51a0fe2d7ae030513a34ba321e9e14f1",
+          "bytes": 63364
+        }
+      ]
+    },
+    {
+      "id": "dental-clinic",
+      "korean": "치과",
+      "romanization": "chi-gwa",
+      "categoryId": "DAILY",
+      "sortOrder": 76,
+      "image": {
+        "path": "images/dental-clinic.jpg",
+        "sha256": "9cb8574b7ab5c6d865506338d2742bbe1e2e83a2bf641b3efaf37857330ca6ba",
+        "bytes": 56172,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/dental-clinic.wav",
+          "sha256": "6ce41aaee27817651f56683786aaab06c1eb5e3cef4e4fccfe3689da92b5e13b",
+          "bytes": 58184
+        }
+      ]
+    },
+    {
+      "id": "phone-store",
+      "korean": "휴대폰",
+      "romanization": "hyu-dae-pon",
+      "categoryId": "DAILY",
+      "sortOrder": 77,
+      "image": {
+        "path": "images/phone-store.jpg",
+        "sha256": "08aa398a11e3702c69cffd80946566bd978ac80719218bdc6144df86593bf085",
+        "bytes": 59902,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/phone-store.wav",
+          "sha256": "a5854db6813a4aa60d2f942f39796fc5d21af03af9d5618c9c7a78d9d46348bc",
+          "bytes": 69814
+        }
+      ]
+    },
+    {
+      "id": "duty-free",
+      "korean": "면세점",
+      "romanization": "myeon-se-jeom",
+      "categoryId": "DAILY",
+      "sortOrder": 78,
+      "image": {
+        "path": "images/duty-free.jpg",
+        "sha256": "d2d5094a5debfc15373d0c6dfe118d2512f4396c51d231f722974f0d1c6ebc28",
+        "bytes": 58028,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/duty-free.wav",
+          "sha256": "682c88b832b84d4ecdc0b357395788a23b5a5c0265173aeed11c14cabca1fc03",
+          "bytes": 71644
+        }
+      ]
+    },
+    {
+      "id": "sale",
+      "korean": "세일",
+      "romanization": "se-il",
+      "categoryId": "DAILY",
+      "sortOrder": 79,
+      "image": {
+        "path": "images/sale.jpg",
+        "sha256": "df0c9bc83b37be25dee84b1ef914be268291b8c05e12721ed6986a27acd76ea7",
+        "bytes": 57334,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/sale.wav",
+          "sha256": "2e64c67ecd8fa568f185cb24eefb82b2281b4bed5c0a8d3ceb2fa40ef8ce0745",
+          "bytes": 60876
+        }
+      ]
+    },
+    {
+      "id": "closed-today",
+      "korean": "휴무",
+      "romanization": "hyu-mu",
+      "categoryId": "DAILY",
+      "sortOrder": 80,
+      "image": {
+        "path": "images/closed-today.jpg",
+        "sha256": "884bada98ed9f93314e4c8ed1b79fc28b542d97e90381379e77b3672e765e476",
+        "bytes": 34489,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/closed-today.wav",
+          "sha256": "c6749f760666a51c2855766cb23bab684eb6c4b86bcccba85ace7f3666eaee00",
+          "bytes": 59434
+        }
+      ]
+    },
+    {
+      "id": "no-smoking",
+      "korean": "금연",
+      "romanization": "geum-yeon",
+      "categoryId": "SAFETY",
+      "sortOrder": 81,
+      "image": {
+        "path": "images/no-smoking.jpg",
+        "sha256": "ed479a96187f715c50862d307e6324a750597d20ecea66f481e9af54db293476",
+        "bytes": 38549,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/no-smoking.wav",
+          "sha256": "0bc2c1bc40d9eac78e47af7b47e2ff7b0a04e536662ca31c9d811052c6c36a07",
+          "bytes": 61500
+        }
+      ]
+    },
+    {
+      "id": "no-entry",
+      "korean": "출입금지",
+      "romanization": "chul-ip geum-ji",
+      "categoryId": "SAFETY",
+      "sortOrder": 82,
+      "image": {
+        "path": "images/no-entry.jpg",
+        "sha256": "4486c4825b81b4ca2078e60682ccd8eab0f449e707bde222c3e8a4d1e94813dd",
+        "bytes": 44780,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/no-entry.wav",
+          "sha256": "f1e9b762e9d97b69d675535aeb5eaa12b205998818249269c521951cf3e75c51",
+          "bytes": 73118
+        }
+      ]
+    },
+    {
+      "id": "caution",
+      "korean": "주의",
+      "romanization": "ju-ui",
+      "categoryId": "SAFETY",
+      "sortOrder": 83,
+      "image": {
+        "path": "images/caution.jpg",
+        "sha256": "8b376b81263fafbe2e191747ac6e5e8c9a7111926a55818cba3f58d815fd272a",
+        "bytes": 38571,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/caution.wav",
+          "sha256": "83377d90d4803103c78714e6ae60330d8698bea74396c70cad6a8d639403da1c",
+          "bytes": 57096
+        }
+      ]
+    },
+    {
+      "id": "danger",
+      "korean": "위험",
+      "romanization": "wi-heom",
+      "categoryId": "SAFETY",
+      "sortOrder": 84,
+      "image": {
+        "path": "images/danger.jpg",
+        "sha256": "938f9c91b72001e84048c186cb8aedcba36204183dbab417cb40968370d31d1d",
+        "bytes": 49897,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/danger.wav",
+          "sha256": "4cb9f00a441e99825b7c3bfb0b124672044c4d19cea99ab1dce4b1fa31b19d9e",
+          "bytes": 61642
+        }
+      ]
+    },
+    {
+      "id": "fire-extinguisher",
+      "korean": "소화기",
+      "romanization": "so-hwa-gi",
+      "categoryId": "SAFETY",
+      "sortOrder": 85,
+      "image": {
+        "path": "images/fire-extinguisher.jpg",
+        "sha256": "c79cc3d7f58aef6769c3e3f4f28c27b56228d389980fed63517a7fc887386047",
+        "bytes": 29021,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/fire-extinguisher.wav",
+          "sha256": "2919704409f4b1b529bffd51b51f0e7c0c335e5aaf2377d23284f7432866a742",
+          "bytes": 66672
+        }
+      ]
+    },
+    {
+      "id": "evacuation-shelter",
+      "korean": "대피소",
+      "romanization": "dae-pi-so",
+      "categoryId": "SAFETY",
+      "sortOrder": 86,
+      "image": {
+        "path": "images/evacuation-shelter.jpg",
+        "sha256": "401df489127c4e216289bd587c3c60e4435fefd34dc31cb814e634dd46a152b0",
+        "bytes": 33682,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/evacuation-shelter.wav",
+          "sha256": "b4c910d3db30826a0a11f17c7c9aa4dc9bd84070c0fa59cddfc32fc7a4a30b54",
+          "bytes": 66988
+        }
+      ]
+    },
+    {
+      "id": "slippery",
+      "korean": "미끄럼 주의",
+      "romanization": "mi-kkeu-reom ju-ui",
+      "categoryId": "SAFETY",
+      "sortOrder": 87,
+      "image": {
+        "path": "images/slippery.jpg",
+        "sha256": "db4dcb347d34d25ab6039a1eb2e71e122903ebc864626dad2cd892b693f06eb1",
+        "bytes": 42294,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/slippery.wav",
+          "sha256": "2ac7da9c45e0feec080314abea6cfb33bb564d11e7633976c59bd9c44463dfbc",
+          "bytes": 74768
+        }
+      ]
+    },
+    {
+      "id": "watch-your-step",
+      "korean": "발밑 주의",
+      "romanization": "bal-mit ju-ui",
+      "categoryId": "SAFETY",
+      "sortOrder": 88,
+      "image": {
+        "path": "images/watch-your-step.jpg",
+        "sha256": "10961fc1928c07abacb441ad68f04a67d08e078e134d128a67f1f88e27de3aa6",
+        "bytes": 48616,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/watch-your-step.wav",
+          "sha256": "e10989b5063023cb6906bea5c9afb4af372441a49fbd07f677cfe4c34f4f101b",
+          "bytes": 70812
+        }
+      ]
+    },
+    {
+      "id": "no-photos",
+      "korean": "촬영금지",
+      "romanization": "chwal-yeong geum-ji",
+      "categoryId": "SAFETY",
+      "sortOrder": 89,
+      "image": {
+        "path": "images/no-photos.jpg",
+        "sha256": "e0ac7820102837f5edf4d4bdaf0eb7936df90b88725b067a4336260ab8d2464b",
+        "bytes": 44228,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/no-photos.wav",
+          "sha256": "40a7d5b49bac78c2912fe931e4e3448764260f2d4e125bfabd58d71b86457b5a",
+          "bytes": 74666
+        }
+      ]
+    },
+    {
+      "id": "no-parking",
+      "korean": "주차금지",
+      "romanization": "ju-cha geum-ji",
+      "categoryId": "SAFETY",
+      "sortOrder": 90,
+      "image": {
+        "path": "images/no-parking.jpg",
+        "sha256": "930875b252ff658e6fb8edf3c0e87e0d54f2f73833eac5f54b50b328ca89c9a5",
+        "bytes": 42754,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/no-parking.wav",
+          "sha256": "505b82deccfbf0146aac7b20ea531692a6590ad759b033eca637753f7d6c4a36",
+          "bytes": 75068
+        }
+      ]
+    },
+    {
+      "id": "aed",
+      "korean": "자동심장충격기",
+      "romanization": "ja-dong sim-jang chung-gyeok-gi",
+      "categoryId": "SAFETY",
+      "sortOrder": 91,
+      "image": {
+        "path": "images/aed.jpg",
+        "sha256": "fe4d78b700a251c148cafe931471830f0e9160d80e65944597232b48bbab6156",
+        "bytes": 36488,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/aed.wav",
+          "sha256": "c40783d065c3817e514117b1a2fc9a0cd5933be59f2053563434cdc7ffdbccec",
+          "bytes": 98904
+        }
+      ]
+    },
+    {
+      "id": "police-box",
+      "korean": "파출소",
+      "romanization": "pa-chul-so",
+      "categoryId": "SAFETY",
+      "sortOrder": 92,
+      "image": {
+        "path": "images/police-box.jpg",
+        "sha256": "4b13c10bacedd2455713345055d572fdc5cef44a3c731082e00da098d31c586e",
+        "bytes": 59879,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/police-box.wav",
+          "sha256": "4ce8166894549b2130dfcdc9b8eb66cd9f7232d974768be62f9a0f62f1020730",
+          "bytes": 70012
+        }
+      ]
+    },
+    {
+      "id": "school-zone",
+      "korean": "어린이 보호구역",
+      "romanization": "eo-ri-ni bo-ho gu-yeok",
+      "categoryId": "SAFETY",
+      "sortOrder": 93,
+      "image": {
+        "path": "images/school-zone.jpg",
+        "sha256": "d2afd25c67c0a21e4eb2640dac0d0d12a2a17a5e4e168c796c2ad876a9723d6f",
+        "bytes": 45165,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/school-zone.wav",
+          "sha256": "923d0ba152e50e68656215fb5644a4b1b29b1970c90f95e332044e545c601d13",
+          "bytes": 84086
+        }
+      ]
+    },
+    {
+      "id": "crosswalk",
+      "korean": "횡단보도",
+      "romanization": "hoeng-dan-bo-do",
+      "categoryId": "SAFETY",
+      "sortOrder": 94,
+      "image": {
+        "path": "images/crosswalk.jpg",
+        "sha256": "79709b81a5f79315527f83ef3353b170f09080e8384ec85733835ed6ca31b448",
+        "bytes": 43887,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/crosswalk.wav",
+          "sha256": "f33c4382474c7f3527ef7d6df7aa0b732accf453996c2cf1ae0bf442e4dc35ed",
+          "bytes": 73306
+        }
+      ]
+    },
+    {
+      "id": "no-swimming",
+      "korean": "수영금지",
+      "romanization": "su-yeong geum-ji",
+      "categoryId": "SAFETY",
+      "sortOrder": 95,
+      "image": {
+        "path": "images/no-swimming.jpg",
+        "sha256": "94eb436b7cf00b383919ef598403cc1e5b2bc959dbcb1be800cc5fb24842b23d",
+        "bytes": 43813,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/no-swimming.wav",
+          "sha256": "7fe1341adfe1c24b7ec65cd9729d79265f1882ef8dae378ddbf12c15f2cc34ac",
+          "bytes": 74572
+        }
+      ]
+    },
+    {
+      "id": "under-construction",
+      "korean": "공사중",
+      "romanization": "gong-sa-jung",
+      "categoryId": "SAFETY",
+      "sortOrder": 96,
+      "image": {
+        "path": "images/under-construction.jpg",
+        "sha256": "512fd4a26ad70c5097de03f5182af16a29e78a441172f9e9832154e4c9f5c964",
+        "bytes": 55289,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/under-construction.wav",
+          "sha256": "9748f0a005107fff0aae1926000c600df32a4afb2a4f80226d77051467e5cc04",
+          "bytes": 72206
+        }
+      ]
+    },
+    {
+      "id": "electric-shock",
+      "korean": "감전주의",
+      "romanization": "gam-jeon ju-ui",
+      "categoryId": "SAFETY",
+      "sortOrder": 97,
+      "image": {
+        "path": "images/electric-shock.jpg",
+        "sha256": "0564112caf13449738db2219e1af4bff0e39019d56d6f6e3f1a652c105c736de",
+        "bytes": 44738,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/electric-shock.wav",
+          "sha256": "6a64d084e9f705a1b2ef188a997b1555d361a9e9604e9e4ca57d93f72ae2e0b2",
+          "bytes": 72064
+        }
+      ]
+    },
+    {
+      "id": "push",
+      "korean": "미세요",
+      "romanization": "mi-se-yo",
+      "categoryId": "SAFETY",
+      "sortOrder": 98,
+      "image": {
+        "path": "images/push.jpg",
+        "sha256": "4ace2c679827582ec35b7814cd00875ce2f2dcdfbc304edfe54f1f0f0285d11d",
+        "bytes": 38143,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/push.wav",
+          "sha256": "2e95d07debf2f3d044bccf3ea898ea2418c70eb6cc6a539d82af26e2c43e241e",
+          "bytes": 63600
+        }
+      ]
+    },
+    {
+      "id": "pull",
+      "korean": "당기세요",
+      "romanization": "dang-gi-se-yo",
+      "categoryId": "SAFETY",
+      "sortOrder": 99,
+      "image": {
+        "path": "images/pull.jpg",
+        "sha256": "5dc22954421e10c06c2b9865cf0d76c424c4182e526fb789deeedf732125c24e",
+        "bytes": 38122,
+        "mimeType": "image/jpeg"
+      },
+      "audio": [
+        {
+          "provider": "LEGACY",
+          "mimeType": "audio/wav",
+          "path": "audio/legacy/pull.wav",
+          "sha256": "40a85b6791fb1dc0ebbd6563a34aad8d33c44d1c8229ac1b2eaf5164a8014a1a",
+          "bytes": 69468
         }
       ]
     }

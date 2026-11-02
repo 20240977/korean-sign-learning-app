@@ -321,6 +321,186 @@
       "meaning": "荷物預かり",
       "explanation": "一時的に荷物を預ける場所。料金、営業時間、受け取り方法を確認しましょう。",
       "reviewStatus": "SELF_REVIEWED"
+    },
+    "guesthouse": {
+      "meaning": "ゲストハウス",
+      "explanation": "相部屋や共用キッチンがあることが多い手頃な宿です。受付または案内に従ってチェックインします。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "front-desk": {
+      "meaning": "フロント",
+      "explanation": "ホテルや宿の受付です。チェックイン、チェックアウト、問い合わせに使います。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "museum": {
+      "meaning": "博物館",
+      "explanation": "博物館の入口や案内の看板です。訪問前に開館時間と休館日を確認しましょう。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "bank": {
+      "meaning": "銀行",
+      "explanation": "銀行の支店です。窓口は平日の午後早めに閉まることが多く、ATMはより長く使える場合があります。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "currency-exchange": {
+      "meaning": "両替所",
+      "explanation": "外貨をウォンに両替できる場所です。両替前に表示レートを比べましょう。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "post-office": {
+      "meaning": "郵便局",
+      "explanation": "国際郵便を含む手紙や小包を送れます。赤い郵便局の看板が目印です。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "supermarket": {
+      "meaning": "スーパー",
+      "explanation": "コンビニより大きい、食料品や日用品の店です。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "laundromat": {
+      "meaning": "コインランドリー",
+      "explanation": "コインやカードで使うセルフ式の洗濯所です。長期の旅行に便利です。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "hair-salon": {
+      "meaning": "美容室",
+      "explanation": "カットやスタイリングをする美容室です。予約が必要な店もあります。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "bakery": {
+      "meaning": "パン屋",
+      "explanation": "パンや菓子パンを売る店です。飲み物があり、手軽な朝食にもなります。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "bookstore": {
+      "meaning": "書店",
+      "explanation": "本や地図、文房具を売る店です。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "hospital": {
+      "meaning": "病院",
+      "explanation": "病院やクリニックです。緊急時は119に電話します。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "dental-clinic": {
+      "meaning": "歯科",
+      "explanation": "歯の痛みや治療のための歯科医院です。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "phone-store": {
+      "meaning": "携帯ショップ",
+      "explanation": "携帯電話やアクセサリー、SIMカード、料金プランを扱う店です。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "duty-free": {
+      "meaning": "免税店",
+      "explanation": "条件を満たす旅行者が一部の税金なしで買い物できる店です。パスポートを持参しましょう。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "sale": {
+      "meaning": "セール",
+      "explanation": "割引価格です。対象商品と期間を確認しましょう。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "closed-today": {
+      "meaning": "休業",
+      "explanation": "本日休み、または定休日です。営業再開日を確認しましょう。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "no-smoking": {
+      "meaning": "禁煙",
+      "explanation": "ここでは喫煙できません。罰金の対象になることがあり、路上や建物の入口も禁煙の場所が多いです。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "no-entry": {
+      "meaning": "立入禁止",
+      "explanation": "入らないでください。安全上の理由または関係者専用の区域です。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "caution": {
+      "meaning": "注意",
+      "explanation": "一般的な警告です。下の説明を読み、気をつけて進みましょう。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "danger": {
+      "meaning": "危険",
+      "explanation": "重大な危険を知らせる強い警告です。表示された場所に近づかないでください。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "fire-extinguisher": {
+      "meaning": "消火器",
+      "explanation": "消火器の置き場所を示します。火災時は119に電話します。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "evacuation-shelter": {
+      "meaning": "避難所",
+      "explanation": "空襲や災害などの緊急時に使う指定避難所です。地下や地下鉄駅にあることが多いです。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "slippery": {
+      "meaning": "すべり注意",
+      "explanation": "床や地面がすべりやすくなっています。特に濡れているときや凍っているときに注意しましょう。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "watch-your-step": {
+      "meaning": "足元注意",
+      "explanation": "段差やすき間、でこぼこがあります。足元を見て歩きましょう。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "no-photos": {
+      "meaning": "撮影禁止",
+      "explanation": "写真や動画の撮影ができません。博物館、店舗、保安区域などでよく見られます。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "no-parking": {
+      "meaning": "駐車禁止",
+      "explanation": "ここに車を止めてはいけません。レッカー移動や罰金の対象になることがあります。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "aed": {
+      "meaning": "AED（自動体外式除細動器）",
+      "explanation": "心停止などの緊急時に使う機器です。119に電話し、音声案内に従います。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "police-box": {
+      "meaning": "交番",
+      "explanation": "困りごとの相談や届け出ができる小さな警察署です。緊急時は112に電話します。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "school-zone": {
+      "meaning": "こども保護区域",
+      "explanation": "学校周辺の区域で、制限速度が低く（通常30km/h）取り締まりも厳しいです。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "crosswalk": {
+      "meaning": "横断歩道",
+      "explanation": "道路を渡るための場所です。青信号を待ち、曲がってくる車に注意しましょう。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "no-swimming": {
+      "meaning": "遊泳禁止",
+      "explanation": "潮の流れや深さなどの危険があるため、泳ぐことはできません。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "under-construction": {
+      "meaning": "工事中",
+      "explanation": "工事が行われています。迂回路に従い、囲いの中に入らないでください。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "electric-shock": {
+      "meaning": "感電注意",
+      "explanation": "近くに電気設備があります。触ったり、ふたを開けたりしないでください。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "push": {
+      "meaning": "押してください",
+      "explanation": "ドアを押して開けます。",
+      "reviewStatus": "SELF_REVIEWED"
+    },
+    "pull": {
+      "meaning": "引いてください",
+      "explanation": "ドアを手前に引いて開けます。",
+      "reviewStatus": "SELF_REVIEWED"
     }
   }
 }

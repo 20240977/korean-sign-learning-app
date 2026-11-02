@@ -245,7 +245,7 @@ class DeviceRegressionTest {
                 count++
             }
         }
-        assertEquals(76, count)
+        assertEquals(112, count)
     }
 
     @Test
@@ -397,7 +397,7 @@ class DeviceRegressionTest {
     }
 
     @Test
-    fun sixtyFourCardsRenderAndReportMemory() {
+    fun allCardsRenderAndReportMemory() {
         val start = android.os.SystemClock.elapsedRealtime()
         model.state.value.library.cards.forEach { card ->
             compose.runOnUiThread { model.selectCard(card.content.id) }
@@ -413,7 +413,8 @@ class DeviceRegressionTest {
         InstrumentationRegistry.getInstrumentation().sendStatus(
             0,
             Bundle().apply {
-                putString("stream", "64-card navigation: ${elapsed}ms; totalPss=${memory.totalPss}KB\n")
+                val count = model.state.value.library.cards.size
+                putString("stream", "$count-card navigation: ${elapsed}ms; totalPss=${memory.totalPss}KB\n")
             },
         )
         assertTrue(memory.totalPss > 0)

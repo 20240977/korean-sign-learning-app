@@ -57,11 +57,11 @@ class ContentPackImporterTest {
                 assertTrue(importer.seed())
                 assertFalse(importer.seed())
                 val cards = database.contentDao().observePublished().first()
-                assertEquals(64, cards.size)
-                assertEquals(256, cards.sumOf { it.translations.size })
-                assertEquals(76, cards.sumOf { it.audioAssets.size })
+                assertEquals(100, cards.size)
+                assertEquals(400, cards.sumOf { it.translations.size })
+                assertEquals(112, cards.sumOf { it.audioAssets.size })
                 assertTrue(cards.flatMap { it.audioAssets }.all { it.durationMillis > 0 })
-                assertEquals(6L, database.contentDao().getPack()?.version)
+                assertEquals(8L, database.contentDao().getPack()?.version)
             } finally {
                 database.close()
             }
@@ -91,7 +91,7 @@ class ContentPackImporterTest {
                 database.openHelper.writableDatabase.execSQL("DROP TRIGGER fail_seed")
                 assertTrue(importer.seed())
                 assertEquals(
-                    64,
+                    100,
                     database
                         .contentDao()
                         .observePublished()

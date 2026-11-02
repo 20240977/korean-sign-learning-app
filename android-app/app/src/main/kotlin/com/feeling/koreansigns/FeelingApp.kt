@@ -192,7 +192,7 @@ private fun ScreenContent(
         Screen.ABOUT -> {
             Text("Feeling — local development build", style = MaterialTheme.typography.headlineSmall)
             Text("App ${BuildConfig.VERSION_NAME} · Content pack ${BuildConfig.CONTENT_VERSION}")
-            Text("64 signs · Offline pronunciation")
+            Text("100 signs · Offline pronunciation")
             Text("No accounts, ads or analytics transmission.")
             Text(
                 "Translations were AI self-reviewed. Commercial asset rights remain unverified. Not for distribution.",

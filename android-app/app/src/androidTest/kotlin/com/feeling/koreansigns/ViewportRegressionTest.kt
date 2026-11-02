@@ -59,7 +59,7 @@ class ViewportRegressionTest {
         compose.waitUntil(30_000) { !model.state.value.busy && model.state.value.navigation.screen == Screen.REVEAL }
         compose.onNodeWithContentDescription(expanded(copy("Play pronunciation"))).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText(model.currentCard()!!.content.korean).assertIsDisplayed()
-        compose.onNodeWithText(expanded(copy("See results"))).assertIsDisplayed()
+        compose.onNodeWithText(expanded(copy("Next sign"))).assertIsDisplayed()
         screenshot("pseudo-rtl-reveal")
     }
 
