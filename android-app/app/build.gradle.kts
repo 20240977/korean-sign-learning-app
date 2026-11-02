@@ -18,7 +18,7 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
-        resValue("string", "app_name", "Feeling(s)")
+        resValue("string", "app_name", "Feeling")
         val pack = rootProject.file("core/data/src/main/assets/content/manifest.json").readText()
         val contentVersion = Regex("\"contentVersion\"\\s*:\\s*(\\d+)").find(pack)!!.groupValues[1]
         buildConfigField("int", "CONTENT_VERSION", contentVersion)
@@ -29,7 +29,7 @@ android {
     buildTypes {
         debug {
             if (providers.gradleProperty("deviceTest").isPresent) {
-                resValue("string", "app_name", "Feeling")
+                resValue("string", "app_name", "Feeling test")
             }
             applicationIdSuffix = if (providers.gradleProperty("deviceTest").isPresent) ".uitest" else ".debug"
             versionNameSuffix = "-debug"
