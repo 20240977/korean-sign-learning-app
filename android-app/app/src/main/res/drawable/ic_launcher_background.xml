@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Soft lavender behind the magpie, lighter at the top left like a highlight. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:type="radial"
+        android:centerX="0.3"
+        android:centerY="0.25"
+        android:gradientRadius="120%p"
+        android:startColor="#FFFFFF"
+        android:centerColor="#EDE5FA"
+        android:endColor="#D9C9F5" />
+</shape>
