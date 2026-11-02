@@ -53,7 +53,7 @@ fun FeelingApp(
 }
 
 private val MAIN_SCREENS =
-    setOf(Screen.HOME, Screen.REVIEW, Screen.PROGRESS, Screen.SETTINGS, Screen.ABOUT, Screen.QUIZ)
+    setOf(Screen.HOME, Screen.REVIEW, Screen.PROGRESS, Screen.SETTINGS, Screen.ABOUT, Screen.QUIZ, Screen.CAMERA)
 
 @Composable
 @OptIn(ExperimentalLayoutApi::class)
@@ -66,6 +66,8 @@ private fun FeelingAppContent(
     BackHandler(screen != Screen.WELCOME) {
         if (screen in setOf(Screen.STUDY, Screen.REVEAL) && state.study.selectedCard == null) {
             model.dialog(Dialog.LEAVE)
+        } else if (screen == Screen.REVEAL) {
+            model.navigate(state.navigation.detailReturn)
         } else {
             model.navigate(if (screen == Screen.INTERESTS) Screen.WELCOME else Screen.HOME)
         }
@@ -215,6 +217,7 @@ private fun ScreenContent(
         Screen.PROGRESS -> ProgressScreen(state)
         Screen.SETTINGS -> SettingsScreen(state, model)
         Screen.QUIZ -> QuizScreen(state, model)
+        Screen.CAMERA -> SignCameraScreen(state, model)
         Screen.ABOUT -> {
             Text("Feeling — local development build", style = MaterialTheme.typography.headlineSmall)
             Text("App ${BuildConfig.VERSION_NAME} · Content pack ${BuildConfig.CONTENT_VERSION}")

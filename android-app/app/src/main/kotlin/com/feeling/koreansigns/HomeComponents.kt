@@ -46,6 +46,7 @@ internal fun HomeTiles(
             model.navigate(Screen.REVIEW)
         }
         HomeTile("✎", "Sign quiz", "Daily 5 questions", Modifier.weight(1f)) { model.navigate(Screen.QUIZ) }
+        HomeTile("◎", "Sign camera", "Read a sign offline", Modifier.weight(1f)) { model.navigate(Screen.CAMERA) }
     }
 }
 

@@ -52,6 +52,7 @@ enum class Screen {
     SETTINGS,
     ABOUT,
     QUIZ,
+    CAMERA,
 }
 
 enum class Dialog { LEAVE, RESET, CATEGORY }
@@ -69,6 +70,8 @@ data class NavigationState(
     val dialog: Dialog? = null,
     val category: CategoryId? = null,
     val reviewFilter: ReviewFilter = ReviewFilter.NOT_YET,
+    // Where the single-card view returns to: Review by default, the sign camera for OCR matches.
+    val detailReturn: Screen = Screen.REVIEW,
 )
 
 data class StudyState(
@@ -391,9 +394,17 @@ class FeelingViewModel
                 analytics.track("favorite_changed", "card_id" to id.value, "selected" to (!previous).toString())
             }
 
-        fun selectCard(id: CardId) {
+        fun selectCard(
+            id: CardId,
+            returnTo: Screen = Screen.REVIEW,
+        ) {
             savedState["selectedCard"] = id.value
-            mutable.update { it.copy(study = it.study.copy(selectedCard = id)) }
+            mutable.update {
+                it.copy(
+                    study = it.study.copy(selectedCard = id),
+                    navigation = it.navigation.copy(detailReturn = returnTo),
+                )
+            }
             navigate(Screen.REVEAL)
         }
 

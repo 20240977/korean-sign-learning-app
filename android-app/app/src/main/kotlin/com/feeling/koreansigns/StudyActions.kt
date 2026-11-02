@@ -45,7 +45,7 @@ fun StudyActions(
                     onClick = {
                         when {
                             practice -> model.start()
-                            selected -> model.navigate(Screen.REVIEW)
+                            selected -> model.navigate(state.navigation.detailReturn)
                             else -> model.advance()
                         }
                     },
@@ -53,6 +53,7 @@ fun StudyActions(
                     Text(
                         when {
                             practice -> "Start my first set"
+                            selected && state.navigation.detailReturn == Screen.CAMERA -> "Back to sign camera"
                             selected -> "Back to Review"
                             session?.index == session?.cardIds?.lastIndex -> "See results"
                             else -> "Next sign"

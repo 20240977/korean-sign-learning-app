@@ -103,6 +103,8 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
     implementation(libs.coil.compose)
+    // Bundled on-device Korean OCR model: works offline, no network or paid API at runtime.
+    implementation(libs.mlkit.text.recognition.korean)
     implementation(libs.hilt.android)
     kapt(libs.hilt.compiler)
 
