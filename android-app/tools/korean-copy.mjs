@@ -166,7 +166,7 @@ export const koreanUiCopy = {
   'I know: {count}': '알아요: {count}',
   'Not yet: {count}': '아직 몰라요: {count}',
   'Practice time: {seconds} seconds': '학습 시간: {seconds}초',
-  'Review a set ({count} available)': '세트 복습(가능 {count}개)',
+  'Review a set ({count} available)': '{count}개 복습하기',
   '{provider} · {count} downloaded': '{provider} · {count}개 저장됨',
   'Today: {today} signs · Last 7 days: {week} unique signs': '오늘: {today}개 · 최근 7일: 서로 다른 간판 {week}개',
   'Streak: {days} days · Completed sessions: {sessions}': '연속 학습: {days}일 · 완료한 세트: {sessions}개',

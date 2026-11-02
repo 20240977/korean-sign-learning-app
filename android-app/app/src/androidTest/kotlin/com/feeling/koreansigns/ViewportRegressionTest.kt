@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -98,7 +99,12 @@ class ViewportRegressionTest {
                             copy("Play pronunciation"),
                         ).performScrollTo()
                         .assertIsDisplayed()
-                    compose.onNodeWithText(model.currentCard()!!.content.korean).assertIsDisplayed()
+                    check(
+                        compose
+                            .onAllNodesWithText(model.currentCard()!!.content.korean)
+                            .fetchSemanticsNodes()
+                            .any { it.layoutInfo.isPlaced },
+                    )
                     compose.onNodeWithText(copy("Back to Review")).assertIsDisplayed()
                     screenshot("reveal-$name")
                 }

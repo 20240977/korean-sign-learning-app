@@ -3,10 +3,12 @@
 package com.feeling.koreansigns
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -24,9 +26,14 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.key
+import androidx.compose.runtime.saveable.SaveableStateHolder
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import com.feeling.koreansigns.core.domain.LocaleTag
@@ -69,8 +76,27 @@ private fun FeelingAppContent(
             }
         },
     ) { inset ->
-        Column(Modifier.fillMaxSize().padding(inset), horizontalAlignment = Alignment.CenterHorizontally) {
-            scrollStates.SaveableStateProvider(screen.name) {
+        ScreenHost(state, model, screen, scrollStates, Modifier.padding(inset))
+    }
+    AppDialog(state, model)
+}
+
+@Composable
+private fun ScreenHost(
+    state: AppState,
+    model: FeelingViewModel,
+    screen: Screen,
+    scrollStates: SaveableStateHolder,
+    modifier: Modifier,
+) {
+    val hostView = LocalView.current
+    LaunchedEffect(screen) { hostView.postInvalidateOnAnimation() }
+    Column(
+        modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).clipToBounds(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        scrollStates.SaveableStateProvider(screen.name) {
+            key(screen) {
                 Column(
                     Modifier
                         .widthIn(max = 600.dp)
@@ -98,7 +124,6 @@ private fun FeelingAppContent(
             }
         }
     }
-    AppDialog(state, model)
 }
 
 @Composable
@@ -109,7 +134,11 @@ private fun AppHeader(
 ) {
     val active = state.navigation.screen in setOf(Screen.STUDY, Screen.REVEAL)
     FlowRow(
-        Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),
+        Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.background)
+            .statusBarsPadding()
+            .padding(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         TextButton(
@@ -232,9 +261,16 @@ fun LanguageChoices(
     state: AppState,
     model: FeelingViewModel,
 ) {
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        maxItemsInEachRow = 4,
+    ) {
         listOf("en" to "EN", "ko" to "한국어", "ja" to "日本語", "zh-Hans" to "中文").forEach { (tag, label) ->
-            TextButton(onClick = { model.settings { it.copy(locale = LocaleTag(tag)) } }) {
+            TextButton(
+                onClick = { model.settings { it.copy(locale = LocaleTag(tag)) } },
+                contentPadding = PaddingValues(horizontal = 4.dp),
+            ) {
                 Text(if (state.library.settings.locale.value == tag) "✓ $label" else label)
             }
         }

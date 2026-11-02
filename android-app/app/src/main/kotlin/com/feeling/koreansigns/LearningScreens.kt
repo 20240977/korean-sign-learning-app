@@ -84,11 +84,17 @@ fun OnboardingScreen(
                 contentScale = ContentScale.Fit,
             )
         }
-        Button(
-            onClick = { model.navigate(Screen.INTERESTS) },
+        Row(
             modifier = Modifier.fillMaxWidth(),
-        ) { Text("Get started") }
-        TextButton(onClick = { model.navigate(Screen.TUTORIAL) }) { Text("Skip") }
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Button(
+                onClick = { model.navigate(Screen.INTERESTS) },
+                modifier = Modifier.weight(1f),
+            ) { Text("Get started") }
+            TextButton(onClick = { model.navigate(Screen.TUTORIAL) }) { Text("Skip") }
+        }
     } else {
         Text("What signs do you want to recognize first?", style = MaterialTheme.typography.headlineMedium)
         Text("Choose at least one. You can change this later.")
