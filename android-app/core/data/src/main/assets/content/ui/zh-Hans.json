@@ -24,7 +24,7 @@
   "Practice another set": "再练一组",
   "Start learning": "开始学习",
   "Choose a category": "选择分类",
-  "{n} travel signs": "{n}个旅行中常见的标识",
+  "{n} travel signs": "{n}个旅行中常见的招牌",
   "Your momentum": "学习记录",
   "CURRENT STREAK": "连续学习",
   "{n} days": "{n}天",
@@ -106,8 +106,8 @@
   "Could not load offline content. Close and reopen the app to retry.": "无法加载离线内容，请关闭并重新打开应用。",
   "Feeling — local development build": "Feeling — 本地开发版本",
   "Retry reset": "重试重置",
-  "{n} signs available": "可学习的标识：{n}个",
-  "This set: {n} signs": "本组：{n}个标识",
+  "{n} signs available": "可学习的招牌：{n}个",
+  "This set: {n} signs": "本组：{n}个招牌",
   "Korean sign to recognize": "请辨认这个韩文招牌",
   "日本語": "日本語",
   "中文": "中文",
@@ -122,6 +122,6 @@
   "Development preview · AI self-reviewed translations": "开发预览 · 翻译已由AI自行校对",
   "Translations were AI self-reviewed. Commercial asset rights remain unverified. Not for distribution.": "翻译已由AI自行校对。素材商业使用权尚未确认，不可分发。",
   "App {version} · Content pack {pack}": "应用 {version} · 内容包 {pack}",
-  "64 signs · Offline pronunciation": "64个标识 · 离线发音",
+  "64 signs · Offline pronunciation": "64个招牌 · 离线发音",
   "No accounts, ads or analytics transmission.": "无需账号、无广告，不发送分析数据。"
 }

@@ -1,7 +1,7 @@
 // AI self-review requested by the user. This is not native-speaker or asset-rights approval.
 export const contentReview = {
   status: 'SELF_REVIEWED', reviewer: 'AI assistant', reviewedOn: '2026-11-02',
-  contentVersion: 6, cardCount: 64, translationCount: 256,
+  contentVersion: 7, cardCount: 64, translationCount: 256,
   scope: ['meaning', 'explanation', 'terminology', 'UI copy', 'placeholders', 'language labels'],
   limitations: ['No native-speaker review', 'No audio pronunciation listening review', 'No commercial asset-rights approval'],
 };
@@ -39,13 +39,13 @@ export const cardCorrections = {
 
 export const reviewedUiCopy = [
   ['Retry reset', 'リセットを再試行', '重试重置'],
-  ['{n} signs available', '学習できる看板：{n}枚', '可学习的标识：{n}个'],
-  ['This set: {n} signs', '今回のセット：{n}枚', '本组：{n}个标识'],
+  ['{n} signs available', '学習できる看板：{n}枚', '可学习的招牌：{n}个'],
+  ['This set: {n} signs', '今回のセット：{n}枚', '本组：{n}个招牌'],
   ['Korean sign to recognize', '読み取り練習用の韓国の看板', '请辨认这个韩文招牌'],
   ['EN', 'EN', 'EN'], ['日本語', '日本語', '日本語'], ['中文', '中文', '中文'], ['한국어', '한국어', '한국어'],
   ['Left for “I know” · Right for “Not yet”', '左：知っている · 右：まだ', '向左：认识 · 向右：还不认识'],
   ['✕ You marked: Not yet', '✕「まだ」を選択しました', '✕ 你选择了：还不认识'],
-  ['{n} travel signs', '旅行で見かける看板{n}枚', '{n}个旅行中常见的标识'],
+  ['{n} travel signs', '旅行で見かける看板{n}枚', '{n}个旅行中常见的招牌'],
   ['Unavailable', '利用できません', '不可用'],
   ['Korean sign preview', '韓国の看板のプレビュー', '韩文招牌预览'],
   ['Loading image…', '画像を読み込んでいます…', '正在加载图片…'],
@@ -58,6 +58,8 @@ export const reviewedUiCopy = [
     '翻訳はAIによる自己検証済みです。素材の商用利用権は未確認のため、配布用ではありません。',
     '翻译已由AI自行校对。素材商业使用权尚未确认，不可分发。'],
   ['App {version} · Content pack {pack}', 'アプリ {version}・教材バージョン {pack}', '应用 {version} · 内容包 {pack}'],
-  ['64 signs · Offline pronunciation', '看板64枚・オフライン発音', '64个标识 · 离线发音'],
+  ['64 signs · Offline pronunciation', '看板64枚・オフライン発音', '64个招牌 · 离线发音'],
+  ["TODAY'S KOREA SET", '今日の韓国の看板', '今日韩国招牌'],
+  ['You practiced {n} Korean signs.', '韓国の看板を{n}枚練習しました。', '你练习了{n}个韩国招牌。'],
   ['No accounts, ads or analytics transmission.', 'アカウント、広告、分析データの送信はありません。', '无需账号、无广告，不发送分析数据。'],
 ];

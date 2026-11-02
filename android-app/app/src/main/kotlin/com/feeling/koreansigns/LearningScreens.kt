@@ -79,7 +79,7 @@ fun OnboardingScreen(
         state.library.cards.firstOrNull()?.let {
             AsyncImage(
                 "file:///android_asset/${it.content.imagePath}",
-                "Korean sign preview",
+                InterfaceLocalization.translate("Korean sign preview", LocalInterfaceCopy.current),
                 Modifier.fillMaxWidth().aspectRatio(HERO_ASPECT).clip(RoundedCornerShape(24.dp)),
                 contentScale = ContentScale.Fit,
             )

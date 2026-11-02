@@ -35,6 +35,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.feeling.koreansigns.core.domain.LocaleTag
 import com.feeling.koreansigns.core.domain.SessionSize
@@ -267,11 +269,13 @@ fun LanguageChoices(
         maxItemsInEachRow = 4,
     ) {
         listOf("en" to "EN", "ko" to "한국어", "ja" to "日本語", "zh-Hans" to "中文").forEach { (tag, label) ->
+            val chosen = state.library.settings.locale.value == tag
             TextButton(
                 onClick = { model.settings { it.copy(locale = LocaleTag(tag)) } },
+                modifier = Modifier.semantics { selected = chosen },
                 contentPadding = PaddingValues(horizontal = 4.dp),
             ) {
-                Text(if (state.library.settings.locale.value == tag) "✓ $label" else label)
+                Text(if (chosen) "✓ $label" else label)
             }
         }
     }

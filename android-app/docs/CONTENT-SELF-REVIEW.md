@@ -18,6 +18,7 @@ Reviewed all 64 cards in English, Korean, Japanese and Simplified Chinese (256 m
 - Preserved language names as autonyms in every locale; made Chinese “Not yet” terminology consistent.
 - Translated dynamic category values in UI templates and added image/audio failure messages.
 - Replaced draft/native-review messaging with an accurate AI-self-review notice. App/content versions now come from build/manifest metadata.
+- 2026-11-02, content version 7 (AI self-review of on-device screens in all four languages): Japanese “today's set” no longer says “Korean-language set”, the Japanese summary counter uses 枚 like other screens, and Chinese uses 招牌 instead of mixing 招牌/标识. The Welcome image description now follows the selected language. Still AI self-review, not native-speaker approval.
 
 The reproducible corrections are in `tools/reviewed-copy.mjs` and `tools/korean-copy.mjs`; generated evidence is `core/data/src/main/assets/content/review.json`. Export preserves source card IDs and commercial-rights restrictions.
 

@@ -20,6 +20,8 @@
 
 2026-11-02 마감 검증: 빈/손상 세션 복구 오류, 모션 감소 분기, 33~39ms 카드 전환을 Galaxy에서 확인했다. 안정 API 36 영문 경로에서 최종 qualityGate와 debug APK·instrumentation 컴파일이 통과했으며 추적표 PENDING은 0개다.
 
+2026-11-02 API 31 TalkBack·다국어 QA: Android 12 에뮬레이터에서 한국어로 모든 주요 버튼을 실제로 눌러 확인했고, 4개 언어 흐름의 화면 문구를 수집했다. 재현된 결함 3건을 수정했다. (1) 시작 화면 이미지의 접근성 이름이 항상 영어였다. (2) 언어 선택 상태가 접근성에 노출되지 않았다. (3) 일본어·중국어 용어가 불일치했다(콘텐츠 v7, AI 자체 검수). 신규 `LocalizedAccessibilityTest`는 수정 전 2/2 실패, 수정 후 2/2 통과했다. 전체 instrumentation은 API 31에서 전제 조건 충족 시 42/42, API 26에서 41/42다(API 26은 TalkBack 미설치). API 26 화면 전환 회귀는 없었다. 다만 adb·에뮬레이터 콘솔 입력이 TalkBack 제스처로 인식되지 않아 **실제 TalkBack 발화 순서와 제스처 탐색은 사람이 확인해야 한다.** 약국 음성은 자동 검사(전체 프레임 전달, 앞 0.91초·뒤 0.63초 무음)만 했고 청취 확인은 남아 있다. 세트 시트의 `Close sheet`/`Drag handle`이 시스템 언어로 읽히는 문제(P3)는 미수정이다. 상세: [API 31 QA 보고서](android-app/qa-evidence/2026-11-02-api31/QA_API31_TALKBACK_REPORT.md). 최종 APK SHA-256 `F2E64C45FED6471B521E479C999D5B8CA7D0CFD5B0E916B2E34B1D251B89CBD3`.
+
 **현재 사용자가 정한 로컬 개발 범위의 PENDING 항목은 0개다.** 다만 DEVICE PARTIAL·POLICY COVERED를 완전한 기기 수용 통과로 바꾸지 않으며, 출시·외부 검수 제외 범위도 완료로 가장하지 않는다. 최신 상세 결과는 [후속 검증 기록](android-app/docs/FOLLOWUP-VALIDATION-2026-11-01.md)을 기준으로 한다.
 
 ---
