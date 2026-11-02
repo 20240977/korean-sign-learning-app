@@ -52,6 +52,9 @@ fun FeelingApp(
     }
 }
 
+private val MAIN_SCREENS =
+    setOf(Screen.HOME, Screen.REVIEW, Screen.PROGRESS, Screen.SETTINGS, Screen.ABOUT, Screen.QUIZ)
+
 @Composable
 @OptIn(ExperimentalLayoutApi::class)
 private fun FeelingAppContent(
@@ -71,8 +74,8 @@ private fun FeelingAppContent(
         topBar = { AppHeader(state, model) },
         bottomBar = {
             if (state.ready) StudyActions(state, model)
-            if (screen in setOf(Screen.HOME, Screen.REVIEW, Screen.PROGRESS, Screen.SETTINGS, Screen.ABOUT)) {
-                NavigationBar {
+            if (screen in MAIN_SCREENS) {
+                NavigationBar(containerColor = androidx.compose.ui.graphics.Color.White) {
                     MainNavigation(screen, model)
                 }
             }
@@ -138,7 +141,7 @@ private fun AppHeader(
     FlowRow(
         Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.background)
+            .background(com.feeling.koreansigns.core.ui.FeelingHeader)
             .statusBarsPadding()
             .padding(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -146,17 +149,32 @@ private fun AppHeader(
         TextButton(
             enabled = !active || state.study.selectedCard != null,
             onClick = { model.navigate(Screen.HOME) },
+            colors = headerButtonColors(),
         ) { Text("Feeling", style = MaterialTheme.typography.titleLarge) }
-        TextButton(enabled = !active, onClick = { model.navigate(Screen.SETTINGS) }) { Text("Settings") }
+        TextButton(
+            enabled = !active,
+            onClick = { model.navigate(Screen.SETTINGS) },
+            colors = headerButtonColors(),
+        ) { Text("Settings") }
     }
 }
+
+@Composable
+private fun headerButtonColors() =
+    androidx.compose.material3.ButtonDefaults.textButtonColors(
+        contentColor = androidx.compose.ui.graphics.Color.White,
+        disabledContentColor =
+            androidx.compose.ui.graphics.Color.White
+                .copy(alpha = .45f),
+    )
 
 @Composable
 private fun androidx.compose.foundation.layout.RowScope.MainNavigation(
     screen: Screen,
     model: FeelingViewModel,
 ) {
-    val destinations = listOf(Screen.HOME to "Learn", Screen.REVIEW to "Review", Screen.PROGRESS to "Progress")
+    val destinations =
+        listOf(Screen.HOME to "Learn", Screen.REVIEW to "Review", Screen.QUIZ to "Quiz", Screen.PROGRESS to "Progress")
     destinations.forEach { (route, label) ->
         NavigationBarItem(
             selected = screen == route,
@@ -166,12 +184,19 @@ private fun androidx.compose.foundation.layout.RowScope.MainNavigation(
                     when (route) {
                         Screen.HOME -> "▣"
                         Screen.REVIEW -> "↻"
+                        Screen.QUIZ -> "✎"
                         else -> "▥"
                     },
                     modifier = Modifier.clearAndSetSemantics { },
                 )
             },
             label = { Text(label) },
+            colors =
+                androidx.compose.material3.NavigationBarItemDefaults.colors(
+                    selectedIconColor = MaterialTheme.colorScheme.primary,
+                    selectedTextColor = MaterialTheme.colorScheme.primary,
+                    indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                ),
         )
     }
 }
@@ -189,6 +214,7 @@ private fun ScreenContent(
         Screen.REVIEW -> ReviewScreen(state, model)
         Screen.PROGRESS -> ProgressScreen(state)
         Screen.SETTINGS -> SettingsScreen(state, model)
+        Screen.QUIZ -> QuizScreen(state, model)
         Screen.ABOUT -> {
             Text("Feeling — local development build", style = MaterialTheme.typography.headlineSmall)
             Text("App ${BuildConfig.VERSION_NAME} · Content pack ${BuildConfig.CONTENT_VERSION}")

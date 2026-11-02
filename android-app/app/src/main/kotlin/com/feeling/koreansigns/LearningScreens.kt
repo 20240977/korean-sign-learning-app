@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -33,6 +34,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
@@ -66,6 +69,7 @@ private const val STACK_ALPHA = .5f
 private const val MILLIS_PER_SECOND = 1000
 private const val LARGE_FONT_SCALE = 1.5f
 private const val CARD_RETURN_MILLIS = 150
+private const val FAVORITE_SWIPE = .2f
 
 @Composable
 fun OnboardingScreen(
@@ -130,32 +134,35 @@ fun HomeScreen(
     state: AppState,
     model: FeelingViewModel,
 ) {
-    Text("안녕하세요 · annyeonghaseyo", style = MaterialTheme.typography.labelLarge)
-    Text("What will you recognize today?", style = MaterialTheme.typography.headlineMedium)
-    Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("TODAY'S KOREA SET")
-            Text("${state.library.settings.sessionSize.value} signs · A fresh mix for your trip")
-            Button(enabled = !state.busy, onClick = { model.start() }) { Text("Start / resume learning") }
-        }
-    }
+    HomeHero(state, model)
     Text("Choose a category", style = MaterialTheme.typography.titleLarge)
-    val columns = if (LocalDensity.current.fontScale >= LARGE_FONT_SCALE) 1 else 2
-    CategoryId.entries.chunked(columns).forEach { row ->
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            row.forEach { category ->
-                val cards = state.library.cards.filter { it.content.category == category }
-                val mastered =
-                    state.library.progress.count {
-                        it.mastered &&
-                            cards.any { c -> c.content.id == it.cardId }
-                    }
-                OutlinedButton(onClick = { model.dialog(Dialog.CATEGORY, category) }, modifier = Modifier.weight(1f)) {
-                    Column {
-                        Text(category.name)
-                        Text("${cards.size} signs · $mastered mastered")
-                    }
-                }
+    CategoryId.entries.forEach { category ->
+        val cards = state.library.cards.filter { it.content.category == category }
+        val mastered =
+            state.library.progress.count {
+                it.mastered &&
+                    cards.any { c -> c.content.id == it.cardId }
+            }
+        Card(
+            onClick = { model.dialog(Dialog.CATEGORY, category) },
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(containerColor = Color.White),
+            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        ) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(category.name, style = MaterialTheme.typography.titleMedium)
+                LinearProgressIndicator(
+                    progress = { if (cards.isEmpty()) 0f else mastered.toFloat() / cards.size },
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(4.dp)),
+                    color = MaterialTheme.colorScheme.primary,
+                    trackColor = MaterialTheme.colorScheme.primaryContainer,
+                    drawStopIndicator = {},
+                )
+                Text(
+                    "${cards.size} signs · $mastered mastered",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
             }
         }
     }
@@ -199,20 +206,26 @@ fun StudyScreen(
         if (reveal) "Let's read this sign" else "Do you know what this sign means?",
         style = MaterialTheme.typography.headlineSmall,
     )
-    key(card.content.id) { StudyPhoto(state, card, reveal, ::answer) }
+    val favorite = state.library.progress.any { it.cardId == card.content.id && it.favorite }
+    key(card.content.id) { StudyPhoto(state, card, reveal, favorite, { model.favorite() }, ::answer) }
     if (reveal) {
         RevealContent(state, model, card)
     }
 }
 
 @Composable
+@Suppress("LongParameterList")
 private fun StudyPhoto(
     state: AppState,
     card: LearningCard,
     reveal: Boolean,
+    favorite: Boolean,
+    onFavorite: () -> Unit,
     answer: (RecallAnswer, AnswerInput) -> Unit,
 ) {
     val latestAnswer by rememberUpdatedState(answer)
+    val latestFavorite by rememberUpdatedState(onFavorite)
+    var height by remember { mutableFloatStateOf(1f) }
     val motionEnabled = android.animation.ValueAnimator.areAnimatorsEnabled()
     var drag by remember(card.content.id) { mutableFloatStateOf(0f) }
     var width by remember { mutableFloatStateOf(1f) }
@@ -228,7 +241,16 @@ private fun StudyPhoto(
             }
             drag = 0f
         }
-    Box(Modifier.fillMaxWidth().aspectRatio(STACK_ASPECT), contentAlignment = Alignment.Center) {
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .aspectRatio(STACK_ASPECT)
+            .onSizeChanged { height = it.height.toFloat() }
+            .favoriteSwipe(card.content.id, !reveal && !state.busy, { height * FAVORITE_SWIPE }) {
+                if (!favorite) latestFavorite()
+            },
+        contentAlignment = Alignment.Center,
+    ) {
         if (!reveal) CardStack(state)
         val rotated =
             gesture.graphicsLayer {
@@ -249,18 +271,8 @@ private fun StudyPhoto(
             { width = it },
             answer,
         )
-        if (!reveal && drag != 0f) {
-            Text(
-                if (drag < 0) "✓ I KNOW" else "✕ NOT YET",
-                modifier =
-                    Modifier
-                        .align(
-                            Alignment.TopCenter,
-                        ).background(MaterialTheme.colorScheme.surface)
-                        .padding(8.dp),
-                style = MaterialTheme.typography.titleLarge,
-            )
-        }
+        if (!reveal) FavoriteStar(favorite, !state.busy, onFavorite, Modifier.align(Alignment.TopEnd))
+        if (!reveal && drag != 0f) DragBadge(drag < 0, Modifier.align(Alignment.TopCenter))
     }
 }
 
@@ -308,7 +320,9 @@ private fun ActivePhoto(
                 .fillMaxWidth()
                 .aspectRatio(CARD_ASPECT)
                 .onSizeChanged { onWidth(it.width.toFloat()) }
+                .shadow(10.dp, RoundedCornerShape(24.dp))
                 .clip(RoundedCornerShape(24.dp))
+                .background(Color.White)
                 .then(modifier)
                 .clearAndSetSemantics {
                     contentDescription =
@@ -389,6 +403,7 @@ private fun RevealContent(
     if (!tutorial && state.study.selectedCard == null) {
         TextButton(onClick = { model.correct() }, enabled = !state.busy) { Text("Change answer") }
     }
+    PhraseCard(card.content.category, state.library.settings.locale.value)
 }
 
 @Composable

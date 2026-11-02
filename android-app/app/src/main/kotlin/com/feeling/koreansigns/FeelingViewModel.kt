@@ -17,6 +17,7 @@ import com.feeling.koreansigns.core.domain.LearningProgressPort
 import com.feeling.koreansigns.core.domain.LearningService
 import com.feeling.koreansigns.core.domain.PronunciationController
 import com.feeling.koreansigns.core.domain.PronunciationPlayerPort
+import com.feeling.koreansigns.core.domain.QuizProgress
 import com.feeling.koreansigns.core.domain.RecallAnswer
 import com.feeling.koreansigns.core.domain.ReviewFilter
 import com.feeling.koreansigns.core.domain.SessionId
@@ -50,6 +51,7 @@ enum class Screen {
     PROGRESS,
     SETTINGS,
     ABOUT,
+    QUIZ,
 }
 
 enum class Dialog { LEAVE, RESET, CATEGORY }
@@ -122,6 +124,9 @@ class FeelingViewModel
             )
         val state = mutable.asStateFlow()
         val playback = dependencies.player.state
+        private val quizStore = application.getSharedPreferences(QUIZ_PREFERENCES, android.content.Context.MODE_PRIVATE)
+        private val quizState = MutableStateFlow(loadQuizProgress())
+        val quizProgress = quizState.asStateFlow()
         private val pronunciation = PronunciationController(dependencies.player)
         private val analytics = LocalAnalytics(dependencies.settings, viewModelScope)
 
@@ -442,7 +447,38 @@ class FeelingViewModel
                 savedState.remove<String>("selectedCard")
                 savedState["screen"] = Screen.WELCOME.name
                 mutable.update { AppState(library = it.library, ready = true) }
+                quizStore.edit().clear().apply()
+                quizState.value = QuizProgress()
             }
+
+        // Quiz XP is a lightweight game score kept apart from the learning records in Room.
+        fun recordQuizRound(
+            earnedXp: Int,
+            bestCombo: Int,
+            dailyEpochDay: Long?,
+        ) {
+            val current = quizState.value
+            val next =
+                current.copy(
+                    totalXp = current.totalXp + earnedXp,
+                    bestCombo = maxOf(current.bestCombo, bestCombo),
+                    lastDailyEpochDay = dailyEpochDay ?: current.lastDailyEpochDay,
+                )
+            quizState.value = next
+            quizStore
+                .edit()
+                .putInt("xp", next.totalXp)
+                .putInt("bestCombo", next.bestCombo)
+                .putLong("daily", next.lastDailyEpochDay ?: -1)
+                .apply()
+        }
+
+        private fun loadQuizProgress() =
+            QuizProgress(
+                totalXp = quizStore.getInt("xp", 0),
+                bestCombo = quizStore.getInt("bestCombo", 0),
+                lastDailyEpochDay = quizStore.getLong("daily", -1).takeIf { it >= 0 },
+            )
 
         private suspend fun recordPlayback(provider: com.feeling.koreansigns.core.domain.VoiceProvider?) {
             val pending = pendingPronunciation ?: return
@@ -515,5 +551,6 @@ class FeelingViewModel
 
         private companion object {
             const val RECENT_LIMIT = 100
+            const val QUIZ_PREFERENCES = "feeling_quiz"
         }
     }
