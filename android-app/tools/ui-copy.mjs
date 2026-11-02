@@ -72,4 +72,7 @@ export const uiCopy = [
  ["This sign is not in the app yet.","この看板はまだアプリにありません。","应用中还没有这个招牌。"],
  ["Text found in the photo","写真から読み取った文字","照片中识别的文字"],
  ["Back to sign camera","看板カメラに戻る","返回招牌相机"],
+ ["Learn Korean the easy way!","韓国語をもっとやさしく、気軽に学ぼう！","更轻松、更简单地学韩语！"],
+ ["Choose your language","言語を選んでください","选择你的语言"],
+ ["Next","次へ","下一步"],
 ];

@@ -39,7 +39,9 @@ import java.util.UUID
 import javax.inject.Inject
 
 enum class Screen {
+    INTRO,
     WELCOME,
+    LANGUAGE,
     INTERESTS,
     TUTORIAL,
     PRACTICE_RESULT,
@@ -121,7 +123,7 @@ class FeelingViewModel
                             screen =
                                 savedState
                                     .get<String>("screen")
-                                    ?.let { runCatching { Screen.valueOf(it) }.getOrNull() } ?: Screen.WELCOME,
+                                    ?.let { runCatching { Screen.valueOf(it) }.getOrNull() } ?: Screen.INTRO,
                         ),
                 ),
             )
@@ -129,6 +131,11 @@ class FeelingViewModel
         val playback = dependencies.player.state
         private val quizStore = application.getSharedPreferences(QUIZ_PREFERENCES, android.content.Context.MODE_PRIVATE)
         private val quizState = MutableStateFlow(loadQuizProgress())
+        private val onboarding =
+            application.getSharedPreferences(
+                ONBOARDING_PREFERENCES,
+                android.content.Context.MODE_PRIVATE,
+            )
         val quizProgress = quizState.asStateFlow()
         private val pronunciation = PronunciationController(dependencies.player)
         private val analytics = LocalAnalytics(dependencies.settings, viewModelScope)
@@ -222,7 +229,7 @@ class FeelingViewModel
             stopAudio()
             savedState["screen"] = screen.name
             mutable.update { it.copy(navigation = it.navigation.copy(screen = screen, dialog = null), error = null) }
-            if (screen in setOf(Screen.WELCOME, Screen.INTERESTS, Screen.TUTORIAL)) {
+            if (screen in setOf(Screen.WELCOME, Screen.LANGUAGE, Screen.INTERESTS, Screen.TUTORIAL)) {
                 viewModelScope.launch {
                     analytics.track(
                         "onboarding_viewed",
@@ -462,7 +469,16 @@ class FeelingViewModel
                 mutable.update { AppState(library = it.library, ready = true) }
                 quizStore.edit().clear().apply()
                 quizState.value = QuizProgress()
+                onboarding.edit().clear().apply()
             }
+
+        // After the intro, first-time users choose a language; returning users go straight to the main menu.
+        fun finishIntro() = navigate(if (onboarding.getBoolean(ONBOARDED, false)) Screen.HOME else Screen.WELCOME)
+
+        fun completeOnboarding() {
+            onboarding.edit().putBoolean(ONBOARDED, true).apply()
+            navigate(Screen.HOME)
+        }
 
         // Quiz XP is a lightweight game score kept apart from the learning records in Room.
         fun recordQuizRound(
@@ -565,5 +581,7 @@ class FeelingViewModel
         private companion object {
             const val RECENT_LIMIT = 100
             const val QUIZ_PREFERENCES = "feeling_quiz"
+            const val ONBOARDING_PREFERENCES = "feeling_onboarding"
+            const val ONBOARDED = "completed"
         }
     }

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Feeling intro assets</title>
+<!-- Quicksand (SIL Open Font License 1.1) is used only to rasterise the wordmark PNG; the app bundles no font file. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@700&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; background: transparent; }
+  .wordmark { font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 200px; line-height: 1; color: #4B2C8C;
+    letter-spacing: 2px; padding: 20px 30px 50px; display: inline-block; }
+  .mascot { width: 600px; height: 600px; display: block; }
+</style>
+</head>
+<body>
+  <!-- ?part=mascot or ?part=wordmark -->
+  <script>
+    const part = new URLSearchParams(location.search).get('part');
+    document.body.innerHTML = part === 'mascot'
+      ? '<img class="mascot" src="magpie-mascot.svg" alt="">'
+      : '<span class="wordmark">Feeling</span>';
+  </script>
+</body>
+</html>

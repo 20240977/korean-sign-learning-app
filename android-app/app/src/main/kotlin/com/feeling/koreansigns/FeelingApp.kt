@@ -63,17 +63,17 @@ private fun FeelingAppContent(
 ) {
     val screen = state.navigation.screen
     val scrollStates = rememberSaveableStateHolder()
-    BackHandler(screen != Screen.WELCOME) {
+    BackHandler(screen != Screen.WELCOME && screen != Screen.INTRO) {
         if (screen in setOf(Screen.STUDY, Screen.REVEAL) && state.study.selectedCard == null) {
             model.dialog(Dialog.LEAVE)
         } else if (screen == Screen.REVEAL) {
             model.navigate(state.navigation.detailReturn)
         } else {
-            model.navigate(if (screen == Screen.INTERESTS) Screen.WELCOME else Screen.HOME)
+            model.navigate(if (screen == Screen.INTERESTS || screen == Screen.LANGUAGE) Screen.WELCOME else Screen.HOME)
         }
     }
     Scaffold(
-        topBar = { AppHeader(state, model) },
+        topBar = { if (screen != Screen.INTRO) AppHeader(state, model) },
         bottomBar = {
             if (state.ready) StudyActions(state, model)
             if (screen in MAIN_SCREENS) {
@@ -83,7 +83,11 @@ private fun FeelingAppContent(
             }
         },
     ) { inset ->
-        ScreenHost(state, model, screen, scrollStates, Modifier.padding(inset))
+        if (screen == Screen.INTRO) {
+            IntroScreen(state, model)
+        } else {
+            ScreenHost(state, model, screen, scrollStates, Modifier.padding(inset))
+        }
     }
     AppDialog(state, model)
 }
@@ -209,7 +213,10 @@ private fun ScreenContent(
     model: FeelingViewModel,
 ) {
     when (state.navigation.screen) {
-        Screen.WELCOME, Screen.INTERESTS -> OnboardingScreen(state, model)
+        Screen.INTRO -> Unit
+        Screen.WELCOME -> WelcomeScreen(model)
+        Screen.LANGUAGE -> LanguageScreen(state, model)
+        Screen.INTERESTS -> OnboardingScreen(state, model)
         Screen.TUTORIAL, Screen.PRACTICE_RESULT, Screen.STUDY, Screen.REVEAL -> StudyScreen(state, model)
         Screen.SUMMARY -> SummaryScreen(state, model)
         Screen.HOME -> HomeScreen(state, model)

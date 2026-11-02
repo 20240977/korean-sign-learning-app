@@ -30,9 +30,10 @@ class PhaseOneSmokeTest {
         composeRule.waitUntil(30_000) {
             composeRule.onAllNodesWithText("Get started").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText("Feeling").assertIsDisplayed()
-        composeRule.onNodeWithText("Get started").assertIsDisplayed()
-        composeRule.onNodeWithText("Skip").performClick()
-        composeRule.onNodeWithText("✓ I KNOW").assertIsDisplayed()
+        composeRule.onNodeWithText("Learn Korean the easy way!").assertIsDisplayed()
+        composeRule.onNodeWithText("Get started").performClick()
+        composeRule.onNodeWithText("Choose your language").assertIsDisplayed()
+        composeRule.onNodeWithText("Next").performClick()
+        composeRule.waitUntil(30_000) { model.state.value.navigation.screen == Screen.HOME }
     }
 }

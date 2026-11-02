@@ -61,11 +61,8 @@ class DeviceRegressionTest {
     @Test
     fun categoryButtonsAndLeaveConfirmationWork() {
         click("Get started")
-        await { model.state.value.navigation.screen == Screen.INTERESTS }
-        click("Transport")
-        click("Continue")
-        await { model.state.value.navigation.screen == Screen.TUTORIAL }
-        click("Feeling")
+        await { model.state.value.navigation.screen == Screen.LANGUAGE }
+        click("Next")
         await { model.state.value.navigation.screen == Screen.HOME }
         click("TRANSPORT")
         await { model.state.value.navigation.dialog == Dialog.CATEGORY }
@@ -250,9 +247,10 @@ class DeviceRegressionTest {
 
     @Test
     fun buttonsCompleteFiveCardsAndRecreationPreservesSummary() {
-        click("Skip")
-        click("✓ I KNOW")
-        click("Start my first set")
+        click("Get started")
+        click("Next")
+        await { model.state.value.navigation.screen == Screen.HOME }
+        click("Start / resume learning")
         await { model.state.value.navigation.screen == Screen.STUDY }
         repeat(5) { index ->
             click(if (index % 2 == 0) "✓ I KNOW" else "✕ NOT YET")

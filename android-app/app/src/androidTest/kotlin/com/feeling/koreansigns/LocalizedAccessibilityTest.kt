@@ -3,7 +3,6 @@ package com.feeling.koreansigns
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.lifecycle.ViewModelProvider
 import com.feeling.koreansigns.core.domain.LocaleTag
@@ -25,21 +24,30 @@ class LocalizedAccessibilityTest {
     }
 
     @Test
-    fun welcomePreviewImageIsNamedInSelectedLanguage() {
+    fun welcomeTaglineFollowsSelectedLanguage() {
         mapOf(
-            "ko" to "한국어 간판 미리보기",
-            "ja" to "韓国の看板のプレビュー",
-            "zh-Hans" to "韩文招牌预览",
-            "en" to "Korean sign preview",
-        ).forEach { (tag, description) ->
+            "ko" to "한국어를 더 쉽고 편하게 배워요!",
+            "ja" to "韓国語をもっとやさしく、気軽に学ぼう！",
+            "zh-Hans" to "更轻松、更简单地学韩语！",
+            "en" to "Learn Korean the easy way!",
+        ).forEach { (tag, tagline) ->
             selectLanguage(tag)
-            compose.onNodeWithContentDescription(description).assertExists()
+            compose.onNodeWithText(tagline).assertExists()
         }
+    }
+
+    @Test
+    fun languageScreenMarksOnlyTheChosenLanguage() {
+        selectLanguage("ja")
+        compose.runOnIdle { model.navigate(Screen.LANGUAGE) }
+        compose.onNodeWithText("日本語").assertIsSelected()
+        compose.onNodeWithText("English").assertIsNotSelected()
     }
 
     @Test
     fun languageChoiceExposesSelectedStateToAccessibility() {
         selectLanguage("ja")
+        compose.runOnIdle { model.navigate(Screen.SETTINGS) }
         compose.onNodeWithText("✓ 日本語").assertIsSelected()
         compose.onNodeWithText("EN").assertIsNotSelected()
         compose.onNodeWithText("한국어").assertIsNotSelected()

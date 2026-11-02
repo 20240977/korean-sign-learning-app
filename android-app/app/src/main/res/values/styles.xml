@@ -6,5 +6,7 @@
         <item name="android:statusBarColor">#F9F9FF</item>
         <item name="android:navigationBarColor">#F9F9FF</item>
         <item name="android:windowActionModeOverlay">true</item>
+        <!-- Lavender window behind the launch intro so no white frame flashes before Compose draws. -->
+        <item name="android:windowBackground">@color/feeling_launch_background</item>
     </style>
 </resources>

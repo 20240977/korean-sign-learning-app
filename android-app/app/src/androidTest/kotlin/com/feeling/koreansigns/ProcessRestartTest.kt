@@ -50,7 +50,8 @@ class ProcessRestartTest {
     fun bVerifyCommittedStateAfterFreshProcess() {
         check(BuildConfig.APPLICATION_ID.endsWith(".uitest"))
         await { model.state.value.ready }
-        assertEquals(Screen.WELCOME, model.state.value.navigation.screen)
+        // A fresh process shows the intro first; without finished onboarding it continues to the start screen.
+        await { model.state.value.navigation.screen == Screen.WELCOME }
         val active =
             model.state.value.library.history
                 .single { it.stage == SessionStage.REVEAL }

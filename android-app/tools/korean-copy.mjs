@@ -228,4 +228,7 @@ export const koreanUiCopy = {
   "This sign is not in the app yet.": "아직 앱에 없는 간판이에요.",
   "Text found in the photo": "사진에서 읽은 글자",
   "Back to sign camera": "간판 카메라로 돌아가기",
+  "Learn Korean the easy way!": "한국어를 더 쉽고 편하게 배워요!",
+  "Choose your language": "언어를 선택하세요",
+  "Next": "다음",
 };
