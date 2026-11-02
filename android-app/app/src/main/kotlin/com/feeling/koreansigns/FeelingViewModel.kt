@@ -259,9 +259,11 @@ class FeelingViewModel
         ) = command {
             val current = state.value
             val active = dependencies.sessions.observeActive().first()
-            if (active != null) {
+            // Only the generic "start / resume" entry resumes; a chosen category or review set starts that set.
+            if (active != null && category == null && !review) {
                 showSession(active)
             } else {
+                if (active != null) service.leave(active.id)
                 val selected = if (review) reviewCards().map { it.content.id }.toSet() else null
                 val session =
                     service.start(

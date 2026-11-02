@@ -211,7 +211,12 @@ private fun QuizQuestionView(
     // Korean meanings repeat the sign text, so Korean-language learners choose among English meanings.
     val optionLocale =
         state.library.settings.locale.let {
-            if (it.value == "ko") com.feeling.koreansigns.core.domain.LocaleTag("en") else it
+            if (it.value == "ko") {
+                com.feeling.koreansigns.core.domain
+                    .LocaleTag("en")
+            } else {
+                it
+            }
         }
     question.options.forEachIndexed { optionIndex, id ->
         val meaning =

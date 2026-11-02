@@ -82,5 +82,39 @@ class RemainingUiAcceptanceTest {
         compose.onNodeWithText("TYPECAST · 20 downloaded").assertIsEnabled()
     }
 
+    @Test
+    fun choosingCategoryStartsThatCategoryInsteadOfResumingAnotherSession() {
+        compose.runOnIdle { model.start() }
+        await { model.state.value.study.session != null && !model.state.value.busy }
+        compose.runOnIdle { model.answer(com.feeling.koreansigns.core.domain.RecallAnswer.I_KNOW) }
+        await { !model.state.value.busy }
+        val first = requireNotNull(model.state.value.study.session).id
+        compose.runOnIdle { model.start(com.feeling.koreansigns.core.domain.CategoryId.SAFETY) }
+        await {
+            model.state.value.study.session
+                ?.id != first &&
+                !model.state.value.busy
+        }
+        val safety =
+            model.state.value.library.cards
+                .filter { it.content.category == com.feeling.koreansigns.core.domain.CategoryId.SAFETY }
+                .map { it.content.id }
+        assertEquals(
+            true,
+            model.state.value.study.session
+                ?.cardIds
+                ?.all { it in safety },
+        )
+        // The generic entry point still resumes the session that is now active.
+        val active = requireNotNull(model.state.value.study.session).id
+        compose.runOnIdle { model.start() }
+        await { !model.state.value.busy }
+        assertEquals(
+            active,
+            model.state.value.study.session
+                ?.id,
+        )
+    }
+
     private fun await(condition: () -> Boolean) = compose.waitUntil(30_000L, condition)
 }
